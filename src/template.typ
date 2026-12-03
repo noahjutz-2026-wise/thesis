@@ -74,6 +74,9 @@
     glossary,
     term-links: true,
   )
+
+  set math.mat(delim: "[")
+
   show: gl-refs
   show: _template_eq_refs
 

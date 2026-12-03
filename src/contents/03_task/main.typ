@@ -12,17 +12,60 @@ While @gl:RL has been deployed in previous works to solve the generalized task o
 
 == Reward Function
 
-We reuse the reward function in @cyberrunner2. $N$ evenly spaced waypoints $upright(bold(w)) in RR^(2 times N)$ are laid out along the optimal path. At any given timestep $t$, the current progress $l$ is assigned to the index of the waypoint, which is closest to the current ball position $bold(upright(b))_t in RR^2$, as shown in @eq:waypoint.
+// We reuse the reward function in @cyberrunner2. $N$ evenly spaced waypoints $upright(bold(w)) in RR^(2 times N)$ are laid out along the optimal path. At any given timestep $t$, the current progress $l$ is assigned to the index of the waypoint, which is closest to the current ball position $bold(upright(b))_t in RR^2$, as shown in @eq:waypoint.
+//
+// $
+//   l_t = limits(arg min)_(i) norm(bold(upright(w))_i - bold(upright(b))_t)_2
+// $ <eq:waypoint>
+//
+// The reward at $t$ is the difference between the progress at $t-1$ and $t$, as shown in @eq:waypoint_diff.
+//
+// $
+//   r(s) = Delta_l = l_t-l_(t-1)
+// $ <eq:waypoint_diff>
+
+A central term of the reward function is the value of any given ball position $bold(upright(x))_b$, which is derived from the arc length along the path at the point closest to the ball. Given a set of numbered waypoints $bold(upright(w))_i$ that together form the polyline that is authoritative in selecting this reward term, as shown in [TODO], we derive a scalar metric that describes the value of any position of the ball with respect to the path.
 
 $
-  l_t = limits(arg min)_(i) norm(bold(upright(w))_i - bold(upright(b))_t)_2
-$ <eq:waypoint>
-
-The reward at $t$ is the difference between the progress at $t-1$ and $t$, as shown in @eq:waypoint_diff.
-
+  s bold(upright(v)) - t bold(upright(w)) & = circle(bold(upright(w))) - circle(bold(upright(v))) \
+  underbrace(mat(bold(upright(v)), -bold(upright(w))), M) vec(s, t) & = bold(upright(q))
 $
-  r(s) = Delta_l = l_t-l_(t-1)
-$ <eq:waypoint_diff>
+
+#grid(
+  columns: (1fr,) * 2,
+  $
+    s & = det(
+          mat(
+            bold(upright(q)),
+            bold(upright(-w))
+          )
+        ) / det(
+          mat(
+            bold(upright(v)),
+            bold(upright(-w))
+          )
+        ) \
+      & =
+        (bold(upright(q)) times bold(upright(w))) /
+        (bold(upright(v)) times bold(upright(w)))
+  $,
+  $
+    t & = det(
+          mat(
+            bold(upright(v)),
+            bold(upright(q))
+          )
+        ) / det(
+          mat(
+            bold(upright(v)),
+            bold(upright(-w))
+          )
+        ) \
+      & =
+        (bold(upright(q)) times bold(upright(v))) /
+        (bold(upright(v)) times bold(upright(w)))
+  $,
+)
 
 == Observation and Action Space
 
