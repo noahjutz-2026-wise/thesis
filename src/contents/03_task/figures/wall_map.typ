@@ -19,8 +19,8 @@
 #show: lq.layout
 
 #let colmesh = lq.colormesh(
-  range(naive.len()),
-  range(naive.first().len()),
+  lq.linspace(-X / 2, X / 2, num: naive.len()),
+  lq.linspace(-Y / 2, Y / 2, num: naive.first().len()),
   T(naive),
 )
 
@@ -29,9 +29,6 @@
   column-gutter: 12pt,
   lq.diagram(
     title: [Naive Value Map],
-    xaxis: (
-      // format-ticks: lq.tick-format.linear.with(offset: -100),
-    ),
     colmesh,
   ),
   lq.colorbar(
