@@ -16,12 +16,12 @@
 #let X = 290
 #let Y = 245
 
-#show: lq.layout
+// #show: lq.layout
 
 #show: lq.set-diagram(
   width: X * 0.12mm,
   height: Y * 0.12mm,
-  aspect-ratio: naive.first().len() / naive.len(),
+  // aspect-ratio: naive.first().len() / naive.len(),
   xaxis: (ticks: none, label: none),
   yaxis: (ticks: none, label: none),
 )
@@ -40,10 +40,12 @@
 #let n1_colmesh = colmesh(vec_colors(n1))
 #let n2_colmesh = colmesh(vec_colors(n2))
 
-#show grid.cell.where(x: 3, y: 0): it => {
+#show grid.cell.where(x: 3): it => {
   show: lq.set-diagram(yaxis: (ticks: auto, label: [value]))
   it
 }
+
+#let tmpx = range(10).map(i => i/10)
 
 #figure(caption: [Precomputed Value Maps for ball board positions])[
   #grid(
@@ -74,6 +76,43 @@
     lq.diagram(
       title: [$n = 2$],
       n2_colmesh,
+    ),
+    stack(dir: ltr,
+      lq.colorbar(
+        lq.colormesh(
+          tmpx,
+          tmpx,
+          tmpx.map(_ => tmpx),
+          map: (white, red),
+        ),
+        title: [x],
+        yaxis: (
+          locate-ticks: none,
+          label: none
+        )
+      ),
+      lq.colorbar(
+        lq.colormesh(
+          tmpx,
+          tmpx,
+          tmpx.map(_ => tmpx),
+          map: (white, green),
+        ),
+        title: [y],
+        yaxis: (
+          locate-ticks: none,
+          label: none
+        ),
+      ),
+      lq.colorbar(
+        lq.colormesh(
+          tmpx,
+          tmpx,
+          tmpx.map(_ => tmpx),
+          map: (white, blue),
+        ),
+        title: [z]
+      ),
     ),
   )
 ]
