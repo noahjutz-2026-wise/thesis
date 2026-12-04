@@ -1,5 +1,8 @@
 #import "/src/deps.typ": lilaq as lq, regoli
 
+// Transpose
+#let T(a) = array.zip(..a)
+
 #let data = "/vendor/data/value_map.npz"
 
 #let naive = regoli.npz(path(data)).at("naive")
@@ -16,9 +19,9 @@
 #show: lq.layout
 
 #let colmesh = lq.colormesh(
-  range(naive.first().len()),
   range(naive.len()),
-  naive,
+  range(naive.first().len()),
+  T(naive),
 )
 
 #grid(
@@ -26,6 +29,9 @@
   column-gutter: 12pt,
   lq.diagram(
     title: [Naive Value Map],
+    xaxis: (
+      // format-ticks: lq.tick-format.linear.with(offset: -100),
+    ),
     colmesh,
   ),
   lq.colorbar(
