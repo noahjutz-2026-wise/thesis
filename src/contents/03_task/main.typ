@@ -28,9 +28,6 @@ A central term of the reward function is the value of any given ball position $b
 
 #include "figures/value_maps.typ"
 
-#include "figures/dirmaps.typ"
-
-
 $
   s bold(upright(v)) - t bold(upright(w)) & = circle(bold(upright(w))) - circle(bold(upright(v))) \
   underbrace(mat(bold(upright(v)), -bold(upright(w))), M) vec(s, t) & = bold(upright(q))
@@ -79,6 +76,8 @@ A defining feature in the @gl:CR project is its ability to work with only a came
 (partial observability)
 
 As for the action space, a normalized continuous value in $[-1, 1]$ is passed for each of the two motors. By multiplying with a current value, we can tune the real-world motor speed this corresponds to.
+
+#include "figures/dirmaps.typ"
 
 == Dynamics
 
