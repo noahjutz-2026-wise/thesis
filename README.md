@@ -3,6 +3,15 @@
 ![Typst v0.15.1](https://img.shields.io/badge/Typst-v0.15.1-239dad?logo=typst)
 ![PDF/A-3b](https://img.shields.io/badge/PDF-A--3b-007ec6)
 
+## Requirements
+
+Get [TPIX](https://tpix.typstify.com/) dependencies:
+
+```bash
+mise x -- tpix login -k ${TPIX_API_KEY}
+mise x -- tpix pull
+```
+
 ## Development
 
 ```bash
