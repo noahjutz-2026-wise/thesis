@@ -18,6 +18,8 @@
   width: X * 0.15mm,
   height: Y * 0.15mm,
   aspect-ratio: naive.first().len() / naive.len(),
+  xaxis: (ticks: none, label: none),
+  yaxis: (ticks: none, label: none),
 )
 
 #show: lq.layout
@@ -38,6 +40,21 @@
   T(n0).map(row => row.map(v => rgb(v.at(0) * 50% + 50%, v.at(1) * 50% + 50%, 0%))),
 )
 
+#show grid.cell.where(x: 0): it => {
+  show: lq.set-diagram(yaxis: (ticks: auto, label: [y [mm]]))
+  it
+}
+#show grid.cell.where(y: 1): it => {
+  show: lq.set-diagram(xaxis: (ticks: auto, label: [x [mm]]))
+  it
+}
+#show grid.cell.where(x: 2): it => {
+  show: lq.set-diagram(yaxis: (ticks: auto, label: [value]))
+  it
+}
+
+
+
 #figure(caption: [Precomputed Value Maps for ball board positions])[
   #grid(
     columns: 3,
@@ -45,36 +62,18 @@
     row-gutter: 12pt,
     lq.diagram(
       title: [Naive Value Map],
-      xaxis: (
-        label: [x [mm]],
-      ),
-      yaxis: (
-        label: [y [mm]],
-      ),
       naive_colmesh,
     ),
     lq.diagram(
       title: [Naive Value Map],
-      xaxis: (
-        label: [x [mm]],
-      ),
-      yaxis: (
-        format-ticks: none,
-      ),
       walled_colmesh,
     ),
     lq.colorbar(
       naive_colmesh,
-      label: [value],
     ),
+
     lq.diagram(
       title: [Direction Vector Map],
-      xaxis: (
-        label: [x [mm]],
-      ),
-      yaxis: (
-        label: [y [mm]],
-      ),
       n0_colmesh,
     ),
   )
