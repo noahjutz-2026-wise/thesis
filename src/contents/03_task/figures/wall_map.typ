@@ -99,19 +99,6 @@
           map: (white, green),
         ),
         title: [y],
-        yaxis: (
-          locate-ticks: none,
-          label: none
-        ),
-      ),
-      lq.colorbar(
-        lq.colormesh(
-          tmpx,
-          tmpx,
-          tmpx.map(_ => tmpx),
-          map: (white, blue),
-        ),
-        title: [z]
       ),
     ),
   )
