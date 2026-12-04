@@ -3,10 +3,13 @@
 // Transpose
 #let T(a) = array.zip(..a)
 
-#let data = "/vendor/data/value_map.npz"
+#let value_map_path = "/vendor/data/value_map.npz"
+#let dir_map_path = "/vendor/data/dirmap.npz"
 
-#let naive = regoli.npz(path(data)).at("naive")
-#let walled = regoli.npz(path(data)).at("walled")
+#let naive = regoli.npz(path(value_map_path)).at("naive")
+#let walled = regoli.npz(path(value_map_path)).at("walled")
+
+#let n0 = regoli.npz(path(dir_map_path)).at("n0")
 
 #let X = 290
 #let Y = 245
