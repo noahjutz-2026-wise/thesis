@@ -26,6 +26,9 @@ While @gl:RL has been deployed in previous works to solve the generalized task o
 
 A central term of the reward function is the value of any given ball position $bold(upright(x))_b$, which is derived from the arc length along the path at the point closest to the ball. Given a set of numbered waypoints $bold(upright(w))_i$ that together form the polyline that is authoritative in selecting this reward term, as shown in [TODO], we derive a scalar metric that describes the value of any position of the ball with respect to the path.
 
+#include "figures/wall_map.typ"
+
+
 $
   s bold(upright(v)) - t bold(upright(w)) & = circle(bold(upright(w))) - circle(bold(upright(v))) \
   underbrace(mat(bold(upright(v)), -bold(upright(w))), M) vec(s, t) & = bold(upright(q))

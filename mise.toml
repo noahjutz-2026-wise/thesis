@@ -1,0 +1,3 @@
+[tools]
+"github:typstify/tpix-cli" = "latest"
+typst = "latest"
