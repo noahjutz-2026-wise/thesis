@@ -16,15 +16,15 @@
 #let X = 290
 #let Y = 245
 
+#show: lq.layout
+
 #show: lq.set-diagram(
-  width: X * 0.15mm,
-  height: Y * 0.15mm,
+  width: X * 0.12mm,
+  height: Y * 0.12mm,
   aspect-ratio: naive.first().len() / naive.len(),
   xaxis: (ticks: none, label: none),
   yaxis: (ticks: none, label: none),
 )
-
-#show: lq.layout
 
 #let colmesh = lq.colormesh.with(
   lq.linspace(-X / 2, X / 2, num: naive.len()),
@@ -40,14 +40,6 @@
 #let n1_colmesh = colmesh(vec_colors(n1))
 #let n2_colmesh = colmesh(vec_colors(n2))
 
-#show grid.cell.where(x: 0): it => {
-  show: lq.set-diagram(yaxis: (ticks: auto, label: [y [mm]]))
-  it
-}
-#show grid.cell.where(y: 1): it => {
-  show: lq.set-diagram(xaxis: (ticks: auto, label: [x [mm]]))
-  it
-}
 #show grid.cell.where(x: 3, y: 0): it => {
   show: lq.set-diagram(yaxis: (ticks: auto, label: [value]))
   it
@@ -63,7 +55,7 @@
       naive_colmesh,
     ),
     lq.diagram(
-      title: [Naive Value Map],
+      title: [Walled Value Map],
       walled_colmesh,
     ),
     [],
