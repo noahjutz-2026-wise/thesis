@@ -23,13 +23,17 @@ jobs:
           chmod 777 output
 
       - name: Build and Run Container
+        env:
+          TPIX_API_KEY: ${{ secrets.TPIX_API_KEY }}
         run: |
           docker build \
             --build-arg GIT_HASH="${{ github.sha }}" \
             --build-arg GIT_TAG="${{ github.ref_name }}" \
             -t typst-notes \
             -f Containerfile .
-          docker run --rm -v $(pwd)/output:/output typst-notes
+          docker run --rm \
+            -e TPIX_API_KEY \
+            -v $(pwd)/output:/output typst-notes
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
