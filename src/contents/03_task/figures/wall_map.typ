@@ -31,10 +31,18 @@
 #let naive_colmesh = colmesh(T(naive))
 #let walled_colmesh = colmesh(T(walled))
 
+// Direction vector map: x-component -> red, y-component -> green
+#let n0_colmesh = lq.colormesh(
+  lq.linspace(-X / 2, X / 2, num: naive.len()),
+  lq.linspace(-Y / 2, Y / 2, num: naive.first().len()),
+  T(n0).map(row => row.map(v => rgb(v.at(0) * 50% + 50%, v.at(1) * 50% + 50%, 0%))),
+)
+
 #figure(caption: [Precomputed Value Maps for ball board positions])[
   #grid(
     columns: 3,
     column-gutter: 12pt,
+    row-gutter: 12pt,
     lq.diagram(
       title: [Naive Value Map],
       xaxis: (
@@ -58,6 +66,16 @@
     lq.colorbar(
       naive_colmesh,
       label: [value],
+    ),
+    lq.diagram(
+      title: [Direction Vector Map],
+      xaxis: (
+        label: [x [mm]],
+      ),
+      yaxis: (
+        label: [y [mm]],
+      ),
+      n0_colmesh,
     ),
   )
 ]
