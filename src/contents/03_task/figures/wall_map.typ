@@ -6,32 +6,55 @@
 #let data = "/vendor/data/value_map.npz"
 
 #let naive = regoli.npz(path(data)).at("naive")
+#let walled = regoli.npz(path(data)).at("walled")
 
 #let X = 290
 #let Y = 245
 
 #show: lq.set-diagram(
-  width: X * 0.3mm,
-  height: Y * 0.3mm,
+  width: X * 0.15mm,
+  height: Y * 0.15mm,
   aspect-ratio: naive.first().len() / naive.len(),
 )
 
 #show: lq.layout
 
-#let colmesh = lq.colormesh(
+#let colmesh = lq.colormesh.with(
   lq.linspace(-X / 2, X / 2, num: naive.len()),
   lq.linspace(-Y / 2, Y / 2, num: naive.first().len()),
-  T(naive),
+  map: lq.color.map.magma,
 )
 
-#grid(
-  columns: 2,
-  column-gutter: 12pt,
-  lq.diagram(
-    title: [Naive Value Map],
-    colmesh,
-  ),
-  lq.colorbar(
-    colmesh,
-  ),
-)
+#let naive_colmesh = colmesh(T(naive))
+#let walled_colmesh = colmesh(T(walled))
+
+#figure(caption: [Precomputed Value Maps for ball board positions])[
+  #grid(
+    columns: 3,
+    column-gutter: 12pt,
+    lq.diagram(
+      title: [Naive Value Map],
+      xaxis: (
+        label: [x [mm]],
+      ),
+      yaxis: (
+        label: [y [mm]],
+      ),
+      naive_colmesh,
+    ),
+    lq.diagram(
+      title: [Naive Value Map],
+      xaxis: (
+        label: [x [mm]],
+      ),
+      yaxis: (
+        format-ticks: none,
+      ),
+      walled_colmesh,
+    ),
+    lq.colorbar(
+      naive_colmesh,
+      label: [value],
+    ),
+  )
+]
