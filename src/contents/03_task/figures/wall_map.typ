@@ -10,6 +10,8 @@
 #let walled = regoli.npz(path(value_map_path)).at("walled")
 
 #let n0 = regoli.npz(path(dir_map_path)).at("n0")
+#let n1 = regoli.npz(path(dir_map_path)).at("n1")
+#let n2 = regoli.npz(path(dir_map_path)).at("n2")
 
 #let X = 290
 #let Y = 245
@@ -27,18 +29,16 @@
 #let colmesh = lq.colormesh.with(
   lq.linspace(-X / 2, X / 2, num: naive.len()),
   lq.linspace(-Y / 2, Y / 2, num: naive.first().len()),
-  map: lq.color.map.magma,
 )
 
-#let naive_colmesh = colmesh(T(naive))
-#let walled_colmesh = colmesh(T(walled))
+#let vec_colors(m) = T(m).map(row => row.map(v => rgb(v.at(0) * 50% + 50%, v.at(1) * 50% + 50%, 0%)))
 
-// Direction vector map: x-component -> red, y-component -> green
-#let n0_colmesh = lq.colormesh(
-  lq.linspace(-X / 2, X / 2, num: naive.len()),
-  lq.linspace(-Y / 2, Y / 2, num: naive.first().len()),
-  T(n0).map(row => row.map(v => rgb(v.at(0) * 50% + 50%, v.at(1) * 50% + 50%, 0%))),
-)
+#let naive_colmesh = colmesh(T(naive), map: lq.color.map.magma)
+#let walled_colmesh = colmesh(T(walled), map: lq.color.map.magma)
+
+#let n0_colmesh = colmesh(vec_colors(n0))
+#let n1_colmesh = colmesh(vec_colors(n1))
+#let n2_colmesh = colmesh(vec_colors(n2))
 
 #show grid.cell.where(x: 0): it => {
   show: lq.set-diagram(yaxis: (ticks: auto, label: [y [mm]]))
@@ -48,16 +48,14 @@
   show: lq.set-diagram(xaxis: (ticks: auto, label: [x [mm]]))
   it
 }
-#show grid.cell.where(x: 2): it => {
+#show grid.cell.where(x: 3, y: 0): it => {
   show: lq.set-diagram(yaxis: (ticks: auto, label: [value]))
   it
 }
 
-
-
 #figure(caption: [Precomputed Value Maps for ball board positions])[
   #grid(
-    columns: 3,
+    columns: 4,
     column-gutter: 12pt,
     row-gutter: 12pt,
     lq.diagram(
@@ -68,13 +66,22 @@
       title: [Naive Value Map],
       walled_colmesh,
     ),
+    [],
     lq.colorbar(
       naive_colmesh,
     ),
 
     lq.diagram(
-      title: [Direction Vector Map],
+      title: [$n = 0$],
       n0_colmesh,
+    ),
+    lq.diagram(
+      title: [$n = 1$],
+      n1_colmesh,
+    ),
+    lq.diagram(
+      title: [$n = 2$],
+      n2_colmesh,
     ),
   )
 ]
