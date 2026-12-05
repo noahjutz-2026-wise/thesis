@@ -22,7 +22,12 @@
 #let walled_colmesh = colmesh(T(walled), map: lq.color.map.magma)
 
 #figure(
-  caption: [Precomputed Value Maps for ball board positions],
+  caption: [
+    Progress value assigned to every ball position on the board.
+    Left: index of the closest of 500 waypoints along the path, ignoring the maze geometry.
+    Right: index of the closest waypoint that is visible from the ball, with walls and holes treated as occluders.
+    Blank cells admit no visible waypoint.
+  ],
 )[
   #grid(
     columns: 3,
@@ -32,11 +37,11 @@
       naive_colmesh,
     ),
     lq.diagram(
-      title: [Walled Value Map],
+      title: [Visible Value Map],
       walled_colmesh,
     ),
     lq.colorbar(
       naive_colmesh,
     ),
   )
-]
+] <fig:value_map>
