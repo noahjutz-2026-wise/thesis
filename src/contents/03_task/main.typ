@@ -10,7 +10,7 @@ While the labyrinth game is ideally stationary, we have found that when subjecte
 
 While @gl:RL has been deployed in previous works to solve the generalized task of navigating a marble through a maze with holes @marble_maze, @gl:CR and subsequently our work will focus on the single layout that is used on the BRIO Labyrinth Game. The policy will memorize the path and won't be applicable to other layouts. We therefore can't refer to the problem as a navigation task, as there is a predefined path to follow, and finding it is not part of the task.
 
-== Reward Function
+== Reward Function <sec:reward>
 
 The path is fixed and known, so the reward has to express one thing above all: whether the ball advanced along it. Three properties follow for the value assigned to a ball position. It must be defined everywhere on the board, it must order positions according to their location along the path, and it must vary gradually, so that a policy is credited for incremental motion rather than only for reaching the goal. We therefore derive the dense reward from a scalar progress value that is precomputed for every board position and changes by the amount the ball has moved along the path.
 

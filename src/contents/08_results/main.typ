@@ -8,15 +8,17 @@
 
 == Simulation Training
 
-In an attempt to increase training performance of a simulation-trained policy, various changes to the observation space and reward shape of the task were made. Each change is applied in isolation to a baseline simulation environment. We trained each experiment for 500,000 steps with 5 different seeds. The results, which can be seen in @fig:sim_optim_methods, indicate no major benefits for any configuration. It is possible that the training iterations were insufficient to detect a sufficient change, or that there was another factor inhibiting learning.
+The mjlab environment of @sec:task-sim was trained with the PPO implementation bundled with mjlab, which is built on RSL-RL @rllib. Training runs 4096 environments in parallel for 24 steps each per iteration, with actor and critic @gl:NN, each three hidden layers of 128 units, a learning rate of $10^(-3)$, five epochs over four minibatches, and the reward function of @sec:reward with an episode limit of $10 "s"$.
 
-#figure(caption: [Violin Plot of max return distribution for different experiments])[
-  #include "figures/sim_optim_methods.typ"
-] <fig:sim_optim_methods>
+Five runs were started with the same configuration and seed. Two were stopped after 30 and 41 iterations; the remaining three ran for 300, 300 and 472 iterations, the longest corresponding to about 46 million environment steps. @fig:mjlab-training shows the mean episode return per iteration and the composition of episode terminations.
 
-#figure(caption: [Training performance metrics for different @gl:DR conditions])[
-  #include "figures/returns.typ"
-]
+The return rises from $0.01$ to about $0.2$ within the first 50 iterations and then saturates between $0.24$ and $0.27$ for the rest of training, independently of the run length. A completed path would return on the order of $20$, the goal bonus of $20$ plus unit total progress, so the plateau corresponds to roughly one percent of a successful episode. Consistently, no episode in any run terminates by reaching the goal.
+
+Beyond the plateau the runs diverge despite the identical configuration. One of the two 300-iteration runs ends time-out dominated and keeps the ball alive until the episode limit (mean episode length $750$ of $1000$ steps), while the other falls (mean episode length $116$). In the 472-iteration run the fall count grows to about $50$ per environment step while the mean episode length shrinks to $82$ steps, and the policy standard deviation rises from $0.97$ to $1.23$ and the entropy from $2.77$ to $3.25$ over the same interval. The same return is thus reached through two degenerate behaviours: one that keeps the ball on the board without advancing along the path, and one that loses the ball early while collecting slightly more reward per step.
+
+Training was not continued beyond these runs, so these results do not establish whether the return keeps rising given a larger budget. They do show that within the tested budget no policy reached the goal, and that repeated runs of the identical configuration settled into different behaviours.
+
+#include "figures/mjlab_training.typ"
 
 == @S2R:long
 
