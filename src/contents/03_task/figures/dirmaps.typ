@@ -23,7 +23,7 @@
 #let n1_colmesh = colmesh(vec_colors(n1))
 #let n2_colmesh = colmesh(vec_colors(n2))
 
-#let tmpx = range(10).map(i => i/10)
+#let tmpx = range(11).map(i => i / 10)
 
 #figure(
   caption: [Precomputed Direction Vector Maps for ball board positions],
@@ -43,7 +43,8 @@
       title: [$n = 2$],
       n2_colmesh,
     ),
-    stack(dir: ltr,
+    stack(
+      dir: ltr,
       lq.colorbar(
         lq.colormesh(
           tmpx,
@@ -54,8 +55,8 @@
         title: [x],
         yaxis: (
           locate-ticks: none,
-          label: none
-        )
+          label: none,
+        ),
       ),
       lq.colorbar(
         lq.colormesh(
@@ -65,6 +66,7 @@
           map: (white, green),
         ),
         title: [y],
+        yaxis: (position: right, mirror: (:), ticks: (0, 0.5, 1), subticks: none),
       ),
     ),
   )
