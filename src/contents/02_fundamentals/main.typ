@@ -210,10 +210,6 @@ _System Identification_ is the process of creating an idealized mathematical mod
 
 _#[@gl:DR]_ can be applied to visuals and dynamics. Altering textures and lighting during training can robustify the policy agains these perturbations during inference. As it pertains to dynamics randomization, dimensions, masses and friction coefficients are examples for targets of randomization.
 
-== Dynamics
-
-- Rigidbody joint underactuated robotics mechanical systems
-
 == @CV:long
 
 A pipeline for estimating the ball position on the labyrinth board using @CV is described in @bergattMinimierungUndUntersuchung[pp. 57 - 75], however there is no indication of the source code having been made publicly available. On the other hand, @cyberrunner doesn't describe their implementation but provides their source code, including their @CV pipeline, under a free and open-source license. After evaluating both sources, we can summarize their main contributions.
