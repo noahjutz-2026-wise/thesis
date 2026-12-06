@@ -12,13 +12,13 @@ While @gl:S2R offers a promising path toward lowering the cost of @gl:RL researc
 
 A central activity in @gl:RL research is the design of benchmark environments, in order to evaluate algorithms and methods. Of particular interest in the field of @gl:S2R are tasks that present a considerable discrepancy in the performance of a model in simulation and in the real world; this is known as a @gl:RG. Studying control tasks which exhibit this difficulty helps us to figure out why some methods work well under ideal conditions, but fail to transfer to the real world. One such task is the BRIO Labyrinth Game: despite being conceptually simple and inexpensive to replicate, it exhibits continuous, nonlinear, and only partially observable dynamics, which is why @metzenBRIOLabyrinthGameA2009[a:] proposed it as a testbed for reinforcement learning @metzenBRIOLabyrinthGameA2009.
 
-By adapting state-of-the-art @gl:S2R methods in this environment, we can quantify and compare their efficacy, as well as identify the most prevalent challenges. Our main contributions are:
+By building the simulated counterpart of this task and training policies in it, we can evaluate how far such a training pipeline carries before a policy is produced, and identify the obstacles that remain. Our main contributions are:
 
-- *An evaluation of @gl:S2R methods on the BRIO Labyrinth.* Building on existing hardware @cyberrunner @cyberrunner2 and simulation @marble_maze components, we transfer policies trained in simulation to the physical system and quantify both the reduction in environment steps required on the physical system and the residual reality gap. We additionally compare model-based and model-free algorithms for fine-tuning on the physical system.
+- *A hardware backend for the physical labyrinth.* An independent backend that senses and actuates the rig from camera images, an inertial sensor and two motors, packaged as a container image and organized as asynchronous nodes that clients can drive and record.
 
-- *Simulation fidelity extensions.* We extend the existing simulation of the labyrinth with configurable physical and timing parameters, such as actuator and sensor latencies, increasing its suitability as a source environment for @gl:S2R.
+- *A simulated labyrinth and a task definition shared by both domains.* A @gl:CAD\-derived @gl:MuJoCo model of the rig, and an environment definition whose observations, actions, rewards and terminations are constrained by what the physical rig can sense and actuate rather than by what is convenient to simulate, so that a policy trained in one domain can be executed in the other.
 
-- *A reproducible experiment pipeline.* We provide a clean, modular pipeline for training, transfer, and evaluation built on Ray RLlib @rllib, enabling the results of this thesis to be reproduced and the setup to serve as a foundation for future experiments on this task.
+- *An evaluation of simulation training against that definition.* Policies trained with @gl:PPO in the simulated environment, analysed to determine whether the reward formulation, the observability of the state, or the implementation of the environment accounts for the outcome.
 
 == Problem formulation
 
@@ -28,11 +28,11 @@ Among other adversities associated with training real-world systems mentioned in
 
 To address these issues, and consequently facilitate the process of reproducing these results, we are going to use a simulation of the labyrinth game to create cheap samples for training a model which will be transferred to the real world.
 
-We hypothesize that the accuracy of a model trained in a medium fidelity simulation is no more than 15% worse than that of its counterpart trained in reality when deployed in the real world, while requiring 80% less real-world samples in fine-tuning. This is assuming that the @gl:RG can be minimized sufficiently.
+This leads to the research question of this thesis: whether a simulation of the labyrinth, constrained by what the physical rig can sense and actuate, is sufficient to train a model-free policy that solves the maze, and, if it is not, which part of the setup is the limiting factor. The question is posed against the CyberRunner projects, which solve the task by training on hardware @cyberrunner @cyberrunner2. Their success shows that the task is learnable with the algorithms we employ, so a shortfall in our results is attributable to the simulated environment and the task definition rather than to the task itself.
 
-We refer to @cyberrunner2 for our real-world baseline. In this paper, an accuracy of 72% was achieved by training only in the real world for 1.5 hours (or 300,000 steps at a control loop frequency of around $55 "Hz"$). Therefore, we aim for an accuracy of at least $0.85 dot 0.72=61.2%$ after fine-tuning for $0.2 dot 1.5 "h" = 18 "min"$ (or 59,400 steps). We have found that previous work on simulating the labyrinth game yielded an accuracy of TODO% in simulation @marble_maze. Thus, the relative performance degradation after transferring and fine-tuning must be no more than $("TODO"%-61.2%)/("TODO"%)$.
+Answering the question requires more than a pass or fail verdict on a training run, since a policy that does not reach the goal can fail for reasons that lie in the reward, in the observations, or in the code. We therefore read the training runs together with the successive changes made to them, namely a parallelized training scheme over a larger step budget, a wall- and hole-aware progress signal in place of Euclidean proximity, additional reward terms, full state observations and a look-ahead direction vector, and ask which of these, or which absence among them, the observed behaviour implicates.
 
-Our main goal, then, is to evaluate and minimize this performance degragation.
+Transferring such a policy to the physical rig lies outside what this thesis could complete. The real backend is itself incomplete, in that the position of the ball is not yet recovered from camera images and the identification of the dynamic parameters was abandoned. It therefore cannot act as a reference against which the simulated environment is measured. What it does provide is the operational envelope of the task, since only quantities that can be sensed and actuated on the rig can enter the task definition, as well as the physical system that the simulation is being prepared for.
 
 == Related work
 
