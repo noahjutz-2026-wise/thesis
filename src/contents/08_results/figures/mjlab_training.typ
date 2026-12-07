@@ -7,7 +7,7 @@
 #let trained = runs.filter(r => r.iterations >= 300)
 #let longest = runs.fold(none, (acc, r) => if acc == none or r.iterations > acc.iterations { r } else { acc })
 
-#let short-name(name) = {
+#let short_name(name) = {
   let parts = name.split("_")
   parts.at(0).slice(5) + " " + parts.at(1).replace("-", ":")
 }
@@ -19,13 +19,13 @@
   ("jump", [jump]),
 )
 
-#let total-terminations(s, i) = causes.fold(
+#let total_terminations(s, i) = causes.fold(
   0,
   (acc, c) => acc + s.at("Episode_Termination/" + c.at(0)).at(i),
 )
 
 #let share(s, key) = range(s.iteration.len()).map(i => {
-  let total = total-terminations(s, i)
+  let total = total_terminations(s, i)
   if total == 0 { 0 } else { s.at("Episode_Termination/" + key).at(i) / total }
 })
 
@@ -37,7 +37,7 @@
 
 #figure(
   caption: [
-    Training runs of the @gl:CR policy in the mjlab environment, all with seed 42.
+    Training runs of the @CR policy in the mjlab environment, all with seed 42.
     Left: mean episode return per PPO iteration for the three runs that trained for at least 300 iterations.
     Right: share of episode terminations by cause for the longest run (472 iterations).
     No episode terminates by reaching the goal in any run.
@@ -53,7 +53,7 @@
       ..trained.map(r => lq.plot(
         r.series.iteration,
         r.series.at("Train/mean_reward"),
-        label: short-name(r.name),
+        label: short_name(r.name),
       )),
     ),
     lq.diagram(
@@ -67,4 +67,4 @@
       )),
     ),
   )
-] <fig:mjlab-training>
+] <fig:mjlab_training>

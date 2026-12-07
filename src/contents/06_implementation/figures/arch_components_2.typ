@@ -1,10 +1,10 @@
 #import "/src/deps.typ": cetz, fletcher
 #import "/src/common/symbols.typ"
-#import "/src/common/util.typ": symbol, uml-component
+#import "/src/common/util.typ": symbol, uml_component
 
 #set text(size: 6.5pt)
 
-#let component(body, name: [component]) = uml-component(
+#let component(body, name: [component]) = uml_component(
   body,
   name: name,
   symb: symbol(symbols.symbol_module, canvas-size: auto, symbol-size: 7pt),

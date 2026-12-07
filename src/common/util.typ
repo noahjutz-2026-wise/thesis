@@ -9,7 +9,7 @@
   )
 }
 
-#let uml-component(
+#let uml_component(
   body,
   name: [component],
   symb: symbol(symbols.symbol_module, canvas-size: auto, symbol-size: 12pt),

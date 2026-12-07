@@ -19,23 +19,23 @@ Robustness to perturbations in sensing and actuation is measured by re-evaluatin
 
 The independent variables of an experiment range from individual _steps_, which make up _episodes_, which in turn belong to a single _run_. Irrespective of this hierarchy, the wall-clock time is mapped to each of these discrete variables.
 
-The runs reported here share one configuration: the simulated environment, the @gl:PPO implementation supplied by @mjlab, its observation and action spaces, default hyperparameters, and the reward function of @sec:reward. Five runs were started with the same configuration and seed, which does not isolate a factor but does show how far runs of an identical setup diverge from one another. The reward function and the observation space were revised while the experiments were under way, so runs from before a revision are not directly comparable to those after it; the results chapter reports the runs of the final configuration. Training was continued for as long as compute was available, which gives the runs their different iteration counts. Domain randomization is declared in the environment (@req:run_parameterize) and its evaluation is still outstanding.
+The runs reported here share one configuration: the simulated environment, the @PPO implementation supplied by @mjlab, its observation and action spaces, default hyperparameters, and the reward function of @sec:reward. Five runs were started with the same configuration and seed, which does not isolate a factor but does show how far runs of an identical setup diverge from one another. The reward function and the observation space were revised while the experiments were under way, so runs from before a revision are not directly comparable to those after it; the results chapter reports the runs of the final configuration. Training was continued for as long as compute was available, which gives the runs their different iteration counts. Domain randomization is declared in the environment (@req:run_parameterize) and its evaluation is still outstanding.
 
 Data is recorded at each level of this hierarchy. Per step, the environment reports the ball position in the board frame, the closest waypoint index from the progress map, and the individual reward terms. Per episode, it records the return, the length, and the termination condition. Per iteration, it records the policy entropy and the standard deviation of the action distribution, from which it can be determined how much the behaviour changes as more policy updates occur. The runs are logged to Weights & Biases #footnote[TODO cite Weights & Biases] and processed into the data set of the results chapter.
 
 == Transfer
 
-Returning to the central theme of this work, namely the transfer of models across environments, it is useful to first consider the general methodological procedure. In seeking to offload sample collection to a simulated environment, the conventional approach consists of training a model in simulation until it works reasonably well, subsequently fine-tuning it with data collected in the real world, and finally evaluating its performance. @fig:pipeline shows our experiment pipeline for @gl:S2R.
+Returning to the central theme of this work, namely the transfer of models across environments, it is useful to first consider the general methodological procedure. In seeking to offload sample collection to a simulated environment, the conventional approach consists of training a model in simulation until it works reasonably well, subsequently fine-tuning it with data collected in the real world, and finally evaluating its performance. @fig:pipeline shows our experiment pipeline for @S2R.
 
 This reference pipeline can be decomposed and reconfigured to serve different experimental objectives. To establish non-transfer baselines, the fine-tuning step may be omitted. To assess the performance of the simulated model in a more tractable setting, the model may be transferred to a different simulation rather than to the real world (sim-to-sim). Similarly, to iteratively improve the fidelity of the simulation, the order of the environments may be reversed (real-to-sim).
 
 #figure(caption: [
-  The @gl:S2R pipeline, exemplifying the research procedure. A set of parameters is defined for each experiment. A model is trained in simulation, fine-tuned in reality and finally evaluated in reality. Data is collected at each step of the way.
+  The @S2R pipeline, exemplifying the research procedure. A set of parameters is defined for each experiment. A model is trained in simulation, fine-tuned in reality and finally evaluated in reality. Data is collected at each step of the way.
 ])[
   #include "figures/experiment.typ"
 ] <fig:pipeline>
 
-Before we get into more advanced optimization techniques, we need to ensure that a naive zero-shot @gl:S2R transfer works. The requisites for this include that both the simulated and real environment share some properties: They must have identical state and action spaces and utilize compatible model architectures.
+Before we get into more advanced optimization techniques, we need to ensure that a naive zero-shot @S2R transfer works. The requisites for this include that both the simulated and real environment share some properties: They must have identical state and action spaces and utilize compatible model architectures.
 
 == Replicating physical parameters
 

@@ -1,6 +1,6 @@
 = Task
 
-The @gl:CR variant of the labyrinth game, which we will be implementing, is an episodic, indefinite-horizon, partially observable, single-agent, stationary @gl:RL task.
+The @CR variant of the labyrinth game, which we will be implementing, is an episodic, indefinite-horizon, partially observable, single-agent, stationary @RL task.
 
 == Structure
 
@@ -8,13 +8,13 @@ The task fits neatly into the definition of an episodic task due to the mandator
 
 While the labyrinth game is ideally stationary, we have found that when subjected to constant wear and tear due to high-speed motors performing movements that the rig was not laid out for during training, the wires start to fray, which may cause a shift in dynamics.
 
-While @gl:RL has been deployed in previous works to solve the generalized task of navigating a marble through a maze with holes @marble_maze, @gl:CR and subsequently our work will focus on the single layout that is used on the BRIO Labyrinth Game. The policy will memorize the path and won't be applicable to other layouts. We therefore can't refer to the problem as a navigation task, as there is a predefined path to follow, and finding it is not part of the task.
+While @RL has been deployed in previous works to solve the generalized task of navigating a marble through a maze with holes @marble_maze, @CR and subsequently our work will focus on the single layout that is used on the BRIO Labyrinth Game. The policy will memorize the path and won't be applicable to other layouts. We therefore can't refer to the problem as a navigation task, as there is a predefined path to follow, and finding it is not part of the task.
 
 == Reward Function <sec:reward>
 
 The path is fixed and known, so the reward has to express one thing above all: whether the ball advanced along it. Three properties follow for the value assigned to a ball position. It must be defined everywhere on the board, it must order positions according to their location along the path, and it must vary gradually, so that a policy is credited for incremental motion rather than only for reaching the goal. We therefore derive the dense reward from a scalar progress value that is precomputed for every board position and changes by the amount the ball has moved along the path.
 
-The path is defined in the layout file as a hand-authored polyline; @fig:waypoints shows it for the @gl:CR hard layout. The straightforward construction interpolates this polyline at $N = 500$ equidistant arc-length positions $bold(upright(w))_i in RR^2$. Each ball position $bold(upright(b))_t in RR^2$ is assigned the index of its closest waypoint,
+The path is defined in the layout file as a hand-authored polyline; @fig:waypoints shows it for the @CR hard layout. The straightforward construction interpolates this polyline at $N = 500$ equidistant arc-length positions $bold(upright(w))_i in RR^2$. Each ball position $bold(upright(b))_t in RR^2$ is assigned the index of its closest waypoint,
 
 $
   l_t = limits(arg min)_i norm(bold(upright(w))_i - bold(upright(b))_t)_2,
@@ -88,7 +88,7 @@ The reward of the environment is the change of this visibility-constrained value
 
 == Observation and Action Space
 
-A defining feature in the @gl:CR project is its ability to work with only a camera image and its derived features. Using markers on the rig and reference markers fixed in place, the plate pose and ball position are estimated. A 64 by 64 pixel greyscale subimage is attached to the observation. Finally, the next $N=5$ waypoints relative to the ball are provided.
+A defining feature in the @CR project is its ability to work with only a camera image and its derived features. Using markers on the rig and reference markers fixed in place, the plate pose and ball position are estimated. A 64 by 64 pixel greyscale subimage is attached to the observation. Finally, the next $N=5$ waypoints relative to the ball are provided.
 
 (partial observability)
 

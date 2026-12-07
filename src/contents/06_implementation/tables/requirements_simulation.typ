@@ -8,5 +8,5 @@
   [Transferability],
   [#ref_requirement("req:sim_configurability")],
   [Parameter configurability],
-  [@gl:DR],
+  [@DR],
 )

@@ -10,7 +10,7 @@
 
 #figure(
   caption: [
-    Hand-authored waypoint polyline of the @gl:CR hard layout.
+    Hand-authored waypoint polyline of the @CR hard layout.
     The path winds through the board between walls and holes.
   ],
 )[

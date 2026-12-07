@@ -1,6 +1,6 @@
 #import "/src/deps.typ": lilaq as lq
 
-#let clustered-bar(
+#let clustered_bar(
   ..data,
   barfn: lq.bar,
   total_width: 80%,
@@ -34,7 +34,7 @@
     position: top + left,
     dx: 100%,
   ),
-  ..clustered-bar(
+  ..clustered_bar(
     barfn: lq.hbar,
     arguments(
       (.1, .1, .1),

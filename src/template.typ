@@ -1,5 +1,5 @@
 #import "/src/deps.typ": booktyps, citesugar, equate, glossy
-#import "/src/glossary.typ": gl-refs, glossary
+#import "/src/glossary.typ": glossary
 
 #let _template_eq_numbering(body) = context {
   let labels = query(math.equation.where(block: true)).filter(eq => eq.has("label")).map(eq => eq.label).dedup()
@@ -77,7 +77,6 @@
 
   set math.mat(delim: "[")
 
-  show: gl-refs
   show: _template_eq_refs
 
   show: _template_subimg
