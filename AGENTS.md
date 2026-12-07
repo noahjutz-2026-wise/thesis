@@ -25,3 +25,10 @@
 - In node-based figures such as cetz or fletcher, use named anchors when reusing a coordinate, for readability
 - Do not tweak coordinates for positioning, instead make use of the relevant features, e.g. anchor positions in cetz.
 - Use syntactic sugar when possible, e.g. implicit edge ends in fletcher
+
+## Writing Style
+
+- Forward references to sections, figures, etc. are not allowed
+- LLM Fluff and formatting, such as bold text and em dashes are not allowed
+- Academic tone is required
+- Text must be concise, brief and to the point. Complex or convoluted sentences are not allowed
