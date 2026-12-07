@@ -41,7 +41,7 @@
 - Backticks / raw code should be used as sparingly as possible. It should almost exclusively be reserved for figures, tables and lists.
 - Version and dependency details belong in footnotes attached to the claim they support, never inline
 - Implementation details that justify a decision and distract from the main text usually belong in a footnote
-- Negative statements or non-statements, such as "we contributed no code to that project" are not allowed, unless they have an express purpose
+- Negative statements or non-statements, such as "we contributed no code to that project", "default values were used", etc. are not allowed, unless they have an express purpose
 
 ## Incremental interactive writing workflow
 
