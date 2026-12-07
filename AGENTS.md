@@ -7,24 +7,27 @@
 - Processed data for diagrams etc. are tracked in the thesis-data submodule at https://github.com/noahjutz-2026-wise/thesis-data
 - Bibliography keys are stored in the thesis-literature submodule at https://github.com/noahjutz-2026-wise/thesis-literature. The files tracked here are auto-generated and therefore may not be changed.
 
-## Typst project Structure
+## Code Style
+
+- Use default values whenever possible. Do not customize parameters for visual purposes unless explicitly told otherwise.
+- Do not wrap code in a function unless it makes sense to do so
+
+### Typst project Structure
 
 - /src is the root
 - Only "absoulte" paths relative to /src are used
 - external dependencies may only be assigned once in /src/deps.typ
 
-## Agent Workflow
-
-- To avoid clashing with user, unless explicitly told otherwise, use your own branch agent-* in the repo and submodules
-- Use default values whenever possible. Do not customize parameters for visual purposes unless explicitly told otherwise.
-- Do not wrap code in a function unless it makes sense to do so
-- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Glossary terms are distinguished from other typst labels in that they are always capitalized, i.e. the first letter is uppercase.
-
-## Figures
+### Figures
 
 - In node-based figures such as cetz or fletcher, use named anchors when reusing a coordinate, for readability
 - Do not tweak coordinates for positioning, instead make use of the relevant features, e.g. anchor positions in cetz.
 - Use syntactic sugar when possible, e.g. implicit edge ends in fletcher
+
+## General Agent Workflow
+
+- To avoid clashing with user, unless explicitly told otherwise, if the task is large, use your own branch agent-* in the repo and submodules
+- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Glossary terms are distinguished from other typst labels in that they are always capitalized, i.e. the first letter is uppercase.
 
 ## Writing Style
 
