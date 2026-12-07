@@ -6,7 +6,7 @@
 
 = System Design
 
-This chapter describes the software developed to test the hypothesis formulated in the problem statement. Testing it requires a physical labyrinth and a simulated counterpart that are comparable with respect to their dynamics, observations and learning algorithm. The chapter first gives an overview of the components of the system and the dependencies between them (@sec:architecture). It then describes each component in the order in which its artifacts are produced: the real backend, which senses and actuates the physical labyrinth (@sec:real); the MuJoCo backend, which represents the labyrinth in simulation (@sec:sim); the environments that define the learning task on top of both (@sec:task); and the runtimes that train policies in them (@sec:runtime).
+This chapter describes the software developed to test the hypothesis formulated in the problem statement. Testing it requires a physical labyrinth and a simulated counterpart that are comparable with respect to their dynamics, observations and learning algorithm. The chapter first gives an overview of the components of the system and the dependencies between them (@sec:architecture). It then describes each component in the order in which its artifacts are produced: the real backend, which senses and actuates the physical labyrinth (@sec:real); the simulated backend, which represents the labyrinth in simulation (@sec:sim); the environments that define the learning task on top of both (@sec:task); and the runtimes that train policies in them (@sec:runtime).
 
 == Architectural Overview <sec:architecture>
 
@@ -119,17 +119,15 @@ The exported meshes are assembled into the MuJoCo XML model, which is the core a
 
 === System Identification <sec:sim_sysid>
 
-Accurately replicating the dynamics of the system requires selecting a set of parameters such as friction coefficients and gear ratios. We use a gray-box system identification method, in which we explicitly measure certain values such as body weights and dimensions, and approximate the remaining parameters using regression methods (@fig:sysid).
-
-// Preliminary; split as follows once final.
-- Measured directly: masses of the ball and the board, dimensions of the board and the maze (TODO confirm which of these are taken from CAD and which are measured).
-- Identified by regression: joint friction and damping, actuator gain and gear ratio, motor speed limit, contact parameters between ball and board, and actuation and sensing latency #footnote[TODO replace this list with the final set of attributes that need tuning, and state for each whether it is measured or identified.].
+Accurately replicating the dynamics of the system requires selecting a set of parameters such as friction coefficients and gear ratios. We use a gray-box system identification method, in which certain values such as body weights and dimensions are measured, and the remaining parameters are estimated by regression (@fig:sysid). The masses of the ball and of the board and the dimensions of the board and of the maze are measured or taken from the @CAD model. The parameters that remain are the gain of the two actuators and the armature and friction loss of the two hinges, which gives six free parameters with bounds that keep them physically plausible.
 
 #figure(caption: [Black-box residual optimization])[
   #include "figures/sysid.typ"
 ] <fig:sysid>
 
-The identification procedure uses the system identification package of MuJoCo. The real backend drives the actuators with prescribed excitation signals and records the resulting sensor measurements together with the commands, using the dedicated clients mentioned in @sec:real_arch. The same command sequence is then replayed in the simulation. The residual, which is the difference between the measured and the simulated sensor trajectories, is minimized with respect to the free parameters by nonlinear least squares, within bounds that keep the parameters physically plausible. Parameters that were measured directly are held fixed. The optimized values are written back into the MuJoCo XML model. // TODO confirm optimizer, bounds, and whether uncertainty estimates of the parameters are used.
+The identification uses the system identification module of @MuJoCo. The real backend drives the actuators with prescribed excitation signals and records the readings of the inertial sensor together with the commands, using the dedicated clients mentioned in @sec:real_arch; the recordings are sampled at 50 Hz. The same command sequence is replayed in the model, and the module minimizes the residual between the recorded and the simulated sensor trajectories with respect to the six parameters, within their bounds.
+
+The parameter values the model carries were chosen by hand, at values at which the simulated board responds plausibly to commands. The values obtained from the identification and the quality of the fit are reported in the results chapter.
 
 The delay between the capture of a frame and its availability to the process is measured over one thousand frames, as the difference between the capture timestamp reported by the camera and the host clock at the moment the frame has been read. It excludes the processing of the frame and is reported in the results chapter.
 
@@ -138,7 +136,7 @@ The delay between the capture of a frame and its availability to the process is 
 An environment defines what a learning algorithm observes, which actions it can take, which rewards it receives, and when an episode terminates. The definition of these quantities has to be identical in the real and the simulated domain for the outcomes of the two to be comparable (@req:run_comparability). It is derived from what is possible on the physical rig, since only quantities that can be sensed and actuated there can be part of it. The simulated environment is then built to match this definition, not the other way round.
 
 #figure(
-  todo_fig[A single task definition (observation, action, reward, termination) at the center, implemented by the real environment on top of the real backend and by the mjlab environment on top of the MuJoCo backend, with the real domain marked as the source of the constraints.],
+  todo_fig[A single task definition (observation, action, reward, termination) at the center, implemented by the real environment on top of the real backend and by the mjlab environment on top of the simulated backend, with the real domain marked as the source of the constraints.],
   caption: [A common task definition implemented in both domains.],
 ) <fig:task_alignment>
 
