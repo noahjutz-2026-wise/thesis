@@ -42,6 +42,7 @@
 - Version and dependency details belong in footnotes attached to the claim they support, never inline
 - Implementation details that justify a decision and distract from the main text usually belong in a footnote
 - Negative statements or non-statements, such as "we contributed no code to that project", "default values were used", etc. are not allowed, unless they have an express purpose
+- When citing a publication along with a name (e.g. mjlab, MuJoCo, CoACD), it shall only be cited once, the first time the name is introduced, immediately after the name. It shall not be cited each time it appears.
 
 ## Agent Workflow
 
