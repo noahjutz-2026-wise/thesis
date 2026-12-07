@@ -12,7 +12,7 @@
 - Use default values whenever possible. Do not customize parameters for visual purposes unless explicitly told otherwise.
 - Do not wrap code in a function unless it makes sense to do so
 - Never use dashes in typst identifiers (functions, variables, labels, file names, etc.) Always use snake case.
-- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Never use the :long, :both, etc. variants, except for in headings, where it should always be :both. Use :an when the article is required.
+- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Never use the :long, :both, etc. variants, except for in headings, where it should always be :long. Use :an when the article is required.
 - Reference labels are grouped into: Figure (`fig:`), Table (`tbl:`), section (`sec:`), bibliography (no prefix; derived from auto-generated sources.yaml, always uncapitalized), glossary (no prefix; always capitalized)
 
 ### Typst project Structure
