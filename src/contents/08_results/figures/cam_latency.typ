@@ -1,7 +1,7 @@
 #import "/src/deps.typ": komet, lilaq as lq, suiji
 
 
-#let data = csv("/vendor/data/cam_latency.csv").slice(1).flatten().map(float)
+#let data = csv("/vendor/data/cam_latency.csv").slice(1).flatten().map(float).map(x => x * 1000)
 
 #let (counts, edges) = komet.histogram(data, bins: 50)
 #let interval = edges.at(1) - edges.at(0)
@@ -9,8 +9,9 @@
 #lq.diagram(
   width: 100%,
   xaxis: (
-    // ticks: edges.chunks(10).map(array.first),
+    label: [latency in ms],
     ticks: auto,
+    exponent: none,
   ),
   lq.bar(
     offset: interval / 2,

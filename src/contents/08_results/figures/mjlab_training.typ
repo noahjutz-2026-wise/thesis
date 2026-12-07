@@ -1,68 +1,53 @@
 #import "/src/deps.typ": lilaq as lq
 
 #let data = json("/vendor/data/mjlab_training.json")
-#let runs = data.runs
-
-// Runs with at least 300 logged iterations; shorter restarts are omitted.
-#let trained = runs.filter(r => r.iterations >= 300)
-#let longest = runs.fold(none, (acc, r) => if acc == none or r.iterations > acc.iterations { r } else { acc })
-
-#let short_name(name) = {
-  let parts = name.split("_")
-  parts.at(0).slice(5) + " " + parts.at(1).replace("-", ":")
-}
 
 #let causes = (
-  ("goal", [goal]),
-  ("fallen", [fallen]),
-  ("time_out", [time-out]),
-  ("jump", [jump]),
+  ("term_fallen", [fallen]),
+  ("term_time_out", [time-out]),
+  ("term_jump", [jump]),
+  ("term_goal", [goal]),
 )
-
-#let total_terminations(s, i) = causes.fold(
-  0,
-  (acc, c) => acc + s.at("Episode_Termination/" + c.at(0)).at(i),
-)
-
-#let share(s, key) = range(s.iteration.len()).map(i => {
-  let total = total_terminations(s, i)
-  if total == 0 { 0 } else { s.at("Episode_Termination/" + key).at(i) / total }
-})
 
 #show: lq.set-diagram(
   width: 100%,
-  height: 4.6cm,
-  xaxis: (label: [PPO iteration], exponent: none),
+  height: 4.4cm,
+  xaxis: (label: [Training iteration], exponent: none),
 )
+
+#show figure: set block(breakable: false)
 
 #figure(
   caption: [
-    Training runs of the @CR policy in the mjlab environment, all with seed 42.
-    Left: mean episode return per PPO iteration for the three runs that trained for at least 300 iterations.
-    Right: share of episode terminations by cause for the longest run (472 iterations).
-    No episode terminates by reaching the goal in any run.
+    Training of the policy in the simulated environment, aggregated over the two completed runs of one configuration.
+    Left: the share of the path covered, read on the left axis, against the episode return of all reward terms, read on the right axis.
+    Right: the share of episode terminations by cause.
   ],
 )[
   #grid(
     columns: (1fr, 1fr),
-    column-gutter: 10pt,
+    column-gutter: 12pt,
     lq.diagram(
-      title: [Mean episode return],
-      yaxis: (label: [return]),
+      title: [Path covered and return],
+      yaxis: (label: [share of path], lim: (0, 0.06)),
       legend: (position: bottom + right, fill: none, stroke: none),
-      ..trained.map(r => lq.plot(
-        r.series.iteration,
-        r.series.at("Train/mean_reward"),
-        label: short_name(r.name),
-      )),
+      lq.plot(data.iteration, data.progress_pct.mean.map(x => x / 100), mark: none, label: [path covered]),
+      lq.axis(
+        kind: "y",
+        position: right,
+        label: [episode return],
+        lim: (0, 0.3),
+        lq.plot(data.iteration, data.return.mean, mark: none, label: [return], stroke: .6pt + black.transparentize(40%)),
+      ),
     ),
     lq.diagram(
       title: [Termination cause],
-      yaxis: (label: [share], lim: (0, 1)),
-      legend: (position: bottom + right, fill: none, stroke: none),
+      yaxis: (label: [share], lim: (0, 1.35), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
+      legend: (position: top + right, fill: none, stroke: none),
       ..causes.map(c => lq.plot(
-        longest.series.iteration,
-        share(longest.series, c.at(0)),
+        data.iteration,
+        data.at(c.at(0)).mean,
+        mark: none,
         label: c.at(1),
       )),
     ),

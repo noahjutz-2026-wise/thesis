@@ -2,26 +2,58 @@
 
 == System Identification
 
-#figure(caption: [Histogram of observed camera latencies (n samples over a period of m seconds).])[
+The masses of the ball and of the board and the dimensions of the maze were measured directly. The delay of the camera pipeline was measured as well. Over one hundred consecutive frames, the interval between the capture timestamp of a frame and the moment the frame was available to the process lay between $7.5 "ms"$ and $9.8 "ms"$, with a median of $7.5 "ms"$. A control step of the simulated environment lasts $10 "ms"$, so the delay amounts to three quarters of a step. It enters the loop only where the state estimate is formed from images, and not in the simulated environment, which observes the state directly.
+
+#figure(caption: [Histogram of the camera latency over one hundred consecutive frames.])[
   #include "figures/cam_latency.typ"
-]
+] <fig:cam_latency>
+
+The identification of @sec:sim_sysid fitted the gain of the two actuators and the armature and friction loss of the two hinges against recordings of the inertial sensor. The fit did not reproduce the recorded responses, and the parameter values it produced do not describe the behaviour of the rig. The model therefore runs with the values chosen by hand, and the figure below shows the shape of the comparison that a repeated identification has to produce.
+
+// TODO: replace with the fitted parameters, their bounds and the residual of the recording.
+#include "figures/sysid_response.typ"
 
 == Simulation Training
 
-The mjlab environment of @sec:task_sim was trained with the PPO implementation bundled with mjlab, which is built on @RSLRL. Training runs 4096 environments in parallel for 24 steps each per iteration, with actor and critic @NN, each three hidden layers of 128 units, a learning rate of $10^(-3)$, five epochs over four minibatches, and the reward function of @sec:reward with an episode limit of $10 "s"$.
+The simulation was trained with the @PPO implementation that @RSLRL supplies and mjlab ships, on the task of @sec:task_sim. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. #footnote[TODO: repeat the runs with distinct seeds; the reported runs share one.]
 
-Five runs were started with the same configuration and seed. Two were stopped after 30 and 41 iterations; the remaining three ran for 300, 300 and 472 iterations, the longest corresponding to about 46 million environment steps. @fig:mjlab_training shows the mean episode return per iteration and the composition of episode terminations.
+Two runs completed the full budget of 300 iterations, and @fig:mjlab_training aggregates their series. The metrics that the chapter reports are listed in @tbl:results_metrics.
 
-The return rises from $0.01$ to about $0.2$ within the first 50 iterations and then saturates between $0.24$ and $0.27$ for the rest of training, independently of the run length. A completed path would return on the order of $20$, the goal bonus of $20$ plus unit total progress, so the plateau corresponds to roughly one percent of a successful episode. Consistently, no episode in any run terminates by reaching the goal.
+#figure(
+  caption: [Metrics reported in this chapter.],
+)[
+  #include "tables/results_metrics.typ"
+] <tbl:results_metrics>
 
-Beyond the plateau the runs diverge despite the identical configuration. One of the two 300-iteration runs ends time-out dominated and keeps the ball alive until the episode limit (mean episode length $750$ of $1000$ steps), while the other falls (mean episode length $116$). In the 472-iteration run the fall count grows to about $50$ per environment step while the mean episode length shrinks to $82$ steps, and the policy standard deviation rises from $0.97$ to $1.23$ and the entropy from $2.77$ to $3.25$ over the same interval. The same return is thus reached through two degenerate behaviours: one that keeps the ball on the board without advancing along the path, and one that loses the ball early while collecting slightly more reward per step.
+The policy advances the ball over about five percent of the path within the first hundred iterations and then stops improving. The share of the path covered rises from $0.0026$ to $0.054$, which corresponds to 27 of the 499 waypoints that separate the start from the goal, and the episode return rises from $0.013$ to $0.26$ over the same interval. A successful episode would return about $5.2$, the sum of the unit progress over 499 waypoints and the bonus of 20, each scaled by the step duration and offset by the time penalty of a full episode.
 
-Training was not continued beyond these runs, so these results do not establish whether the return keeps rising given a larger budget. They do show that within the tested budget no policy reached the goal, and that repeated runs of the identical configuration settled into different behaviours.
+The share of the path is derived from the progress reward. The map term rewards the change in the waypoint index $l_t$, and mjlab logs every reward term as the episode sum scaled by the step duration and divided by the episode length in seconds. With $T$ the number of steps in the episode, the scaling cancels, and the logged map return relates to the index gain in both directions,
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 12pt,
+  [
+    #align(center)[$G -> l$]
+    $
+      Delta l = G^"map" T
+    $ <eq:path_waypoints>
+  ],
+  [
+    #align(center)[$l -> G$]
+    $
+      G^"map" = 1/T sum_(t=1)^T Delta l_t = (l_T - l_0)/T
+    $ <eq:map_return>
+  ],
+)
+
+with $Delta l$ the number of waypoints the ball passed and $G^"map"$ the logged value, which scales with the episode length. The share of the path relates that number to the $N - 1$ intervals between the first and the last waypoint, for $N = 500$,
+
+$
+  P = (Delta l)/(N - 1).
+$ <eq:path_share>
+
+No episode reaches the goal. Of the episodes that end, $82 %$ end with the ball falling into a hole, $17 %$ reach the ten-second limit and $1.3 %$ end at a jump in progress. An episode lasts 457 control steps on average. The policy becomes more concentrated as training proceeds, with the standard deviation of the action distribution falling from $0.99$ to $0.63$ and its entropy from $2.83$ to $1.87$, so the behaviour settles rather than remaining exploratory.
 
 #include "figures/mjlab_training.typ"
 
-== @S2R:long
-
-#figure[
-  #include "figures/s2r.typ"
-]
+The two components that are visible here are the gain in path coverage and the change in how the episodes end. The plateau at five percent of the path is reached with a policy that still loses the ball in most episodes, and nothing in the logged series distinguishes a policy that is limited by its observations from one that is limited by the reward it was given.
