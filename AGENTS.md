@@ -11,6 +11,9 @@
 
 - Use default values whenever possible. Do not customize parameters for visual purposes unless explicitly told otherwise.
 - Do not wrap code in a function unless it makes sense to do so
+- Never use dashes in typst identifiers (functions, variables, labels, file names, etc.) Always use snake case.
+- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Glossary terms are distinguished from other typst labels in that they are always capitalized, i.e. the first letter is uppercase.
+- Reference labels are grouped into: Figure (`fig:`), Table (`tbl:`), section (`sec:`), bibliography (no prefix; derived from auto-generated sources.yaml, always uncapitalized), glossary (no prefix; always capitalized)
 
 ### Typst project Structure
 
@@ -27,7 +30,6 @@
 ## General Agent Workflow
 
 - To avoid clashing with user, unless explicitly told otherwise, if the task is large, use your own branch agent-* in the repo and submodules
-- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Glossary terms are distinguished from other typst labels in that they are always capitalized, i.e. the first letter is uppercase.
 
 ## Writing Style
 
