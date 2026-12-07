@@ -28,7 +28,18 @@
 
 ## Writing Style
 
-- Forward references to sections, figures, etc. are not allowed
+- Forward references to sections, figures, etc. are not allowed, except to the appendix
 - LLM Fluff and formatting, such as bold text and em dashes are not allowed
 - Academic tone is required
 - Text must be concise, brief and to the point. Complex or convoluted sentences are not allowed
+- Bullet points are not used in the thesis body unless explicitly requested; everything is prose
+- Code identifiers of third-party software are not written inline; describe the artifact in words
+- Version and dependency details belong in footnotes attached to the claim they support, never inline
+
+## Incremental interactive writing workflow
+
+- Maintain files that are not checked into git to persist workflow status and context.
+- Keep track of a structured todo list in order to stay on topic without diverging from the central goals, even when the user is not making explicit instructions
+- Keep an extremely concise summary of the entire thesis in text form up to date, in order to make sure the general flow makes sense, and to prevent duplicates, out of order sections, dangling sections, or outdated contents.
+- Summarize changes in each conversation turn in a succinct way that does not repeat the wording produced in the thesis.
+- Verify statements against code in thesis-practice. Avoid making up untrue statements. Clarify with user if unsure
