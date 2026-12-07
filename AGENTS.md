@@ -12,7 +12,7 @@
 - Use default values whenever possible. Do not customize parameters for visual purposes unless explicitly told otherwise.
 - Do not wrap code in a function unless it makes sense to do so
 - Never use dashes in typst identifiers (functions, variables, labels, file names, etc.) Always use snake case.
-- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Glossary terms are distinguished from other typst labels in that they are always capitalized, i.e. the first letter is uppercase.
+- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Never use the :long, :both, etc. variants, except for in headings, where it should always be :both. Use :an when the article is required.
 - Reference labels are grouped into: Figure (`fig:`), Table (`tbl:`), section (`sec:`), bibliography (no prefix; derived from auto-generated sources.yaml, always uncapitalized), glossary (no prefix; always capitalized)
 
 ### Typst project Structure
@@ -50,3 +50,4 @@
 - Keep an extremely concise summary of the entire thesis in text form up to date, in order to make sure the general flow makes sense, and to prevent duplicates, out of order sections, dangling sections, or outdated contents.
 - Summarize changes in each conversation turn in a succinct way that does not repeat the wording produced in the thesis.
 - Verify statements against code in thesis-practice. Avoid making up untrue statements. Clarify with user if unsure
+- When editing sections, if the previous version did not fully satisfy the requirements in this document (code style, writing style, etc.), touch them up in place
