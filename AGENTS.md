@@ -18,7 +18,7 @@
 - To avoid clashing with user, unless explicitly told otherwise, use your own branch agent-* in the repo and submodules
 - Use default values whenever possible. Do not customize parameters for visual purposes unless explicitly told otherwise.
 - Do not wrap code in a function unless it makes sense to do so
-- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation.
+- Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation. Glossary terms are distinguished from other typst labels in that they are always capitalized, i.e. the first letter is uppercase.
 
 ## Figures
 
@@ -33,8 +33,10 @@
 - Academic tone is required
 - Text must be concise, brief and to the point. Complex or convoluted sentences are not allowed
 - Bullet points are not used in the thesis body unless explicitly requested; everything is prose
-- Code identifiers of third-party software are not written inline; describe the artifact in words
+- Backticks / raw code should be used as sparingly as possible. It should almost exclusively be reserved for figures, tables and lists.
 - Version and dependency details belong in footnotes attached to the claim they support, never inline
+- Implementation details that justify a decision and distract from the main text usually belong in a footnote
+- Negative statements or non-statements, such as "we contributed no code to that project" are not allowed, unless they have an express purpose
 
 ## Incremental interactive writing workflow
 
