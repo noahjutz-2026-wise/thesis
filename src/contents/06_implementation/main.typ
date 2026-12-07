@@ -113,7 +113,7 @@ While generating meshes directly is computationally faster and can accelerate pr
   #include "figures/maze_cad_geometry.typ"
 ] <fig:maze_model>
 
-=== MuJoCo Model <sec:sim_xml>
+=== Simulated Model <sec:sim_xml>
 
 The exported meshes are assembled into the MuJoCo XML model, which is the core artifact of the backend. Besides the collision geometry of the maze and the ball, the model defines the hinges that tilt the board, the actuators that drive them, and the sensors whose outputs correspond to the quantities provided by the real backend. The physical parameters of the model are the subject of the following section.
 
@@ -144,7 +144,7 @@ An environment defines what a learning algorithm observes, which actions it can 
 
 The real environment is a Gymnasium environment that wraps the real backend. It subscribes to the state estimates, assembles them into observations of the same shape as those of the simulated environment, translates actions into motor commands, and computes rewards and terminations from the estimated state, among them the progress along the path and the fall of the ball into a hole. The environment is implemented, but it cannot run, since the observations require the position of the ball and the backend publishes the board angles only (@sec:real_cv).
 
-=== mjlab Environment <sec:task_sim>
+=== Simulated Environment <sec:task_sim>
 
 The simulated environment is an mjlab task @mjlab built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated (@req:run_eval). The observations are the quantities that the rig makes accessible without a vision pipeline: the linear and angular velocity of the board, its projected gravity vector, the positions and velocities of the two hinges, the linear and angular velocity of the ball, and the action of the previous step. The action sets a torque for each of the two hinges, and it is applied every fifth simulation step, so that the agent acts at fifty hertz while the physics runs at two hundred and fifty.
 
@@ -167,6 +167,6 @@ A runtime trains policies in an environment. We build on existing frameworks for
 Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on RLlib @rllib for the learning algorithms, imports and exports policies for use in either domain (@req:run_checkpoint), and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
 
 
-=== mjlab Runtime <sec:runtime_sim>
+=== Simulated Runtime <sec:runtime_sim>
 
 The mjlab runtime is provided by the framework. Training is started from the entry points of mjlab, with the algorithms supplied by @RSLRL @rsl_rl2025, and metrics are written to @WandB. The runs share a single seed.
