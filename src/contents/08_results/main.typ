@@ -54,6 +54,10 @@ $ <eq:path_share>
 
 No episode reaches the goal. Of the episodes that end, $82 %$ end with the ball falling into a hole, $17 %$ reach the ten-second limit and $1.3 %$ end at a jump in progress. An episode lasts 457 control steps on average. The policy becomes more concentrated as training proceeds, with the standard deviation of the action distribution falling from $0.99$ to $0.63$ and its entropy from $2.83$ to $1.87$, so the behaviour settles rather than remaining exploratory.
 
+Where the ball spends its time follows from the same series. @fig:ball_positions discretizes the board into cells of one centimetre and counts the mean ball position of each iteration, and the samples concentrate in a few cells around $x = -50 "mm"$, $y = 90 "mm"$, toward the upper left of the board. The policy therefore holds the ball in one region instead of moving it along the path.
+
+
 #include "figures/mjlab_training.typ"
+#include "figures/ball_positions.typ"
 
 The two components that are visible here are the gain in path coverage and the change in how the episodes end. The plateau at five percent of the path is reached with a policy that still loses the ball in most episodes, and nothing in the logged series distinguishes a policy that is limited by its observations from one that is limited by the reward it was given.
