@@ -70,19 +70,16 @@ The backend is a Python project with locked dependency versions, packaged as a c
 
 === Computer Vision <sec:real_cv>
 
-State estimation from camera images constitutes the bulk of the backend. The pipeline recovers the position of the ball in the coordinate frame of the board, and the pose of the board relative to the camera, using classical methods of @CV implemented with OpenCV #footnote[TODO cite OpenCV]. It depends on two artifacts that are produced once per setup of the rig: the intrinsic parameters and distortion coefficients of the fisheye camera, obtained by a calibration procedure, and the image positions of reference markers on the board, selected manually in a fixed order. At runtime, the pipeline undistorts each frame, relates the image to the plane of the board by means of the marker correspondences, and locates the ball by color thresholding within a small sub-patch of the frame. The resulting estimates are published with the timestamp of the frame they were computed from, and are combined with the inertial measurements of the board.
+The backend estimates the pose of the board from camera images. It is built from two artifacts produced once per setup of the rig: the intrinsic parameters and distortion coefficients of the fisheye camera, obtained by calibration, and the image positions of eight reference dots on the board, four at the corners of the outer frame and four at the corners of the inner playing area, both in the plane of the board.
+
+At runtime each frame is blurred, converted to a hue, saturation and value representation and segmented into a mask. The dots are localised as blobs within a patch around their position in the previous frame, and a perspective-n-point problem is solved for each of the two rectangles separately, from the image points and their known coordinates on the board, using classical methods of @CV implemented with OpenCV #footnote[TODO cite OpenCV]. Since both rectangles are seen by the same camera, the rotation of the inner with respect to the outer rectangle is the tilt of the board relative to its frame, from which roll, pitch and yaw follow. Each estimate is published with the timestamp of the frame it was computed from.
+
+The position of the ball is not estimated. Recovering it requires the homography between the plane of the board and the image, illustrated in @fig:homography, which has not been implemented. The estimate published by the backend is therefore restricted to the board angles, and these do not determine the state of the game: neither the position of the ball along the path nor a reward derived from it can be evaluated without it. The backend is unfinished in this respect, and it cannot drive a policy until the ball is localised.
 
 #figure(
-  todo_fig[Pipeline from a raw camera frame to the ball position in board coordinates and the board pose, with the calibration artifacts shown as inputs.],
+  todo_fig[Pipeline from a raw camera frame to the board angles, with the calibration artifacts shown as inputs.],
   caption: [Overview of the state estimation pipeline.],
 ) <fig:cv_pipeline>
-
-// TODO: subsections or paragraphs
-- Camera model and fisheye calibration (camera intrinsics).
-- Marker selection (`markers.csv`); board pose via PnP and the homography to the board plane.
-- Ball detection with `inRange` in a sub-patch; robustness to lighting and occlusion; behavior when the ball is lost.
-- Latency of the pipeline and how it is measured.
-- Use of the inertial measurements, and why no Kalman filter is used.
 
 == Simulated Backend <sec:sim>
 
@@ -133,6 +130,8 @@ Accurately replicating the dynamics of the system requires selecting a set of pa
 ] <fig:sysid>
 
 The identification procedure uses the system identification package of MuJoCo. The real backend drives the actuators with prescribed excitation signals and records the resulting sensor measurements together with the commands, using the dedicated clients mentioned in @sec:real_arch. The same command sequence is then replayed in the simulation. The residual, which is the difference between the measured and the simulated sensor trajectories, is minimized with respect to the free parameters by nonlinear least squares, within bounds that keep the parameters physically plausible. Parameters that were measured directly are held fixed. The optimized values are written back into the MuJoCo XML model. // TODO confirm optimizer, bounds, and whether uncertainty estimates of the parameters are used.
+
+The delay between the capture of a frame and its availability to the process is measured over one thousand frames, as the difference between the capture timestamp reported by the camera and the host clock at the moment the frame has been read. It excludes the processing of the frame and is reported in the results chapter.
 
 == Environments <sec:task>
 
