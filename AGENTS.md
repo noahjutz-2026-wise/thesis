@@ -1,6 +1,10 @@
 # AGENTS.md
 
-## General Project Structure
+## Usage
+
+- The project must be possible to compile using only the mise tools using the README instructions
+
+### General Project Structure
 
 - submodules are in vendor/
 - Raw data are not stored in this project or any submodule
@@ -27,10 +31,6 @@
 - Do not tweak coordinates for positioning, instead make use of the relevant features, e.g. anchor positions in cetz.
 - Use syntactic sugar when possible, e.g. implicit edge ends in fletcher
 
-## General Agent Workflow
-
-- To avoid clashing with user, unless explicitly told otherwise, if the task is large, use your own branch agent-* in the repo and submodules
-
 ## Writing Style
 
 - Forward references to sections, figures, etc. are not allowed, except to the appendix
@@ -43,7 +43,11 @@
 - Implementation details that justify a decision and distract from the main text usually belong in a footnote
 - Negative statements or non-statements, such as "we contributed no code to that project", "default values were used", etc. are not allowed, unless they have an express purpose
 
-## Incremental interactive writing workflow
+## Agent Workflow
+
+- To avoid clashing with user, unless explicitly told otherwise, if the task is large, use your own branch agent-* in the repo and submodules
+
+### Incremental interactive writing workflow
 
 - Maintain files that are not checked into git to persist workflow status and context.
 - Keep track of a structured todo list in order to stay on topic without diverging from the central goals, even when the user is not making explicit instructions
