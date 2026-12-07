@@ -141,6 +141,10 @@
     short: "OCI",
     long: "Open Container Initiative",
   ),
+  gRPC: (
+    short: "gRPC",
+    long: "gRPC Remote Procedure Call",
+  ),
 )
 
 #let glossary = (
