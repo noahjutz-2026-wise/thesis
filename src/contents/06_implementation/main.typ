@@ -101,7 +101,7 @@ The project was not adopted. It does not model the mechanics of the rig: the maz
 
 A range of simulators targeting robotics and @RL research is available. Isaac Lab is a highly configurable framework, but its scope and infrastructure exceed the requirements of a single tilting maze. Gazebo is closely coupled to @ROS, which the CyberRunner project employs, but we preferred a more contemporary toolchain that is not dependent on that ecosystem. General-purpose game engines such as Godot and Unreal Engine have likewise been used for @RL.
 
-We chose @MuJoCo @mujoco for its computational performance, in particular its GPU-parallel implementation MuJoCo Warp #footnote[TODO cite MuJoCo Warp]. It is also well suited to articulated mechanisms with hinges and actuators, and it provides a dedicated system identification package that is used to model the actuator dynamics (@sec:sim_sysid). Its collision detection requires concave shapes such as the maze to be decomposed into convex sub-shapes (@sec:sim_cad).
+We chose @MuJoCo @mujoco for its computational performance, in particular its GPU-parallel implementation @MuJoCo Warp #footnote[TODO cite MuJoCo Warp]. It is also well suited to articulated mechanisms with hinges and actuators, and it provides a system identification module that is used to model the actuator dynamics (@sec:sim_sysid). Its collision detection requires concave shapes such as the maze to be decomposed into convex sub-shapes (@sec:sim_cad).
 
 === Maze Geometry <sec:sim_cad>
 
@@ -142,11 +142,15 @@ An environment defines what a learning algorithm observes, which actions it can 
 
 === Real Environment <sec:task_real>
 
-The real environment is a Gymnasium environment that wraps the real backend. It subscribes to the state estimates published by the backend, assembles them into observations, translates actions into motor commands, and computes rewards and terminations from the estimated state. // TODO: this component may be replaced by an environment based on MuJoCo Playground; revise once decided.
+The real environment is a Gymnasium environment that wraps the real backend. It subscribes to the state estimates, assembles them into observations of the same shape as those of the simulated environment, translates actions into motor commands, and computes rewards and terminations from the estimated state, among them the progress along the path and the fall of the ball into a hole. The environment is implemented, but it cannot run, since the observations require the position of the ball and the backend publishes the board angles only (@sec:real_cv).
 
 === mjlab Environment <sec:task_sim>
 
-The simulated environment is an mjlab task @mjlab built on the simulated backend. It declares observations, actions, rewards, and terminations through mjlab's manager-based API, and in addition defines the metrics by which policies are evaluated (@req:run_eval). Per-episode randomization of the physical parameters of the model for @DR is declared in the same way (@req:run_parameterize). mjlab simulates large numbers of instances of the environment in parallel on a GPU, using MuJoCo Warp as the physics engine; this is handled by the framework and is not part of the environment definition. The simulated environment is accordingly not a Gymnasium environment, which sets it apart from the real environment even though both implement the same task definition.
+The simulated environment is an mjlab task @mjlab built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated (@req:run_eval). The observations are the quantities that the rig makes accessible without a vision pipeline: the linear and angular velocity of the board, its projected gravity vector, the positions and velocities of the two hinges, the linear and angular velocity of the ball, and the action of the previous step. The action sets a torque for each of the two hinges, and it is applied every fifth simulation step, so that the agent acts at fifty hertz while the physics runs at two hundred and fifty.
+
+Rewards and terminations follow the definitions of @sec:reward and @sec:task_structure, and are therefore identical in both domains. The framework supplies the event terms through which the physical parameters of the model can be randomized for @DR (@req:run_parameterize).
+
+mjlab simulates many instances of the environment in parallel on a GPU, using @MuJoCo Warp as the physics engine, which is handled by the framework and does not enter the task definition. The environment is accordingly not a Gymnasium environment, which distinguishes it from the real environment although both implement the same task definition.
 
 == Runtimes <sec:runtime>
 
@@ -160,15 +164,9 @@ A runtime trains policies in an environment. We build on existing frameworks for
 
 === Real Runtime <sec:runtime_real>
 
-Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously, and cannot be copied. The real runtime therefore wraps the real environment with the means to train in these conditions. It builds on RLlib @rllib for the learning algorithms, and logs to Weights & Biases #footnote[TODO cite Weights & Biases]. It is used to train and fine-tune policies on the rig (@req:run_baselines), and to import and export them (@req:run_checkpoint). // TODO: may be succeeded by mjlab or MuJoCo Playground; revise once decided.
+Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on RLlib @rllib for the learning algorithms, imports and exports policies for use in either domain (@req:run_checkpoint), and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
 
-// TODO: elaborate. Ideas:
-- Control loop with a fixed step duration, whose clock rate is set by the runtime.
-- Batched policy updates, so that learning does not interrupt the control loop.
-- Export and import of policy modules between the two domains, and between runtimes.
-- Support for multiple algorithms (PPO, DreamerV3), with identical observation and action spaces.
-- Metrics logger that aggregates episode statistics for Weights & Biases (@req:run_data).
 
 === mjlab Runtime <sec:runtime_sim>
 
-The mjlab runtime is provided by the framework. Training is started through the entry points of mjlab, with the RL algorithms supplied by rsl-rl @rsl_rl2025, and metrics are logged to Weights & Biases.
+The mjlab runtime is provided by the framework. Training is started from the entry points of mjlab, with the algorithms supplied by @RSLRL @rsl_rl2025, and metrics are written to @WandB. The runs share a single seed.

@@ -106,6 +106,9 @@
     short: "ZMQ",
     long: "ZeroMQ",
   ),
+  RSLRL: (
+    short: "rsl-rl",
+  ),
 )
 
 #let _general = (
