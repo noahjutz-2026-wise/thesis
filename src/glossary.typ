@@ -106,6 +106,9 @@
     short: "ZMQ",
     long: "ZeroMQ",
   ),
+  RLlib: (
+    short: "RLlib",
+  ),
   RSLRL: (
     short: "rsl-rl",
   ),

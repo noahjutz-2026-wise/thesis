@@ -2,7 +2,7 @@
 
 == Motivation
 
-@DRL:both has proven to be applicable in various robotics tasks, including complex non-linear applications, and remains a promising field of study for all matter of control tasks. The trial-and-error learning method allows for developing novel solutions to problems without explicit direction given by the researcher due to its reward-based exploratory approach. By utilizing Deep @NN:pl for encoding behavior and world models, large continuous state spaces (e.g. camera images) and action spaces (e.g. motor target velocity) become tractable.
+@DRL has proven to be applicable in various robotics tasks, including complex non-linear applications, and remains a promising field of study for all matter of control tasks. The trial-and-error learning method allows for developing novel solutions to problems without explicit direction given by the researcher due to its reward-based exploratory approach. By utilizing Deep @NN:pl for encoding behavior and world models, large continuous state spaces (e.g. camera images) and action spaces (e.g. motor target velocity) become tractable.
 
 Training real-world systems entails new challenges that are subject to current research. Parallelizing learning requires purchasing the physical systems required for agents and environments, which is often prohibitively expensive. Manual supervision of failure-prone setups, maintenance of assemblies subject to constant wear and storage contribute to the costs of conducting research on real-world physical systems. The physical constraints of the real-world environment that agents act in impose a lower bound on the required wall-clock time for collecting a unit of experience. For example, resetting an environment might require waiting for the motors in a system to revert to their original position. Finally, equipment that is being used for training cannot be otherwise utilized in the mean time, increasing downtime. In summary, collecting experience in real-world experiments can become prohibitively expensive.
 
@@ -44,10 +44,10 @@ The labyrinth game was first proposed as a benchmark environment by @metzenBRIOL
 
 A different physical setup, the @CME, serves as a similar testbed for complex ball-in-maze dynamics: it is used by @jhaLearningTasksComplex, @baarSimtoRealTransferLearning2019, and @otaDataEfficientLearningComplex2021, who study model-free and model-based learning approaches on it.
 
-A breakthrough was achieved by @cyberrunner, who applied a sample-efficient @RL algorithm to the labyrinth and surpassed the human record for the fastest play-time, without requiring simulated samples. In @cyberrunner2, they revised their approach through data augmentation and selective sampling, reducing the required training time from four hours to one and a half.
+A breakthrough was achieved by CyberRunner, which applied a sample-efficient @RL algorithm to the labyrinth and surpassed the human record for the fastest play-time, without requiring simulated samples. In a later revision, they refined their approach through data augmentation and selective sampling, reducing the required training time from four hours to one and a half.
 
 See @tbl:publications_brio for a systematic comparison of publications that use the labyrinth game or a similar environment.
 
-#figure(caption: [Classification of publications tackling the labyrinth game])[
+#figure(caption: [Classification of publications tackling the labyrinth game. Abbreviations: SARSA, State-Action-Reward-State-Action; CMAC, Cerebellar Model Articulation Controller; LWPR, Locally Weighted Projection Regression; MF and MB, model-free and model-based reinforcement learning; NMPC, Nonlinear Model Predictive Control; GP, Gaussian process.])[
   #include "tables/brio_papers.typ"
 ] <tbl:publications_brio>

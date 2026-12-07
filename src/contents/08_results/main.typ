@@ -8,7 +8,7 @@
 
 == Simulation Training
 
-The mjlab environment of @sec:task_sim was trained with the PPO implementation bundled with mjlab, which is built on RSL-RL @rllib. Training runs 4096 environments in parallel for 24 steps each per iteration, with actor and critic @NN, each three hidden layers of 128 units, a learning rate of $10^(-3)$, five epochs over four minibatches, and the reward function of @sec:reward with an episode limit of $10 "s"$.
+The mjlab environment of @sec:task_sim was trained with the PPO implementation bundled with mjlab, which is built on @RSLRL. Training runs 4096 environments in parallel for 24 steps each per iteration, with actor and critic @NN, each three hidden layers of 128 units, a learning rate of $10^(-3)$, five epochs over four minibatches, and the reward function of @sec:reward with an episode limit of $10 "s"$.
 
 Five runs were started with the same configuration and seed. Two were stopped after 30 and 41 iterations; the remaining three ran for 300, 300 and 472 iterations, the longest corresponding to about 46 million environment steps. @fig:mjlab_training shows the mean episode return per iteration and the composition of episode terminations.
 
