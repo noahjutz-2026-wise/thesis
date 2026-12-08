@@ -14,6 +14,7 @@
 ## Code Style
 
 - Use default values whenever possible. Do not customize parameters for visual purposes unless explicitly told otherwise.
+- Do not change spacing, insets, text size, rule weights or other styling parameters to fit content. Adjust the content or the layout instead, and keep the defaults.
 - Do not wrap code in a function unless it makes sense to do so
 - Never use dashes in typst identifiers (functions, variables, labels, file names, etc.) Always use snake case.
 - Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation or not a real word, used more than once or twice. It is not necessary if it is a common abbreviation in computer science or in general, e.g. GPU, XML.
@@ -31,6 +32,7 @@
 - In node-based figures such as cetz or fletcher, use named anchors when reusing a coordinate, for readability
 - Do not tweak coordinates for positioning, instead make use of the relevant features, e.g. anchor positions in cetz.
 - Use syntactic sugar when possible, e.g. implicit edge ends in fletcher
+- When a figure shows several parts, use the subfigure setup of the template, one figure with its own caption and label per part, rather than a grid of bare images with text labels.
 
 ## Writing Style
 
@@ -44,10 +46,12 @@
 - Implementation details that justify a decision and distract from the main text usually belong in a footnote
 - Negative statements or non-statements, such as "we contributed no code to that project", "default values were used", etc. are not allowed, unless they have an express purpose
 - When citing a publication along with a name (e.g. mjlab, MuJoCo, CoACD), it shall only be cited once, the first time the name is introduced, immediately after the name. It shall not be cited each time it appears.
+- Use mathematically infallible and consistent notation. For example, never write a vector as a matrix. Use a row vector with a transpose only where space is short.
 
 ## Agent Workflow
 
 - To avoid clashing with user, unless explicitly told otherwise, if the task is large, use your own branch agent-* in the repo and submodules
+- A known issue in the text that cannot immediately be resolved gets a TODO footnote at the point where a reader meets it. The todo list alone is not a place to park an open problem.
 
 ### Incremental interactive writing workflow
 
@@ -57,3 +61,10 @@
 - Summarize changes in each conversation turn in a succinct way that does not repeat the wording produced in the thesis.
 - Verify statements against code in thesis-practice. Avoid making up untrue statements. Clarify with user if unsure
 - When editing sections, if the previous version did not fully satisfy the requirements in this document (code style, writing style, etc.), touch them up in place
+
+### Notes from interactive writing sessions
+
+- Reconcile the todo list and the files after each turn: mark finished items done, delete superseded files, and check that no table, figure or section is left unreferenced.
+- Do not silently change unrelated sections from the current task. Such destructive actions should be highlighted in the chat, not just hidden within the change summary.
+- Unless explicitly asked, do not add more TODO stubs in interactive writing sessions
+- Check the rendered page, not only the compile log. Layout faults such as clipped images, rules cutting through text and orphaned headers are invisible until the page is looked at.
