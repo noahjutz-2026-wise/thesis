@@ -1,38 +1,36 @@
-#block(breakable: false)[#table(
-  columns: (auto, 1fr),
-  align: (left, left + horizon),
+#[
+  #show math.equation: it => align(left, it)
+#table(
+  columns: 2,
+  align: (left, left),
   stroke: none,
-  table.cell(colspan: 2)[*CyberRunner*],
-  [Obs], $
+  table.vline(x: 1),
+
+  [], [*CyberRunner*],
+  [*Observation*], $
     mat(
       delim: "{",
       #[`image`:] & {0,...,255}^(64 times 64 times 1);
-      #[`states`:] & vec(x_b, y_b, alpha, beta);
-      #[`goal`:] & vec(x_(g,1), y_(g,1), ..., x_(g,5), y_(g,5));
+      #[`states`:] & (x_b, y_b, alpha, beta)^top;
+      #[`goal`:] & (x_(g,1), y_(g,1), ..., x_(g,5), y_(g,5))^top;
       #[`progress`:] & l in RR;
     )
   $,
-  [Act], [$[-1, 1]^2$ (target speed)],
-  [Rew], $
+  [*Action*], $[-1, 1]^2 quad "target speed"$,
+  [*Reward*], $
     r_t & = Delta_l \
     r_T & = 0
   $,
-  [Term], [episode limit, goal, hole, lifted ball],
-)]
+  [*Termination*], $n >= ? quad or quad "goal" quad or quad "hole" quad or quad "cheated"$,
+  table.hline(),
 
-#v(10pt)
-
-#block(breakable: false)[#table(
-  columns: (auto, 1fr),
-  align: (left, left + horizon),
-  stroke: none,
-  table.cell(colspan: 2)[*Marble Maze*],
-  [Obs], $
+  [], [*Marble Maze*],
+  [*Observation*], $
     (x_b, y_b, alpha, beta, upright(p)_("h,1"), dots, upright(p)_("h,5"),
       upright(v)_x^"nav", 0, upright(v)_z^"nav", l, d_1^"ray", dots, d_8^"ray")^top^10
   $,
-  [Act], [$[-1, 1]^2$ (target rotation)],
-  [Rew], $
+  [*Action*], $[-1, 1]^2 quad "target rotation"$,
+  [*Reward*], $
     r_t & = -0.005 + 0.5 Delta_l + bold(m)_"bonus" dot bb(1)_(m_t>m_(t-1)) \
     r_T & = cases(
             +5 & "if goal",
@@ -41,22 +39,16 @@
             -0.005 & "if truncated"
           )
   $,
-  [Term], [episode limit, stall limit, goal, hole],
-)]
+  [*Termination*], $n >= 50.000 quad or quad t_"stall" >= ? quad or quad "goal" quad or quad "hole"$,
+  table.hline(),
 
-#v(10pt)
-
-#block(breakable: false)[#table(
-  columns: (auto, 1fr),
-  align: (left, left + horizon),
-  stroke: none,
-  table.cell(colspan: 2)[*Our environment*],
-  [Obs], $
+  [], [*Our environment*],
+  [*Observation*], $
     (bold(upright(v))^"board", bold(omega)^"board", bold(upright(g))^"proj", q^"rel",
       dot(q)^"rel", bold(upright(v))^"ball", bold(omega)^"ball", a_(t-1))^top in RR^21
   $,
-  [Act], [$bold(tau) in RR^2$ (joint effort)],
-  [Rew], $
+  [*Action*], $bold(tau) in RR^2 quad "joint effort"$,
+  [*Reward*], $
     r_t & = Delta_l - 0.001 \
     r_T & = cases(
             20 & "if goal",
@@ -64,6 +56,7 @@
             0 & "otherwise"
           )
   $,
-  [Term], [$t >= 10 "s"$, falling ball, goal, progress jump],
-  [], [],
-)]
+  [*Termination*], $t >= 10 "s" quad or quad "fallen" quad or quad "goal" quad or quad "jump"$,
+  table.vline(x: 1),
+)
+]
