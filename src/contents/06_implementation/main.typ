@@ -1,9 +1,3 @@
-#let todo_fig(body) = rect(
-  width: 100%,
-  inset: 1em,
-  stroke: (dash: "dashed"),
-)[*TODO figure:* #body]
-
 = System Design
 
 This chapter describes the software developed to test the hypothesis formulated in the problem statement. Testing it requires a physical labyrinth and a simulated counterpart that are comparable with respect to their dynamics, observations and learning algorithm. The chapter first gives an overview of the components of the system and the dependencies between them (@sec:architecture). It then describes each component in the order in which its artifacts are produced: the real backend, which senses and actuates the physical labyrinth (@sec:real); the simulated backend, which represents the labyrinth in simulation (@sec:sim); the environments that define the learning task on top of both (@sec:task); and the runtimes that train policies in them (@sec:runtime).
@@ -28,7 +22,7 @@ The system is organized along two axes. The first is the domain, real or simulat
 ) <tbl:components>
 
 #figure(
-  todo_fig[Dependency diagram of the six components, arranged in a grid of real and simulated domain versus backend, environment and runtime layer, with arrows for dependencies and labeled artifacts on the connections between layers.],
+  [TODO figure: Dependency diagram of the six components, arranged in a grid of real and simulated domain versus backend, environment and runtime layer, with arrows for dependencies and labeled artifacts on the connections between layers.],
   caption: [Overview of the components of the system.],
 ) <fig:components>
 
@@ -77,7 +71,7 @@ At runtime each frame is blurred, converted to a hue, saturation and value repre
 The position of the ball is not estimated. Recovering it requires the homography between the plane of the board and the image, illustrated in @fig:homography, which has not been implemented. The estimate published by the backend is therefore restricted to the board angles, and these do not determine the state of the game: neither the position of the ball along the path nor a reward derived from it can be evaluated without it. The backend is unfinished in this respect, and it cannot drive a policy until the ball is localised.
 
 #figure(
-  todo_fig[Pipeline from a raw camera frame to the board angles, with the calibration artifacts shown as inputs.],
+  [TODO figure: Pipeline from a raw camera frame to the board angles, with the calibration artifacts shown as inputs.],
   caption: [Overview of the state estimation pipeline.],
 ) <fig:cv_pipeline>
 
@@ -93,7 +87,7 @@ The simulated backend is a representation of the labyrinth in the physics engine
 
 === Previous Work and Learnings <sec:sim_prior>
 
-We assessed an existing implementation of the task in Unity, the marble maze of @marble_maze, which is built on @MLAgents @mlagents, as a candidate source of high fidelity simulation for the transfer. Its agent design is what our task definition reacts to. Each step contributes 28 values to the observation, and the environment stacks ten consecutive observations into a vector of 280: the positions of the ball and of the goal in the board frame, the tilt of the board, the positions of the nearest holes, a guidance vector sampled along a navigation mesh path to the goal, the progress along that path, and radial casts against obstacles. The appendix gives its composition alongside that of the @cyberrunner agent (@sec:unity_eval). Two continuous actions set the tilt about the two board axes, training uses the @PPO implementation of the toolkit, and the reward combines progress and milestone bonuses with penalties for holes, stalling and truncation. We wrapped the environment through the communication layer of @MLAgents and drove it from Ray RLlib @rllib, so that algorithms other than those of the toolkit could be applied to it.
+We assessed an existing implementation of the task in Unity, the marble maze of @marble_maze, which is built on @MLAgents @mlagents, as a candidate source of high fidelity simulation for the transfer. Its agent design is what our task definition reacts to. Each step contributes 28 values to the observation, and the environment stacks ten consecutive observations into a vector of 280: the positions of the ball and of the goal in the board frame, the tilt of the board, the positions of the nearest holes, a guidance vector sampled along a navigation mesh path to the goal, the progress along that path, and radial casts against obstacles. The appendix gives its composition alongside that of the @cyberrunner agent (@sec:task_comparison). Two continuous actions set the tilt about the two board axes, training uses the @PPO implementation of the toolkit, and the reward combines progress and milestone bonuses with penalties for holes, stalling and truncation. We wrapped the environment through the communication layer of @MLAgents and drove it from Ray RLlib @rllib, so that algorithms other than those of the toolkit could be applied to it.
 
 The project was not adopted. It does not model the mechanics of the rig: the maze is tilted by setting the pose of the board directly rather than by driving its joints, and the extent of the maze and the acceleration due to gravity deviate from the physical rig by orders of magnitude. Its toolchain is difficult to interoperate with the rest of our software #footnote[The communication layer of @MLAgents requires Python 3.10 and matching releases of protobuf and @GRPC, whereas Ray RLlib and the simulation toolchain require versions that are incompatible with them.]. Because simulation in Unity runs on the CPU, training is limited to as many parallel arenas as there are processors. Its agent is nevertheless instructive. Observing the nearest holes, radial casts against obstacles and a path computed on a navigation mesh allows it to act on layouts other than those it was trained on, whereas our task is defined for a single maze.
 
@@ -136,7 +130,7 @@ The delay between the capture of a frame and its availability to the process is 
 An environment defines what a learning algorithm observes, which actions it can take, which rewards it receives, and when an episode terminates. The definition of these quantities has to be identical in the real and the simulated domain for the outcomes of the two to be comparable (@req:run_comparability). It is derived from what is possible on the physical rig, since only quantities that can be sensed and actuated there can be part of it. The simulated environment is then built to match this definition, not the other way round.
 
 #figure(
-  todo_fig[A single task definition (observation, action, reward, termination) at the center, implemented by the real environment on top of the real backend and by the mjlab environment on top of the simulated backend, with the real domain marked as the source of the constraints.],
+  [TODO figure: A single task definition (observation, action, reward, termination) at the center, implemented by the real environment on top of the real backend and by the mjlab environment on top of the simulated backend, with the real domain marked as the source of the constraints.],
   caption: [A common task definition implemented in both domains.],
 ) <fig:task_alignment>
 

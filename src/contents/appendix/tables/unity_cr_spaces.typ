@@ -1,11 +1,9 @@
-#show table.cell.where(x: 0): rotate.with(90deg, reflow: true)
-#table(
-  columns: 3,
-  align: horizon,
-  table.header([], table.vline(), [*CyberRunner*], [*Marble-Maze*]),
-  table.hline(),
-  [*Obs*],
-  $
+#block(breakable: false)[#table(
+  columns: (auto, 1fr),
+  align: (left, left + horizon),
+  stroke: none,
+  table.cell(colspan: 2)[*CyberRunner*],
+  [Obs], $
     mat(
       delim: "{",
       #[`image`:] & {0,...,255}^(64 times 64 times 1);
@@ -14,33 +12,27 @@
       #[`progress`:] & l in RR;
     )
   $,
-  $
-    vec(
-      x_b, y_b,
-      alpha, beta,
-      bold(upright(p))_(h,1),
-      ...,
-      bold(upright(p))_(h,5),
-      bold(upright(v))^"nav"_x,
-      0,
-      bold(upright(v))^"nav"_z,
-      l,
-      d^"ray"_1,
-      ...,
-      d^"ray"_8
-    )^10
-  $,
-
-  [*Act*],
-  [$[-1, 1]^2$ (Target Speed)],
-  [$[-1, 1]^2$ (Target rotation)],
-
-  [*Rew*],
-  $
+  [Act], [$[-1, 1]^2$ (target speed)],
+  [Rew], $
     r_t & = Delta_l \
     r_T & = 0
   $,
-  $
+  [Term], [episode limit, goal, hole, lifted ball],
+)]
+
+#v(10pt)
+
+#block(breakable: false)[#table(
+  columns: (auto, 1fr),
+  align: (left, left + horizon),
+  stroke: none,
+  table.cell(colspan: 2)[*Marble Maze*],
+  [Obs], $
+    (x_b, y_b, alpha, beta, upright(p)_("h,1"), dots, upright(p)_("h,5"),
+      upright(v)_x^"nav", 0, upright(v)_z^"nav", l, d_1^"ray", dots, d_8^"ray")^top^10
+  $,
+  [Act], [$[-1, 1]^2$ (target rotation)],
+  [Rew], $
     r_t & = -0.005 + 0.5 Delta_l + bold(m)_"bonus" dot bb(1)_(m_t>m_(t-1)) \
     r_T & = cases(
             +5 & "if goal",
@@ -49,17 +41,29 @@
             -0.005 & "if truncated"
           )
   $,
-  [*Terminal State*],
-  $
-    n >= ? or \
-    "goal" or \
-    "hole" or \
-    "cheated"
+  [Term], [episode limit, stall limit, goal, hole],
+)]
+
+#v(10pt)
+
+#block(breakable: false)[#table(
+  columns: (auto, 1fr),
+  align: (left, left + horizon),
+  stroke: none,
+  table.cell(colspan: 2)[*Our environment*],
+  [Obs], $
+    (bold(upright(v))^"board", bold(omega)^"board", bold(upright(g))^"proj", q^"rel",
+      dot(q)^"rel", bold(upright(v))^"ball", bold(omega)^"ball", a_(t-1))^top in RR^21
   $,
-  $
-    n >= 50.000 or \
-    t_"stall" >= ? or \
-    "goal" or \
-    "hole"
+  [Act], [$bold(tau) in RR^2$ (joint effort)],
+  [Rew], $
+    r_t & = Delta_l - 0.001 \
+    r_T & = cases(
+            20 & "if goal",
+            -0.5 & "if hole",
+            0 & "otherwise"
+          )
   $,
-)
+  [Term], [$t >= 10 "s"$, falling ball, goal, progress jump],
+  [], [],
+)]
