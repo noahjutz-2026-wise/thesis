@@ -15,7 +15,17 @@ The identification of @sec:sim_sysid fitted the gain of the two actuators and th
 
 == Simulation Training
 
-The simulation was trained with the @PPO implementation that @RSLRL supplies and mjlab ships, on the task of @sec:task_sim. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. #footnote[TODO: repeat the runs with distinct seeds and report confidence intervals. The reported runs share one configuration, and no reward weighting or observation variant was trained, so the outcome cannot be attributed to either.]
+The first campaign trained on the simulated backend through a Gymnasium environment, which steps the MuJoCo model on the CPU and was driven by Ray RLlib. Each configuration ran for 500,000 steps with five seeds and changes one part of the setup relative to the baseline. @fig:sim_optim_methods shows the distribution of the maximum episode return that each configuration reached, grouped by whether it changes the observation space, the reward, or both.
+
+#figure(
+  caption: [Distribution of the maximum episode return per configuration of the first campaign. The data comes from training with Ray RLlib on a Gymnasium environment that steps the MuJoCo model on the CPU.],
+)[
+  #include "figures/sim_optim_methods.typ"
+] <fig:sim_optim_methods>
+
+The distributions of all configurations overlap and lie at the level of a random policy, so no change to the observation space or to the reward shape separated from the baseline. The runs reported below were produced with mjlab instead, which steps thousands of environments in parallel on the GPU.
+
+The simulation was trained with the @PPO implementation that @RSLRL supplies and mjlab ships, on the task of @sec:task_sim. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. #footnote[TODO: repeat the runs with distinct seeds and report confidence intervals. The reported runs share one configuration, and no reward weighting or observation variant was trained in this environment, so the outcome cannot be attributed to either; the variants of the first campaign were trained on the CPU pipeline and are reported above.]
 
 Two runs completed the full budget of 300 iterations, and @fig:mjlab_training aggregates their series. The metrics that the chapter reports are listed in @tbl:results_metrics.
 

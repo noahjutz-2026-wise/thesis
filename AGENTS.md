@@ -46,6 +46,7 @@
 - Version and dependency details belong in footnotes attached to the claim they support, never inline
 - Implementation details that justify a decision and distract from the main text usually belong in a footnote
 - Negative statements or non-statements, such as "we contributed no code to that project", "default values were used", etc. are not allowed, unless they have an express purpose
+- Pointers that only say where something else is written, such as "the methodology chapter gives the reason for the change" or "this is discussed above", are non-statements and are not allowed. Either the reason is stated where the reader needs it, or the sentence is dropped.
 - When citing a publication along with a name (e.g. mjlab, MuJoCo, CoACD), it shall only be cited once, the first time the name is introduced, immediately after the name. It shall not be cited each time it appears.
 - Use mathematically infallible and consistent notation. For example, never write a vector as a matrix. Use a row vector with a transpose only where space is short.
 
