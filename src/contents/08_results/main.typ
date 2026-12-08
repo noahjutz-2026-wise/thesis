@@ -15,7 +15,7 @@ The identification of @sec:sim_sysid fitted the gain of the two actuators and th
 
 == Simulation Training
 
-The simulation was trained with the @PPO implementation that @RSLRL supplies and mjlab ships, on the task of @sec:task_sim. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. #footnote[TODO: repeat the runs with distinct seeds; the reported runs share one.]
+The simulation was trained with the @PPO implementation that @RSLRL supplies and mjlab ships, on the task of @sec:task_sim. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. #footnote[TODO: repeat the runs with distinct seeds and report confidence intervals. The reported runs share one configuration, and no reward weighting or observation variant was trained, so the outcome cannot be attributed to either.]
 
 Two runs completed the full budget of 300 iterations, and @fig:mjlab_training aggregates their series. The metrics that the chapter reports are listed in @tbl:results_metrics.
 
