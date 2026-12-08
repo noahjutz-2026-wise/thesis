@@ -20,6 +20,7 @@
 - Use glossary terms where possible. Introduce new glossary terms if necessary. It is necessary if it is an abbreviation or not a real word, used more than once or twice. It is not necessary if it is a common abbreviation in computer science or in general, e.g. GPU, XML.
 - Never use the glossary :long or :both variants, except for in headings, where it should always be :long. Use :an, :pl, etc. as necessary
 - Reference labels are grouped into: Figure (`fig:`), Table (`tbl:`), section (`sec:`), bibliography (no prefix; derived from auto-generated sources.yaml, always uncapitalized), glossary (no prefix; always capitalized)
+- No dangling labels: every label must be referenced from the text. An unreferenced label is removed, not left in place, since labels also drive numbering.
 
 ### Typst project Structure
 

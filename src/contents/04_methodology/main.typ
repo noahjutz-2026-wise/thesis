@@ -1,7 +1,7 @@
 = Methodology
 
 
-== Experiments <sec:experiments>
+== Experiments
 
 // - Which questions should be answered?
 // - Which experiments are needed?

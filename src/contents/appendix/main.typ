@@ -4,7 +4,7 @@
 
 #figure(caption: [Observation, action, reward and termination of the three task definitions. The values of the marble maze and of the environment of this thesis are given as they are implemented, the values of CyberRunner as its publication describes them.])[
   #include "tables/unity_cr_spaces.typ"
-] <tbl:unity_cr_spaces>
+]
 
 == Servo-based actuation
 
@@ -14,7 +14,7 @@ The rig of this thesis is driven by two motors through a rope transmission. An a
   caption: [Components of the servo-based assembly, rendered from the models. The elevator is not shown.],
 )[
   #include "figures/servo_parts.typ"
-] <fig:servo_assembly>
+]
 
 The main assembly consists of the mounts of the two servos, one pushrod per servo that links it to the frame of the maze, the maze itself, and a catcher below the board that collects the falling ball. The elevator that was to return the ball to the start is left out of the model and of the figure above, because it is unfinished.
 

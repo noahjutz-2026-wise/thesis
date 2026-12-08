@@ -34,4 +34,4 @@
     lq.plot(t, measured, mark: none, label: [measured]),
     lq.plot(t, simulated, mark: none, label: [simulated]),
   )
-] <fig:sysid_response>
+]

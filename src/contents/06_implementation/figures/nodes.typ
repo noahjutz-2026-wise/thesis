@@ -79,13 +79,13 @@
       [
         #figure(caption: [@CR @ROS Nodes])[
           #cr_nodes
-        ] <fig:nodes.cr>
+        ]
       ],
       [
         #figure(caption: [Reimplementation nodes])[
           #crs2r_modules
-        ] <fig:nodes.reimpl>
+        ]
       ],
     )
   ]
-] <fig:nodes>
+]

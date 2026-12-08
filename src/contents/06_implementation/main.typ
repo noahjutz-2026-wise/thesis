@@ -73,7 +73,7 @@ The position of the ball is not estimated. Recovering it requires the homography
 #figure(
   [TODO figure: Pipeline from a raw camera frame to the board angles, with the calibration artifacts shown as inputs.],
   caption: [Overview of the state estimation pipeline.],
-) <fig:cv_pipeline>
+)
 
 == Simulated Backend <sec:sim>
 
@@ -85,13 +85,13 @@ The simulated backend is a representation of the labyrinth in the physics engine
   #include "tables/requirements_simulation.typ"
 ] <tbl:req_sim>
 
-=== Previous Work and Learnings <sec:sim_prior>
+=== Previous Work and Learnings
 
 We assessed an existing implementation of the task in Unity, the marble maze of @marble_maze, which is built on @MLAgents @mlagents, as a candidate source of high fidelity simulation for the transfer. Its agent design is what our task definition reacts to. Each step contributes 28 values to the observation, and the environment stacks ten consecutive observations into a vector of 280: the positions of the ball and of the goal in the board frame, the tilt of the board, the positions of the nearest holes, a guidance vector sampled along a navigation mesh path to the goal, the progress along that path, and radial casts against obstacles. The appendix gives its composition alongside that of the @cyberrunner agent (@sec:task_comparison). Two continuous actions set the tilt about the two board axes, training uses the @PPO implementation of the toolkit, and the reward combines progress and milestone bonuses with penalties for holes, stalling and truncation. We wrapped the environment through the communication layer of @MLAgents and drove it from Ray RLlib @rllib, so that algorithms other than those of the toolkit could be applied to it.
 
 The project was not adopted. It does not model the mechanics of the rig: the maze is tilted by setting the pose of the board directly rather than by driving its joints, and the extent of the maze and the acceleration due to gravity deviate from the physical rig by orders of magnitude. Its toolchain is difficult to interoperate with the rest of our software #footnote[The communication layer of @MLAgents requires Python 3.10 and matching releases of protobuf and @GRPC, whereas Ray RLlib and the simulation toolchain require versions that are incompatible with them.]. Because simulation in Unity runs on the CPU, training is limited to as many parallel arenas as there are processors. Its agent is nevertheless instructive. Observing the nearest holes, radial casts against obstacles and a path computed on a navigation mesh allows it to act on layouts other than those it was trained on, whereas our task is defined for a single maze.
 
-=== Engine <sec:sim_engine>
+=== Engine
 
 A range of simulators targeting robotics and @RL research is available. Isaac Lab is a highly configurable framework, but its scope and infrastructure exceed the requirements of a single tilting maze. Gazebo is closely coupled to @ROS, which the CyberRunner project employs, but we preferred a more contemporary toolchain that is not dependent on that ecosystem. General-purpose game engines such as Godot and Unreal Engine have likewise been used for @RL.
 
@@ -105,9 +105,9 @@ While generating meshes directly is computationally faster and can accelerate pr
   caption: [Maze geometry in CAD and in the MuJoCo scene.],
 )[
   #include "figures/maze_cad_geometry.typ"
-] <fig:maze_model>
+]
 
-=== Simulated Model <sec:sim_xml>
+=== Simulated Model
 
 The exported meshes are assembled into the MuJoCo XML model, which is the core artifact of the backend. Besides the collision geometry of the maze and the ball, the model defines the hinges that tilt the board, the actuators that drive them, and the sensors whose outputs correspond to the quantities provided by the real backend. The physical parameters of the model are the subject of the following section.
 
@@ -132,7 +132,7 @@ An environment defines what a learning algorithm observes, which actions it can 
 #figure(
   [TODO figure: A single task definition (observation, action, reward, termination) at the center, implemented by the real environment on top of the real backend and by the mjlab environment on top of the simulated backend, with the real domain marked as the source of the constraints.],
   caption: [A common task definition implemented in both domains.],
-) <fig:task_alignment>
+)
 
 === Real Environment <sec:task_real>
 
@@ -156,11 +156,11 @@ A runtime trains policies in an environment. We build on existing frameworks for
   #include "tables/requirements_pipeline.typ"
 ] <tbl:req_run>
 
-=== Real Runtime <sec:runtime_real>
+=== Real Runtime
 
 Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on @RLlib for the learning algorithms, imports and exports policies for use in either domain (@req:run_checkpoint), and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
 
 
-=== Simulated Runtime <sec:runtime_sim>
+=== Simulated Runtime
 
 The mjlab runtime is provided by the framework. Training is started from the entry points of mjlab, with the algorithms supplied by @RSLRL @rsl_rl2025, and metrics are written to @WandB. The runs share a single seed.

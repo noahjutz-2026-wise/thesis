@@ -6,7 +6,7 @@ The masses of the ball and of the board and the dimensions of the maze were meas
 
 #figure(caption: [Histogram of the camera latency over one hundred consecutive frames.])[
   #include "figures/cam_latency.typ"
-] <fig:cam_latency>
+]
 
 The identification of @sec:sim_sysid fitted the gain of the two actuators and the armature and friction loss of the two hinges against recordings of the inertial sensor. The fit did not reproduce the recorded responses, and the parameter values it produced do not describe the behaviour of the rig. The model therefore runs with the values chosen by hand, and the figure below shows the shape of the comparison that a repeated identification has to produce.
 
@@ -36,13 +36,13 @@ The share of the path is derived from the progress reward. The map term rewards 
     #align(center)[$G -> l$]
     $
       Delta l = G^"map" T
-    $ <eq:path_waypoints>
+    $
   ],
   [
     #align(center)[$l -> G$]
     $
       G^"map" = 1/T sum_(t=1)^T Delta l_t = (l_T - l_0)/T
-    $ <eq:map_return>
+    $
   ],
 )
 
@@ -50,7 +50,7 @@ with $Delta l$ the number of waypoints the ball passed and $G^"map"$ the logged 
 
 $
   P = (Delta l)/(N - 1).
-$ <eq:path_share>
+$
 
 No episode reaches the goal. Of the episodes that end, $82 %$ end with the ball falling into a hole, $17 %$ reach the ten-second limit and $1.3 %$ end at a jump in progress. An episode lasts 457 control steps on average. The policy becomes more concentrated as training proceeds, with the standard deviation of the action distribution falling from $0.99$ to $0.63$ and its entropy from $2.83$ to $1.87$, so the behaviour settles rather than remaining exploratory.
 

@@ -71,10 +71,10 @@
     columns: 4,
     column-gutter: 16pt,
     row-gutter: 10pt,
-    [#figure(caption: [Normal])[#dgrid((0.0, 0.0, 0.0, 0.0))] <fig:lensdistort.normal>],
+    [#figure(caption: [Normal])[#dgrid((0.0, 0.0, 0.0, 0.0))] ],
     [#figure(caption: [Barrel])[#dgrid((-0.15, 0.0, 0.0, 0.0))] <fig:lensdistort.barrel>],
 
-    [#figure(caption: [Pincushion])[#dgrid((0.15, 0.0, 0.0, 0.0))] <fig:lensdistort.pincushion>],
-    [#figure(caption: [Fisheye camera])[#dgrid(d_camera, fisheye: true)] <fig:lensdistort.camera>],
+    [#figure(caption: [Pincushion])[#dgrid((0.15, 0.0, 0.0, 0.0))] ],
+    [#figure(caption: [Fisheye camera])[#dgrid(d_camera, fisheye: true)] ],
   )
-] <fig:lensdistort>
+]

@@ -18,7 +18,7 @@ The path is defined in the layout file as a hand-authored polyline; @fig:waypoin
 
 $
   l_t = limits(arg min)_i norm(bold(upright(w))_i - bold(upright(b))_t)_2,
-$ <eq:progress>
+$
 
 and the reward is the change of this index between consecutive steps,
 
@@ -67,11 +67,7 @@ with $bold(upright(q)) = circle(bold(upright(w))) - circle(bold(upright(v)))$. S
         (bold(upright(v)) times bold(upright(w)))
   $,
   $
-    t & = det(
-          mat(bold(upright(v)), bold(upright(q)))
-        ) / det(
-          mat(bold(upright(v)), bold(upright(-w)))
-        ) \
+    t & = det(mat(bold(upright(v)), bold(upright(q)))) / det(mat(bold(upright(v)), bold(upright(-w)))) \
       & =
         (bold(upright(q)) times bold(upright(v))) /
         (bold(upright(v)) times bold(upright(w)))
