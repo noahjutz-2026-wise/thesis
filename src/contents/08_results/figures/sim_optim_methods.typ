@@ -60,6 +60,11 @@
 #let members(g) = runs.keys().filter(key => group(key) == g)
 #let row = 0.45cm
 
+// common x limits, taken from the data of all panels
+#let values = runs.keys().map(key => data.at(key)).flatten()
+#let lo = calc.min(..values)
+#let hi = calc.max(..values)
+
 #let panel(g) = {
   let keys = members(g)
   lq.diagram(
@@ -79,6 +84,7 @@
   )
 }
 
+#show: lq.set-diagram(xaxis: (lim: (lo, hi)))
 #show: lq.layout
 
 #grid(
