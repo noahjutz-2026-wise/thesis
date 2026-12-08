@@ -91,7 +91,3 @@ A defining feature in the @CR project is its ability to work with only a camera 
 As for the action space, a normalized continuous value in $[-1, 1]$ is passed for each of the two motors. By multiplying with a current value, we can tune the real-world motor speed this corresponds to.
 
 #include "figures/dirmaps.typ"
-
-== Dynamics
-
-A thorough system identification of the BRIO Labyrinth game has been conducted in @bergattMinimierungUndUntersuchung.
