@@ -58,12 +58,13 @@
 #let order = ("baseline", "observation term", "reward term", "combination")
 
 #let members(g) = runs.keys().filter(key => group(key) == g)
+#let row = 0.45cm
 
 #let panel(g) = {
   let keys = members(g)
   lq.diagram(
     width: 100%,
-    height: (keys.len() * 0.35cm + 0.9cm),
+    height: keys.len() * row,
     title: g,
     yaxis: (
       ticks: range(keys.len()).map(i => (i, runs.at(keys.at(i)))),
