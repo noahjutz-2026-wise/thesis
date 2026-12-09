@@ -43,7 +43,7 @@ $ <eq:occlusion>
 Collecting the unknowns into a vector yields
 
 $
-  underbrace(mat(bold(upright(v)), -bold(upright(w))), M) vec(s, t) = bold(upright(q)),
+  mat(bold(upright(v)), -bold(upright(w))) vec(s, t) = bold(upright(q)),
 $
 
 with $bold(upright(q)) = circle(bold(upright(w))) - circle(bold(upright(v)))$. Solving the system by Cramer's rule gives the parameters
@@ -78,7 +78,7 @@ where $times$ denotes the scalar cross product. A waypoint is occluded if any wa
 
 Evaluating the test for all $500$ waypoints and all boundary edges at every cell of a $1 "mm"$ grid over the board yields the right panel of @fig:value_map. The value follows the corridor, adjacent cells along the reachable path carry adjacent indices, and the large jumps across walls are removed. What remains are the quantization of the waypoint spacing and small discontinuities where the visible part of the path changes, such as at a corner. Cells without a visible waypoint are marked invalid. In the environment, lookup is a single table access, and invalid cells contribute no reward while the previous progress estimate is retained, so a missing value cannot produce a jump.
 
-The reward of the environment is the change of this visibility-constrained value, @eq:progress_diff, with unit weight. The implementation in thesis-practice, built on @mjlab, adds three auxiliary terms: a terminal bonus of $+20$ when the goal waypoint is reached, a terminal penalty of $-0.5$ when the ball falls into a hole, and a per-step penalty of $-0.001$ for being alive. The negative alive weight breaks ties between policies that reach the goal at different speeds and removes any incentive to idle, while the hole penalty discourages solutions that expose the ball to holes. No control-effort or velocity penalties are applied, so the shaping remains in the progress term. Complementing the reward, a jump of more than $30$ waypoint indices within one control step terminates the episode, which catches a ball that skips a section of the path as well as inconsistent state estimates.
+The reward of the environment is the change of this visibility-constrained value, @eq:progress_diff, with unit weight. The implementation of the environment, built on @mjlab, adds three auxiliary terms to this reward: a terminal bonus of $+20$ when the goal waypoint is reached, a terminal penalty of $-0.5$ when the ball falls into a hole, and a per-step penalty of $-0.001$ for being alive. The negative alive weight breaks ties between policies that reach the goal at different speeds and removes any incentive to idle, while the hole penalty discourages solutions that expose the ball to holes. No control-effort or velocity penalties are applied, so the shaping remains in the progress term. Complementing the reward, a jump of more than $30$ waypoint indices within one control step terminates the episode, which catches a ball that skips a section of the path as well as inconsistent state estimates.
 
 #include "figures/value_maps.typ"
 
