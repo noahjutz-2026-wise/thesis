@@ -45,7 +45,8 @@
   [], [*Our environment*],
   [*Observation*], $
     (bold(upright(v))^"board", bold(omega)^"board", bold(upright(g))^"proj", q^"rel",
-      dot(q)^"rel", bold(upright(v))^"ball", bold(omega)^"ball", a_(t-1))^top in RR^21
+      dot(q)^"rel", bold(upright(v))^"ball", bold(omega)^"ball", bold(upright(p))^"ball",
+      a_(t-1), bold(d)_0, bold(d)_1, bold(d)_3, bold(d)_20)^top in RR^32
   $,
   [*Action*], $bold(tau) in RR^2 quad "joint effort"$,
   [*Reward*], $

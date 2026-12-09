@@ -26,7 +26,12 @@
 #let tmpx = range(11).map(i => i / 10)
 
 #figure(
-  caption: [Precomputed Direction Vector Maps for ball board positions],
+  caption: [
+    Direction of the path ahead for every position on the board. The left panel
+    shows the unit vector toward the closest waypoint, the other two the vectors
+    toward the waypoints one and two indices further along the path. The
+    components along the board axes are drawn as colour, x in red and y in green.
+  ],
 )[
   #grid(
     columns: 4,
@@ -70,4 +75,4 @@
       ),
     ),
   )
-]
+] <fig:dirmaps>

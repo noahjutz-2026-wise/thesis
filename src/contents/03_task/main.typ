@@ -4,7 +4,7 @@ The @CR variant of the labyrinth game, which we will be implementing, is an epis
 
 == Structure <sec:task_structure>
 
-The task fits neatly into the definition of an episodic task due to the mandatory reset after a marble falls into a hole or reaches the goal, but these two are not the only sufficient termination conditions, as it is also possible for an episode to end if the ball skips a section of the path. Lastly, if none of these conditions apply within a fixed number of time steps, which amounts to ten seconds at a control step of ten milliseconds, the episode will be truncated early.
+The task fits neatly into the definition of an episodic task due to the mandatory reset after a marble falls into a hole or reaches the goal, but these two are not the only sufficient termination conditions, as it is also possible for an episode to end if the ball skips a section of the path. Lastly, if none of these conditions apply within a fixed number of time steps, which amounts to ten seconds at a control step of ten milliseconds, the episode will be truncated early. The reset returns the board to level and the ball to the start of the path, so that every episode begins from the same state, and the goal is the last waypoint of the path.
 
 While the labyrinth game is ideally stationary, we have found that when subjected to constant wear and tear due to high-speed motors performing movements that the rig was not laid out for during training, the wires start to fray, which may cause a shift in dynamics.
 
@@ -32,7 +32,7 @@ The left panel of @fig:value_map shows the value that results for every position
 
 This construction fails because Euclidean proximity carries no notion of reachability. Where two sections of the path run parallel on opposite sides of a wall, positions near the wall can be closer to waypoints of the adjacent section than to those of their own, and the map assigns them the progress of a part of the path that the ball cannot reach without traversing the maze. Crossing the medial axis between the two sections then changes the value by many indices in a single step, and the map in @fig:value_map contains regions whose value follows a different corridor than the one the ball occupies. Two consequences make the naive map unsuitable for learning. First, the reward contains discontinuities that are not attributable to motion, so the same physical displacement receives different credit depending on where it occurs relative to a medial axis. Second, approaching a wall can increase the value, which rewards the policy for moving toward an occluded section instead of following the corridor. At a finer scale, the piecewise-constant assignment adds quantization: motion below the waypoint spacing produces no change in $l_t$ and therefore no reward.
 
-To remove assignments across occluders, we restrict the candidate waypoints to those visible from the ball. A waypoint is admissible if the straight segment from the ball to the waypoint intersects neither a wall segment nor the boundary of a hole. The admissible waypoints are exactly those on the part of the path inside the visibility polygon of the ball with respect to walls and holes. This is the construction used in @cyberrunner.
+To remove assignments across occluders, we restrict the candidate waypoints to those visible from the ball. A waypoint is admissible if the straight segment from the ball to the waypoint intersects neither a wall segment nor the boundary of a hole. The admissible waypoints are exactly those on the part of the path inside the visibility polygon of the ball with respect to walls and holes.
 
 Whether a candidate is occluded reduces to a segment-segment intersection test. Let $bold(upright(v))$ be the vector from the ball to the candidate and $bold(upright(w))$ the direction of a boundary edge, with $circle(bold(upright(v)))$ and $circle(bold(upright(w)))$ their respective base points. The two segments intersect if there are $s, t in [0, 1]$ such that
 
@@ -84,10 +84,10 @@ The reward of the environment is the change of this visibility-constrained value
 
 == Observation and Action Space
 
-A defining feature in the @CR project is its ability to work with only a camera image and its derived features. Using markers on the rig and reference markers fixed in place, the plate pose and ball position are estimated. A 64 by 64 pixel greyscale subimage is attached to the observation. Finally, the next $N=5$ waypoints relative to the ball are provided.
-
-(partial observability)
-
-As for the action space, a normalized continuous value in $[-1, 1]$ is passed for each of the two motors. By multiplying with a current value, we can tune the real-world motor speed this corresponds to.
+The actor observes thirteen quantities, thirty-two values in total: the linear and the angular velocity of the board, the gravity vector projected into the board frame, the position and the velocity of each of the two hinges, the linear and the angular velocity of the ball and its position in the board frame, the action of the previous step, and the direction toward the path ahead at four look-aheads, of zero, one, three and twenty waypoints. The critic observes the same terms as the actor, so no quantity enters the value estimate that the policy does not have.
 
 #include "figures/dirmaps.typ"
+
+The action is the torque of each of the two hinges, in newton metres. It is applied once per control step, which collects five simulation steps of two milliseconds and therefore spans ten milliseconds.
+
+The progress map assigns each position on the board a single index along the path. The direction maps are a second family of fields over the same grid: for every position, a unit vector toward the waypoint that lies a fixed number of indices further along the path. The four maps that enter the observation look ahead by zero, one, three and twenty waypoints. @fig:dirmaps shows such fields side by side, on a grid of 290 by 245 cells at a spacing of one millimetre.
