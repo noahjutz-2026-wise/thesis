@@ -2,7 +2,7 @@
 
 == Comparison of task definitions <sec:task_comparison>
 
-#figure(caption: [Observation, action, reward and termination of the three task definitions. The values of the marble maze and of the environment of this thesis are given as they are implemented, the values of CyberRunner as its publication describes them.])[
+#figure(caption: [Observation, action, reward and termination of the three task definitions. The values of the marble maze and of the environment of this thesis are given as they are implemented, the values of @CR as its publication describes them.])[
   #include "tables/unity_cr_spaces.typ"
 ]
 
