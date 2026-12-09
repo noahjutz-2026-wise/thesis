@@ -95,7 +95,7 @@ The project was not adopted. It does not model the mechanics of the rig: the maz
 
 A range of simulators targeting robotics and @RL research is available. Isaac Lab is a highly configurable framework, but its scope and infrastructure exceed the requirements of a single tilting maze. Gazebo is closely coupled to @ROS, which the CyberRunner project employs, but we preferred a more contemporary toolchain that is not dependent on that ecosystem. General-purpose game engines such as Godot and Unreal Engine have likewise been used for @RL.
 
-We chose @MuJoCo @mujoco for its computational performance, in particular its GPU-parallel implementation @MuJoCo Warp #footnote[TODO cite MuJoCo Warp]. It is also well suited to articulated mechanisms with hinges and actuators, and it provides a system identification module that is used to model the actuator dynamics (@sec:sim_sysid). Its collision detection requires concave shapes such as the maze to be decomposed into convex sub-shapes (@sec:sim_cad).
+We chose @MuJoCo for its computational performance, in particular its GPU-parallel implementation @MuJoCo Warp #footnote[TODO cite MuJoCo Warp]. It is also well suited to articulated mechanisms with hinges and actuators, and it provides a system identification module that is used to model the actuator dynamics (@sec:sim_sysid). Its collision detection requires concave shapes such as the maze to be decomposed into convex sub-shapes (@sec:sim_cad).
 
 === Maze Geometry <sec:sim_cad>
 
