@@ -35,3 +35,17 @@ The model can be grounded once the identification is repeated on recordings that
 The pipeline generalises beyond this layout. The maze is generated from @CAD, the path is stored as data, and the task definition is independent of both, so variants of the layout can be produced programmatically, perhaps procedurally, and ordered by difficulty for curriculum learning. The marble maze of @marble_maze shows the alternative in full: it observes ray casts against the walls and a shortest path on a navigation mesh, which lets one agent act on layouts it was not trained on, and its @SVG importer makes heterogenous levels cheap to create. The same observations cost the ability to transfer, since they require the mesh of the maze rather than a camera image, and the dynamics of that environment are difficult to tune toward the rig #footnote[TODO give evidence for this claim.]. Both directions remain open for our model, which can be parameterised per layout while keeping the observation of the rig.
 
 The cost of reaching the result is itself unmeasured. The runs logged the time spent on sample collection and on learning, and the steps per second, but no experiment varied the number of environments or the steps per iteration, so the share of the throughput that parallelisation contributes, and the overhead it introduces, are unknown. Distributing learning across several GPUs or nodes was not attempted. Runtimes such as @MuJoCo Playground @mujoco_playground_2026 raise the question of how far GPU-accelerated simulation inference can be pushed beyond our batch of 4096 environments, which is bounded by memory rather than by the number of processors, and answering it would allow policies to be trained on larger sample budgets.
+
+=== Transfer to the rig
+
+Transferring a policy from simulation to the rig requires more than the training that this work completes. The procedure adds the fine-tuning of the policy with data collected on the rig and its evaluation there, as @fig:pipeline shows: a set of parameters is defined for each experiment, data is collected at every step, and the result of each step feeds the next.
+
+The reference pipeline can be decomposed and reconfigured to serve different experimental objectives. To establish non-transfer baselines, the fine-tuning step may be omitted. To assess the performance of the simulated model in a more tractable setting, the model may be transferred to a different simulation rather than to the real world (sim-to-sim). Similarly, to iteratively improve the fidelity of the simulation, the order of the environments may be reversed (real-to-sim).
+
+#figure(caption: [
+  The @S2R pipeline, exemplifying the research procedure. A set of parameters is defined for each experiment. A model is trained in simulation, fine-tuned in reality and finally evaluated in reality. Data is collected at each step of the way. HPO, hyperparameter optimization.
+])[
+  #include "figures/experiment.typ"
+] <fig:pipeline>
+
+Before more advanced optimization techniques are applied, a naive zero-shot @S2R transfer has to work. Both environments implement the same task definition, so their observations and actions have the same shape and the same policy architecture applies in either.
