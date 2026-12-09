@@ -212,11 +212,11 @@ _#[@DR]_ can be applied to visuals and dynamics. Altering textures and lighting 
 
 == @CV:long
 
-A pipeline for estimating the ball position on the labyrinth board using @CV is described in @bergattMinimierungUndUntersuchung[pp. 57 - 75], however there is no indication of the source code having been made publicly available. On the other hand, @cyberrunner doesn't describe their implementation but provides their source code, including their @CV pipeline, under a free and open-source license. After evaluating both sources, we can summarize their main contributions.
+A pipeline for estimating the ball position on the labyrinth board using @CV is described in @bergattMinimierungUndUntersuchung[pp. 57 - 75], however there is no indication of the source code having been made publicly available. On the other hand, @cyberrunner doesn't describe their implementation but provides their source code, including their @CV pipeline, under a free and open-source license.
 
 === Camera Intrinsics
 
-Both utilize the @OpenCV library, which contains reference implementations of various @CV algorithms. Our wide-angle fisheye camera has the advantage of a wider field of view, and therefore does not need to be mounted as far from the board to get a full view. However, this leads to parallel lines no longer appearing parallel, as can be seen in @fig:lensdistort.barrel.
+Both utilize the @OpenCV library, which contains reference implementations of various @CV algorithms. The See3Cam 24CUG, a wide-angle fisheye camera, has the advantage of a wider field of view, and therefore does not need to be mounted as far from the board to get a full view. However, this leads to parallel lines no longer appearing parallel, as can be seen in @fig:lensdistort.camera.
 
 #include "figures/dist_coeff.typ"
 
@@ -257,6 +257,6 @@ Before the ball's position can be estimated, the pipeline needs to know how the 
 
 A _homography_ is a projective transformation, represented by a $3 times 3$ matrix $bold(H)$, that maps points between two planes: for every flat surface there exists a homography that relates positions on that surface to pixel positions in its image. Since the board is planar, the pose recovered by @PnP determines the homography between the board plane and the image.
 
-We plan to use this to find the ball's position, as illustrated in @fig:homography. The ball's detected pixel $bold(u)$ fixes a single viewing ray through the optical center, and the intersection of this ray with the tilted board plane is the ball's position $bold(b)$ on the board. In other words, the ball's pixel is mapped through $bold(H)^(-1)$ onto the board plane, which yields its position in board coordinates directly.
+The ball's position would follow from it, as illustrated in @fig:homography. The ball's detected pixel $bold(u)$ fixes a single viewing ray through the optical center, and the intersection of this ray with the tilted board plane is the ball's position $bold(b)$ on the board. In other words, the ball's pixel is mapped through $bold(H)^(-1)$ onto the board plane, which yields its position in board coordinates directly.
 
 #include "figures/homography.typ"

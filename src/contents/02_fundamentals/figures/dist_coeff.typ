@@ -63,7 +63,7 @@
   caption: [
     Radial distortion of a regular grid. (a) Undistorted rectilinear grid,
     (b) barrel distortion, (c) pincushion distortion and (d) the distortion
-    model of our fisheye camera, calibrated with the fisheye module of @OpenCV.
+    model of our See3Cam 24CUG, calibrated with the fisheye module of @OpenCV.
   ],
 )[
   #show: template_subfigure
@@ -72,9 +72,9 @@
     column-gutter: 16pt,
     row-gutter: 10pt,
     [#figure(caption: [Normal])[#dgrid((0.0, 0.0, 0.0, 0.0))] ],
-    [#figure(caption: [Barrel])[#dgrid((-0.15, 0.0, 0.0, 0.0))] <fig:lensdistort.barrel>],
+    [#figure(caption: [Barrel])[#dgrid((-0.15, 0.0, 0.0, 0.0))] ],
 
     [#figure(caption: [Pincushion])[#dgrid((0.15, 0.0, 0.0, 0.0))] ],
-    [#figure(caption: [Fisheye camera])[#dgrid(d_camera, fisheye: true)] ],
+    [#figure(caption: [Fisheye camera])[#dgrid(d_camera, fisheye: true)] <fig:lensdistort.camera>],
   )
 ]
