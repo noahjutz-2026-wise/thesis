@@ -120,7 +120,7 @@ $
   delta_t = R_(t+1) + gamma hat(v)(S_(t+1), bold(w)) - hat(v)(S_t, bold(w))
 $ <eq:td_error>
 
-By generalizing between full Monte Carlo returns and one-step @TD targets, we can define the $n$-step return, which accumulates $n$ actual rewards before bootstrapping from the approximate value of the $n$-th subsequent state. To balance the high variance of Monte Carlo and the high bias of one-step @TD across different horizon lengths, @GAE computes an exponentially weighted average of these $n$-step returns using a decay parameter $lambda$. The resulting @GAE advantage estimate $hat(A)_t^"GAE"$ is defined in @eq:gae.
+By generalizing between full Monte Carlo returns and one-step @TD targets, we can define the $n$-step return, which accumulates $n$ actual rewards before bootstrapping from the approximate value of the $n$-th subsequent state. To balance the high variance of Monte Carlo and the high bias of one-step @TD across different horizon lengths, @GAE @gae computes an exponentially weighted average of these $n$-step returns using a decay parameter $lambda$. The resulting @GAE advantage estimate $hat(A)_t^"GAE"$ is defined in @eq:gae.
 
 $
   hat(A)_t^"GAE" = sum_(l=0)^oo (gamma lambda)^l delta_(t+l)
@@ -136,7 +136,7 @@ Two function approximators are central to the algorithms considered in this thes
 
 === @PPO:long
 
-@PPO is a model-free actor-critic algorithm. It collects a batch of trajectories with the current policy in the environment and uses it to update the actor and critic networks. A central difficulty of policy-based methods is that an overly large update can degrade the policy and, because new data are collected with this policy, hinder recovery. @PPO addresses this by comparing the probability of an action under the updated policy parameterized by $bold(theta)$ to its probability under the old policy parameterized by $bold(theta)_"old"$ that collected the data. The ratio is one at the old parameters, $r(bold(theta)_"old") = 1$, and is expressed as the probability ratio $r_t (bold(theta))$ in @eq:ppo_ratio @ppo.
+@PPO is a model-free actor-critic algorithm. It collects a batch of trajectories with the current policy in the environment and uses it to update the actor and critic networks. A central difficulty of policy-based methods is that an overly large update can degrade the policy and, because new data are collected with this policy, hinder recovery. @PPO addresses this by comparing the probability of an action under the updated policy parameterized by $bold(theta)$ to its probability under the old policy parameterized by $bold(theta)_"old"$ that collected the data. The ratio is one at the old parameters, $r(bold(theta)_"old") = 1$, and is expressed as the probability ratio $r_t (bold(theta))$ in @eq:ppo_ratio.
 
 $
   r_t (bold(theta)) = (pi_bold(theta) (a_t | s_t)) / (pi_(bold(theta)_"old") (a_t | s_t))
@@ -148,7 +148,7 @@ $
   L^"CPI" (bold(theta)) = EE_t [r_t (bold(theta)) hat(A)_t]
 $ <eq:ppo_cpi>
 
-To prevent destructively large policy updates, @PPO instead clips the ratio to a small interval $[1-epsilon, 1+epsilon]$ around one. The clipped surrogate objective $L^"CLIP" (bold(theta))$ is defined in @eq:ppo_clip, which scales the ratio by the advantage estimate $hat(A)_t$, obtained with @GAE as in @eq:gae. Because the minimum selects the clipped term whenever the ratio leaves the interval, a gradient contribution arises only from updates that remain close to the data-collecting policy.
+To prevent destructively large policy updates, @PPO instead clips the ratio to a small interval $[1-epsilon, 1+epsilon]$ around one. The clipped surrogate objective $L^"CLIP" (bold(theta))$ is defined in @eq:ppo_clip, which scales the ratio by the advantage estimate $hat(A)_t$, obtained with @GAE as in @eq:gae. Because the minimum selects the clipped term only when a further change of the ratio would raise the objective, that is when the ratio exceeds $1+epsilon$ for a positive advantage or falls below $1-epsilon$ for a negative one, updates that move the policy away from the data-collecting policy contribute no gradient.
 
 $
   L^"CLIP" (bold(theta)) = EE_t ["min"(r_t (bold(theta)) hat(A)_t, "clip"(r_t (bold(theta)), 1-epsilon, 1+epsilon) hat(A)_t)]
@@ -166,7 +166,7 @@ This promotes stable learning and allows multiple gradient updates on the same b
 
 === @DreamerV3
 
-@DreamerV3 is a model-based actor-critic algorithm @dreamerv3. Instead of learning solely from real environment interaction, it learns a world model, parameterized by $Phi$, to simulate the environment in a compact latent space. The core of this world model is the recurrent state-space model @dreamerv1, which maintains a deterministic sequence state $h_t$ and a stochastic discrete latent state $z_t$; together they form the model state $s_t = (h_t, z_t)$. The world model consists of the six components summarized in @eq:dreamer_components @dreamerv3. The encoder maps the input $x_t$ to a categorical distribution from which the latent state $z_t$ is drawn. The sequence model carries $h_t$ forward through the previous latent state and action, which allows the dynamics predictor to roll the latent state forward on its own, predicting $hat(z)_t$ without seeing any input. Rolling these two components forward from an encoded state therefore yields imagined trajectories that never touch the environment: the actor learns from the rewards $hat(r)_t$ and continuation flags $hat(c)_t$ predicted along them, while the decoder keeps the latent space informative by reconstructing the input as $hat(x)_t$ @dreamerv3.
+@DreamerV3 is a model-based actor-critic algorithm. Instead of learning solely from real environment interaction, it learns a world model, parameterized by $Phi$, to simulate the environment in a compact latent space. The core of this world model is the recurrent state-space model @dreamerv1, which maintains a deterministic sequence state $h_t$ and a stochastic discrete latent state $z_t$; together they form the model state $s_t = (h_t, z_t)$. The world model consists of the six components summarized in @eq:dreamer_components. The encoder maps the input $x_t$ to a categorical distribution from which the latent state $z_t$ is drawn. The sequence model carries $h_t$ forward through the previous latent state and action, which allows the dynamics predictor to roll the latent state forward on its own, predicting $hat(z)_t$ without seeing any input. Rolling these two components forward from an encoded state therefore yields imagined trajectories that never touch the environment: the actor learns from the rewards $hat(r)_t$ and continuation flags $hat(c)_t$ predicted along them, while the decoder keeps the latent space informative by reconstructing the input as $hat(x)_t$.
 
 $
       "Sequence model:" & h_t = f_Phi (h_(t-1), z_(t-1), a_(t-1)) \
@@ -183,7 +183,7 @@ $
   cal(L)(Phi) eq.dot EE_(q_Phi) [sum_(t=1)^T (beta_"pred" cal(L)_"pred" (Phi) + beta_"dyn" cal(L)_"dyn" (Phi) + beta_"rep" cal(L)_"rep" (Phi))]
 $ <eq:dreamer_loss>
 
-The three losses are defined in @eq:dreamer_losses. The prediction loss scores how closely the decoder, the reward predictor, and the continuation predictor reproduce their respective targets, using a symlog squared loss for the first two and logistic regression for the last. Both Kullback-Leibler terms penalize the divergence between the dynamics predictor $p_Phi (z_t | h_t)$ and the encoder $q_Phi (z_t | h_t, x_t)$, but they pull in opposite directions: the stop-gradient operator $"sg" (dot)$ cuts the gradient path through one side of each divergence, so $cal(L)_"dyn"$ adjusts the dynamics predictor towards the representation, whereas $cal(L)_"rep"$ adjusts the representation towards the dynamics prediction. The surrounding $max(1, dot)$ lets each KL term vanish as soon as its divergence falls below one nat, so that a well-matched dynamics predictor does not dominate the gradient budget @dreamerv3.
+The three losses are defined in @eq:dreamer_losses. The prediction loss scores how closely the decoder, the reward predictor, and the continuation predictor reproduce their respective targets, using a symlog squared loss for the first two and logistic regression for the last. Both Kullback-Leibler terms penalize the divergence between the dynamics predictor $p_Phi (z_t | h_t)$ and the encoder $q_Phi (z_t | h_t, x_t)$, but they pull in opposite directions: the stop-gradient operator $"sg" (dot)$ cuts the gradient path through one side of each divergence, so $cal(L)_"dyn"$ adjusts the dynamics predictor towards the representation, whereas $cal(L)_"rep"$ adjusts the representation towards the dynamics prediction. The surrounding $max(1, dot)$ lets each KL term vanish as soon as its divergence falls below one nat, so that a well-matched dynamics predictor does not dominate the gradient budget.
 
 $
   cal(L)_"pred" (Phi) & = - ln p_Phi (x_t | z_t, h_t) - ln p_Phi (r_t | z_t, h_t) - ln p_Phi (c_t | z_t, h_t) \
