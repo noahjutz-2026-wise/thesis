@@ -5,6 +5,9 @@
   include "/src/contents/00_preamble/title_page.typ"
   pagebreak()
 
+  include "/src/contents/00_preamble/acknowledgement.typ"
+  pagebreak()
+
   include "/src/contents/00_preamble/abstract.typ"
   outline()
 
