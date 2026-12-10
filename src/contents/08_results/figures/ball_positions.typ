@@ -16,7 +16,7 @@
 
 #figure(
   caption: [
-    Distribution of the ball position in the board frame over all iterations of the two completed runs, on a grid of one centimetre. Each sample is the mean position of the episodes of one iteration, #n in total.
+    Distribution of the ball position in the board frame over all iterations of the ten runs, on a grid of one centimetre. Each sample is the mean position of the episodes of one iteration, #n in total.
   ],
 )[
   #grid(
