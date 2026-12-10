@@ -1,6 +1,6 @@
 = Task
 
-The @CR variant of the labyrinth game, which we will be implementing, is an episodic, indefinite-horizon, partially observable, single-agent, stationary @RL task.
+The @CR variant of the labyrinth game, which we will be implementing, is an episodic, indefinite-horizon, single-agent and stationary @RL task. It is fully observable in the simulation, whose observations carry the full state of the model, and partially observable on the rig, whose backend publishes the tilt of the board and no position of the ball.
 
 == Structure <sec:task_structure>
 
