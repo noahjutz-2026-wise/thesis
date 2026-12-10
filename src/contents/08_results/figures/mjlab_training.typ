@@ -37,7 +37,7 @@
     column-gutter: 12pt,
     lq.diagram(
       title: [Path covered and return],
-      yaxis: (label: [share of path], lim: (0, 0.16)),
+      yaxis: (label: [share of path], lim: (0, 1)),
       legend: (position: bottom + right, fill: none, stroke: none),
       lq.fill-between(data.iteration, share_lo, y2: share_hi, fill: black.transparentize(85%), stroke: none),
       lq.plot(data.iteration, share, mark: none, label: [path covered]),
@@ -52,7 +52,7 @@
     ),
     lq.diagram(
       title: [Termination cause],
-      yaxis: (label: [share], lim: (0, 1.35), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
+      yaxis: (label: [share], lim: (0, 1), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
       legend: (position: top + right, fill: none, stroke: none),
       ..causes.map(c => lq.plot(
         data.iteration,
