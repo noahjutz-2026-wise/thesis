@@ -158,7 +158,7 @@ A runtime trains policies in an environment. We build on existing frameworks for
 
 === Real Runtime
 
-Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on @RLlib for the learning algorithms, imports and exports policies for use in either domain, and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
+Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on @RLlib for the learning algorithms, saves checkpoints of the policy it trains, and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
 
 === Simulated Runtime
 
