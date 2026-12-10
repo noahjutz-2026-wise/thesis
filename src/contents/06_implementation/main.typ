@@ -62,7 +62,7 @@ The backend is a Python project with locked dependency versions, packaged as a c
 
 @CR @cyberrunner is the closest published implementation of a state estimation and actuation loop for this rig, and its design informs ours: a camera node that estimates the state of the board and the ball, a set of small nodes that exchange messages, and an actuator interface that accepts velocity commands. An attempt to reproduce the approach on the rig did not produce a policy that played the maze.
 
-Its code was not adopted. The environment and the learning algorithm are separate there, the first in the environment node and the second in the algorithm module, but they reference each other in both directions, so that neither side can be changed independently of the other. The algorithm is moreover a fork of @DreamerV3 whose dependencies conflict with those of the software we combine it with #footnote[The fork depends on NumPy 1, whereas the algorithm implementations and the simulation toolchain we use require NumPy 2.]. Maintaining it in parallel to the rest of the stack would have amounted to a reimplementation in effort, and would have left a larger codebase whose internals are not ours. 
+Its code was not adopted. The environment and the learning algorithm are separate there, the first in the environment node and the second in the algorithm module, but they reference each other in both directions, so that neither side can be changed independently of the other. The algorithm is moreover a fork of @DreamerV3 whose dependencies conflict with those of the software we combine it with #footnote[The fork depends on NumPy 1, whereas the algorithm implementations and the simulation toolchain we use require NumPy 2.]. Maintaining it in parallel to the rest of the stack would have amounted to a reimplementation in effort, and would have left a larger codebase whose internals are not ours.
 
 === Computer Vision <sec:real_cv>
 
@@ -117,15 +117,13 @@ The exported meshes are assembled into the MuJoCo XML model, which is the core a
 
 Accurately replicating the dynamics of the system requires selecting a set of parameters such as friction coefficients and gear ratios. We use a gray-box system identification method, in which certain values such as body weights and dimensions are measured, and the remaining parameters are estimated by regression (@fig:sysid). The masses of the ball and of the board and the dimensions of the board and of the maze are measured or taken from the @CAD model. The parameters that remain are the gain of the two actuators and the armature and friction loss of the two hinges, which gives six free parameters with bounds that keep them physically plausible.
 
-#figure(caption: [Black-box residual optimization])[
+#figure(caption: [Gray-box residual optimization])[
   #include "figures/sysid.typ"
 ] <fig:sysid>
 
 The identification uses the system identification module of @MuJoCo. The real backend drives the actuators with prescribed excitation signals and records the readings of the inertial sensor together with the commands, using the dedicated clients mentioned in @sec:real_arch; the recordings are sampled at 50 Hz. The same command sequence is replayed in the model, and the module minimizes the residual between the recorded and the simulated sensor trajectories with respect to the six parameters, within their bounds.
 
-The parameter values the model carries were chosen by hand, at values at which the simulated board responds plausibly to commands. The values obtained from the identification and the quality of the fit are reported in the results chapter.
-
-The delay between the capture of a frame and its availability to the process is measured over one thousand frames, as the difference between the capture timestamp reported by the camera and the host clock at the moment the frame has been read. It excludes the processing of the frame and is reported in the results chapter.
+The parameter values the model carries were chosen by hand, at values at which the simulated board responds plausibly to commands.
 
 == Environments <sec:task>
 
