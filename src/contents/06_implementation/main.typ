@@ -129,7 +129,7 @@ The delay between the capture of a frame and its availability to the process is 
 
 == Environments <sec:task>
 
-An environment defines what a learning algorithm observes, which actions it can take, which rewards it receives, and when an episode terminates. The definition of these quantities has to be identical in the real and the simulated domain for the outcomes of the two to be comparable (@req:run_comparability). It is derived from what is possible on the physical rig, since only quantities that can be sensed and actuated there can be part of it. The simulated environment is then built to match this definition, not the other way round.
+An environment defines what a learning algorithm observes, which actions it can take, which rewards it receives, and when an episode terminates. The definition of these quantities has to be identical in the real and the simulated domain for the outcomes of the two to be comparable. It is derived from what is possible on the physical rig, since only quantities that can be sensed and actuated there can be part of it. The simulated environment is then built to match this definition, not the other way round.
 
 #figure(
   [TODO figure: A single task definition (observation, action, reward, termination) at the center, implemented by the real environment on top of the real backend and by the mjlab environment on top of the simulated backend, with the real domain marked as the source of the constraints.],
@@ -142,9 +142,9 @@ The real environment is a Gymnasium environment that wraps the real backend. It 
 
 === Simulated Environment <sec:task_sim>
 
-The simulated environment is an mjlab task built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated (@req:run_eval). The observations are the quantities that the rig makes accessible without a vision pipeline: the linear and angular velocity of the board, its projected gravity vector, the positions and velocities of the two hinges, the linear and angular velocity of the ball, and the action of the previous step. The action sets a torque for each of the two hinges, and it is applied every fifth simulation step of two milliseconds, so that a control step spans ten milliseconds of simulated time.
+The simulated environment is an mjlab task built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated. The observations are the quantities that the rig makes accessible without a vision pipeline: the linear and angular velocity of the board, its projected gravity vector, the positions and velocities of the two hinges, the linear and angular velocity of the ball, and the action of the previous step. The action sets a torque for each of the two hinges, and it is applied every fifth simulation step of two milliseconds, so that a control step spans ten milliseconds of simulated time.
 
-Rewards and terminations follow the definitions of @sec:reward and @sec:task_structure, and are therefore identical in both domains. The framework supplies the event terms through which the physical parameters of the model can be randomized for @DR (@req:run_parameterize).
+Rewards and terminations follow the definitions of @sec:reward and @sec:task_structure, and are therefore identical in both domains. The framework supplies the event terms through which the physical parameters of the model can be randomized for @DR.
 
 mjlab simulates many instances of the environment in parallel on a GPU, using @MuJoCo Warp as the physics engine, which is handled by the framework and does not enter the task definition. The environment is accordingly not a Gymnasium environment, which distinguishes it from the real environment although both implement the same task definition.
 
@@ -160,7 +160,7 @@ A runtime trains policies in an environment. We build on existing frameworks for
 
 === Real Runtime
 
-Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on @RLlib for the learning algorithms, imports and exports policies for use in either domain (@req:run_checkpoint), and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
+Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on @RLlib for the learning algorithms, imports and exports policies for use in either domain, and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
 
 
 === Simulated Runtime

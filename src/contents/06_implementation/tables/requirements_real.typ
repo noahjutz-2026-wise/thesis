@@ -6,8 +6,8 @@
   [#ref_requirement("req:real_determinism")], [Minimize stochasticity], [Faster learning],
   [#ref_requirement("req:real_safety")], [Reliability], [Unattended operation],
   [#ref_requirement("req:real_speed")],
-  [Sufficient Frequency #footnote[TODO replace with something like expandability, introspecability?]],
-  [],
+  [Sufficient frequency],
+  [Sampling of the board angles at the rate of the control step],
 
   [#ref_requirement("req:real_clean")], [Observable], [Gain insights],
   [#ref_requirement("req:real_reproducible")], [Reproducible], [For future research],
