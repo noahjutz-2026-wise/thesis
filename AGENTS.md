@@ -51,6 +51,7 @@
 - Pointers that only say where something else is written, such as "the methodology chapter gives the reason for the change" or "this is discussed above", are non-statements and are not allowed. Either the reason is stated where the reader needs it, or the sentence is dropped.
 - When citing a publication along with a name (e.g. mjlab, MuJoCo, CoACD), it shall only be cited once, the first time the name is introduced, immediately after the name. It shall not be cited each time it appears.
 - Use mathematically infallible and consistent notation. For example, never write a vector as a matrix. Use a row vector with a transpose only where space is short.
+- When adding or rewriting text, always use the humanizer skill (https://github.com/blader/humanizer).
 
 ## Agent Workflow
 
@@ -72,3 +73,5 @@
 - Do not silently change unrelated sections from the current task. Such destructive actions should be highlighted in the chat, not just hidden within the change summary.
 - Unless explicitly asked, do not add more TODO stubs in interactive writing sessions
 - Check the rendered page, not only the compile log. Layout faults such as clipped images, rules cutting through text and orphaned headers are invisible until the page is looked at.
+- Summarize the changes of each turn as a table, never as prose: one row per change, with the chapter or location, the problem and the solution, in the fewest words that identify them.
+- Open each summary with the todo list row it works on and up to five keywords naming the subject.
