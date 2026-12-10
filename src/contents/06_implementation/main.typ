@@ -47,7 +47,7 @@ The backend consists of nodes that each run in their own process and exchange me
 - `camera`: acquires frames from the camera and publishes them with a capture timestamp.
 - `vision`: estimates the state of the ball and the board from frames (@sec:real_cv).
 - `mpu`: reads an MPU-6050 inertial measurement unit attached to the board through an Arduino Nano microcontroller, and publishes timestamped measurements.
-- `actuator`: forwards commands to the motors and restricts their range of motion, so that the rig cannot be driven into damaging positions (@req:real_safety).
+- `actuator`: forwards commands to the motors.
 - `broker`: relays messages between all other nodes.
 
 Further clients can attach to the same message bus without being part of this set. The backend ships a debugger that visualizes the state estimates, a manual controller, and clients that drive the actuators and record the response for system identification (@sec:sim_sysid). The clock rate of any control loop is determined by the client that uses the backend, not by the backend.
@@ -62,7 +62,7 @@ The backend is a Python project with locked dependency versions, packaged as a c
 
 @CR @cyberrunner is the closest published implementation of a state estimation and actuation loop for this rig, and its design informs ours: a camera node that estimates the state of the board and the ball, a set of small nodes that exchange messages, and an actuator interface that accepts velocity commands. An attempt to reproduce the approach on the rig did not produce a policy that played the maze.
 
-Its code was not adopted. The environment and the learning algorithm are separate there, the first in the environment node and the second in the algorithm module, but they reference each other in both directions, so that neither side can be changed independently of the other. The algorithm is moreover a fork of @DreamerV3 whose dependencies conflict with those of the software we combine it with #footnote[The fork depends on NumPy 1, whereas the algorithm implementations and the simulation toolchain we use require NumPy 2.]. Maintaining it in parallel to the rest of the stack would have amounted to a reimplementation in effort, and would have left a larger codebase whose internals are not ours. Two behaviours differ from the original: sensor messages carry timestamps of acquisition rather than of publication, and the range of motion of the motors is limited in software (@req:real_safety).
+Its code was not adopted. The environment and the learning algorithm are separate there, the first in the environment node and the second in the algorithm module, but they reference each other in both directions, so that neither side can be changed independently of the other. The algorithm is moreover a fork of @DreamerV3 whose dependencies conflict with those of the software we combine it with #footnote[The fork depends on NumPy 1, whereas the algorithm implementations and the simulation toolchain we use require NumPy 2.]. Maintaining it in parallel to the rest of the stack would have amounted to a reimplementation in effort, and would have left a larger codebase whose internals are not ours. 
 
 === Computer Vision <sec:real_cv>
 
@@ -161,7 +161,6 @@ A runtime trains policies in an environment. We build on existing frameworks for
 === Real Runtime
 
 Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on @RLlib for the learning algorithms, imports and exports policies for use in either domain, and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
-
 
 === Simulated Runtime
 

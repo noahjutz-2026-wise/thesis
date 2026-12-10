@@ -22,7 +22,7 @@ The budget bounds the claim. Three hundred iterations correspond to $29.5$ milli
 
 The fidelity of the model is unverified. The masses of the ball and of the board and the dimensions of the maze are measured, but the six dynamic parameters were chosen by hand after the identification failed to reproduce the recordings, and the camera latency of $7.5 "ms"$ was not applied to the simulation. The model reproduces the geometry and the contact of the ball with the board and omits the transmission, so the board follows the joint angles without the delay and the dead zone of the rope.
 
-The real half of the pipeline stops below the environment. The backend publishes the tilt of the board and not the position of the ball, so the real environment and the real runtime are implemented but never run, and no policy was transferred to the rig. The thesis therefore measures nothing about the reality gap.
+The actuator node forwards commands to the motors without a limit on their range of motion (@req:real_safety), so the software does not protect the rig from a command that exceeds it. The real half of the pipeline stops below the environment. The backend publishes the tilt of the board and not the position of the ball, so the real environment and the real runtime are implemented but never run, and no policy was transferred to the rig. The thesis therefore measures nothing about the reality gap.
 
 The task is the single fixed layout of the BRIO labyrinth, with the path imposed by the reward. The policy memorises the route rather than navigating, and the results say nothing about other layouts.
 
