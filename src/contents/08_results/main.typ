@@ -64,10 +64,10 @@ $
 
 No episode reaches the goal at any point. Of the episodes that end, $52 %$ end with the ball falling into a hole, $46 %$ reach the ten-second limit and $2 %$ end at a jump in progress. An episode lasts 743 control steps on average. The standard deviation of the action distribution starts at $1$, falls to $0.16$ after a thousand iterations and rises again to $0.42$ at the end, so the behaviour settles and then loosens.
 
-Where the ball spends its time follows from the same series. @fig:ball_positions discretizes the board into cells of one centimetre and counts the mean ball position of each iteration, and the samples concentrate in a few cells around $x = -70 "mm"$, $y = 97 "mm"$, toward the upper left of the board, where more than half of them fall into a single cell. The policy therefore holds the ball in one region instead of moving it along the path.
+@fig:rollouts shows the trajectory of the ball over one episode of each run, taken from the final checkpoint. All ten leave the release point toward the upper left of the board and stay in a band along its upper edge, from $x = 10 "mm"$ to about $x = -115 "mm"$. Six episodes end at the ten-second limit and four with the ball in a hole, which reproduces the termination mix of the last iterations. The policy therefore holds the ball in one region instead of moving it along the path.
 
 
 #include "figures/mjlab_training.typ"
-#include "figures/ball_positions.typ"
+#include "figures/rollouts.typ"
 
 The two components that are visible here are the gain in path coverage and the change in how the episodes end. Coverage stops growing around a tenth of the path, with a policy that still loses the ball in half of its episodes, and nothing in the logged series distinguishes a policy that is limited by its observations from one that is limited by the reward it was given.
