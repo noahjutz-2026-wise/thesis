@@ -37,7 +37,7 @@
 
 ## Writing Style
 
-- Forward references to sections, figures, etc. are not allowed, except to the appendix
+- Forward references to sections, figures, etc. are not allowed, except to the appendix, and except in the introduction of a top level chapter, which may name the sections it contains
 - LLM Fluff and formatting, such as bold text and em dashes are not allowed
 - Academic tone is required
 - Text must be concise, brief and to the point. Complex or convoluted sentences are not allowed

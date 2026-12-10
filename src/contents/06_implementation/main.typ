@@ -11,7 +11,7 @@ The system is organized along two axes. The first is the domain, real or simulat
     columns: (auto, 1fr, 1fr),
     align: (start + horizon, start + horizon, start + horizon),
     table.header[*Component*][*Depends on*][*Artifact*],
-    [Real backend], [Camera calibration and markers, MPU-6050 microcontroller, ZeroMQ], [Container image],
+    [Real backend], [Camera calibration and markers, MPU-6050 inertial measurement unit, ZeroMQ], [Container image],
     [Simulated backend], [build123d maze model, MuJoCo system identification], [MuJoCo XML model],
     [Real environment], [Real backend], [Gymnasium environment],
     [mjlab environment], [Simulated backend, mjlab], [mjlab task],
@@ -26,7 +26,7 @@ The system is organized along two axes. The first is the domain, real or simulat
   caption: [Overview of the components of the system.],
 ) <fig:components>
 
-Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. Observations, actions, rewards and terminations must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain rather than by what is convenient to simulate (@sec:task). A policy trained in either domain can therefore be executed in the other.
+Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. Observations, actions, rewards and terminations must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain rather than by what is convenient to simulate (@sec:task).
 
 == Real Backend <sec:real>
 
