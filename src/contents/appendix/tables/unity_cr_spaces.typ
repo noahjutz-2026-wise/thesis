@@ -39,7 +39,7 @@
             -0.005 & "if truncated"
           )
   $,
-  [*Termination*], $n >= 50.000 quad or quad t_"stall" >= ? quad or quad "goal" quad or quad "hole"$,
+  [*Termination*], $n >= 50000 quad or quad t_"stall" >= ? quad or quad "goal" quad or quad "hole"$,
   table.hline(),
 
   [], [*Our environment*],
