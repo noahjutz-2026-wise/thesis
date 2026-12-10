@@ -1,6 +1,5 @@
 = Methodology
 
-
 == Experiments
 
 // - Which questions should be answered?
@@ -27,7 +26,7 @@ Data is recorded at each level of this hierarchy. Per step, the environment repo
 
 == Replicating physical parameters
 
-Modeling a realistic simulation of a robotics control tasks requires intricate knowledge of the dymanics, and therefore physical properties, of the system. We will evaluate which properties must be taken into account, how they can be approximated, and how we can gather the physical values that best represent the labyrinth game.
+The model reproduces the rig through measured physical properties, and each of them enters it in a particular way.
 
 The physical setup consists of a rectangular wooden playing area mounted on a gimbal rig with two rotating hinges, providing the required degrees of freedom to rotate. For each axis, a rope is attached on two opposing sides of the board and wound along an orthogonal rod. When a player or motor rotates the rod using a knob, the friction between the rod and rope causes the rope to move and pull on one end of the surface, causing it to tilt. This in turn causes a spherical metal ball on the playing area to begin rolling downwards, potentially bumping into walls or falling into a hole.
 
@@ -35,12 +34,14 @@ The system consists of three coupled subsystems: the gimbal-mounted board, the r
 
 What the transmission does to the board therefore enters the model through the parameters of the joints and their actuators: armature, friction loss, joint limits and actuator gain. Together with the mass of the board and the geometry of the maze, these are the quantities the model exposes, and the quantities we vary. The mass and dimensions of the board are measured directly and its inertia tensor is computed from them. The ball is a sphere with a free joint; its mass and radius are measured, and its contact with the board is described by a contact model of six dimensions, so that sliding, torsional and rolling friction are represented separately.
 
-The parameters that cannot be measured directly are the subject of the system identification of the simulated model. Excitation signals are applied identically on the rig and in the model, consisting of a slow back-and-forth sweep of the rod and a sudden step to a new angle, and the free parameters are adjusted until the simulated responses reproduce the recorded ones. Repeating the tests at different speeds and with the ball at different positions shows how strongly the behaviour depends on load. The values that result serve as the nominal values around which the parameters are randomized during training (@req:run_parameterize).
-
-For the sensors, the camera’s resolution, frame rate and the latency between image capture and the availability of the state estimate bound the quality of the state information, as does the noise of the detected ball position. The training environment does not simulate a camera and observes the state of the simulated system directly, so none of these quantities enter the model at present. The latency is measured nonetheless, by stamping each frame at capture and again when the estimate is published, so that the interval contains acquisition and processing. It is reported in the results chapter as a measurement of the physical pipeline, since a delay of this size would shift the state against which an action is chosen were the observation formed from the camera.
-
 #figure(
   caption: [Latencies occured during sensing and actuation on real-world systems. Based on @nathRevisitingStateAugmentation2021],
 )[
   #include "figures/latency.typ"
-]
+] <fig:latency>
+
+The parameters that are not measured directly are fitted by gray-box system identification: excitation signals are applied identically on the rig and in the model, a slow back-and-forth sweep of the rod and a sudden step to a new angle, and the free parameters are adjusted until the simulated response reproduces the recorded one. The values that result serve as the nominal values around which the parameters are randomized during training (@req:run_parameterize).
+
+For the sensors, the camera’s resolution, frame rate and the latency between image capture and the availability of the state estimate bound the quality of the state information, as does the noise of the detected ball position. The training environment does not simulate a camera and observes the state of the simulated system directly, so none of these quantities enter the model at present.
+
+The latency is measured nonetheless, by stamping each frame at capture and again when it is available to the process, so that the interval contains acquisition and transport but not the processing of the image. A delay of this size shifts the state against which an action is chosen. @fig:latency shows the sequence: a frame captured at $t - n$ is acted upon at $t$.
