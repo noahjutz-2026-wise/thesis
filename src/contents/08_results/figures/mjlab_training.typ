@@ -19,7 +19,7 @@
 #show: lq.set-diagram(
   width: 100%,
   height: 4.4cm,
-  xaxis: (label: [Training iteration], exponent: none),
+  xaxis: (label: [Training iteration], exponent: none, ticks: (0, 10000, 20000)),
 )
 
 #show figure: set block(breakable: false)
