@@ -50,11 +50,11 @@ The backend consists of nodes that each run in their own process and exchange me
 - `actuator`: forwards commands to the motors.
 - `broker`: relays messages between all other nodes.
 
-Further clients can attach to the same message bus without being part of this set. The backend ships a debugger that visualizes the state estimates, a manual controller, and clients that drive the actuators and record the response for system identification (@sec:sim_sysid). The clock rate of any control loop is determined by the client that uses the backend, not by the backend.
+The nodes of the backend are shown in @fig:nodes_s2r. Further clients can attach to the same message bus without being part of this set. The backend ships a debugger that visualizes the state estimates, a manual controller, and clients that drive the actuators and record the response for system identification (@sec:sim_sysid). The clock rate of any control loop is determined by the client that uses the backend, not by the backend.
 
 Messages are passed using @ZMQ, chosen for its simplicity and its light weight. In a real-time setting its default queueing behavior is a pitfall: with the conflation option set, queues become unbounded unless drained, messages sent to a full buffer are silently discarded, and many publishers can overload a subscriber. Buffer sizes are therefore limited, subscribers drain their sockets, and sensor messages carry timestamps so that stale data can be identified and discarded.
 
-The backend is a Python project with locked dependency versions, packaged as a container image (@req:real_reproducible). With the camera, motor controller and microcontroller mapped to their devices in a compose file, the backend is built and started with a single command, `podman-compose up -d --build`.
+The backend is a Python project with locked dependency versions, packaged as a container image (@req:real_reproducible). With the camera, motor controller and microcontroller mapped to their devices in a compose file, the backend is built and started by a single compose command.
 
 #include "figures/nodes.typ"
 
