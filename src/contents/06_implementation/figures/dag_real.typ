@@ -67,15 +67,15 @@
       ranksep=0.3
       rankdir=LR
 
-      opencv
-      pyserial
-      dynamixel
-      containers
-      scipy
-      pyzmq
-      gymnasium
-      rllib
-      wandb
+      opencv ->
+      pyserial ->
+      dynamixel ->
+      containers ->
+      scipy ->
+      pyzmq ->
+      gymnasium ->
+      rllib ->
+      wandb [style=invis, minlen=0]
       actuation
       rl_interface
       training
