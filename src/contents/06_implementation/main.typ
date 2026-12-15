@@ -12,6 +12,12 @@ The system is organized along two axes. The first is the domain, real or simulat
   #include "figures/dag_sim.typ"
 ] <fig:components>
 
+#figure(
+  caption: [Directed Acyclic Graph of dependencies for the real labyrinth (left-to-right)],
+)[
+  #include "figures/dag_real.typ"
+]
+
 Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. Observations, actions, rewards and terminations must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain rather than by what is convenient to simulate (@sec:task).
 
 == Real Backend <sec:real>
