@@ -4,27 +4,13 @@ This chapter describes the software developed to answer the research question of
 
 == Architectural Overview <sec:architecture>
 
-The system is organized along two axes. The first is the domain, real or simulated. The second is the layer within a domain, of which there are three. A _backend_ provides access to the labyrinth itself, by sensing and actuating the rig in the real domain and by representing its geometry and dynamics in the simulated one. An _environment_ defines the learning task on top of a backend, in terms of observations, actions, rewards, and terminations. A _runtime_ trains policies in an environment. This yields six components, listed in @tbl:components together with what each depends on and the artifact it produces. Their relationships are shown in @fig:components.
+The system is organized along two axes. The first is the domain, real or simulated. The second is the layer within a domain, of which there are three. A _backend_ provides access to the labyrinth itself, by sensing and actuating the rig in the real domain and by representing its geometry and dynamics in the simulated one. An _environment_ defines the learning task on top of a backend, in terms of observations, actions, rewards, and terminations. A _runtime_ trains policies in an environment. The components are shown in @fig:components.
 
 #figure(
-  table(
-    columns: (auto, 1fr, 1fr),
-    align: (start + horizon, start + horizon, start + horizon),
-    table.header[*Component*][*Depends on*][*Artifact*],
-    [Real backend], [Camera calibration and markers, MPU-6050 inertial measurement unit, ZeroMQ], [Container image],
-    [Simulated backend], [build123d maze model, MuJoCo system identification], [MuJoCo XML model],
-    [Real environment], [Real backend], [Gymnasium environment],
-    [mjlab environment], [Simulated backend, mjlab], [mjlab task],
-    [Real runtime], [RLlib, @WandB], [Trained policy module],
-    [Simulated runtime], [mjlab, @RSLRL, @WandB], [Trained policy],
-  ),
-  caption: [Components of the system, their dependencies, and the artifacts they produce.],
-) <tbl:components>
-
-#figure(
-  [TODO figure: Dependency diagram of the six components, arranged in a grid of real and simulated domain versus backend, environment and runtime layer, with arrows for dependencies and labeled artifacts on the connections between layers.],
-  caption: [Overview of the components of the system.],
-) <fig:components>
+  caption: [Directed Acyclic Graph of dependencies for the labyrinth simulation],
+)[
+  #include "figures/dag_sim.typ"
+] <fig:components>
 
 Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. Observations, actions, rewards and terminations must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain rather than by what is convenient to simulate (@sec:task).
 

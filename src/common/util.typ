@@ -56,3 +56,52 @@
 )
 
 #let vec_colors(m) = T(m).map(row => row.map(v => rgb(v.at(0) * 50% + 50%, v.at(1) * 50% + 50%, 0%)))
+
+#let shape_library(it) = {
+  set text(gray)
+  set rect(stroke: gray)
+  show: align.with(center)
+  show: rect
+  it
+}
+
+#let shape_module(it) = {
+  show: rect
+  show: align.with(center)
+  it
+}
+
+#let shape_artifact(
+  body,
+  fold: 12pt,
+  inset: 8pt,
+  stroke: (
+    thickness: 1pt,
+    join: "round",
+    paint: gray,
+  ),
+  fill: luma(220),
+) = context {
+  let b = block(inset: (rest: inset, right: inset + fold), body)
+  let (width: w, height: h) = measure(b)
+  box(width: w, height: h)[
+    #place(curve(
+      stroke: stroke,
+      curve.move((0pt, 0pt)),
+      curve.line((w - fold, 0pt)),
+      curve.line((w, fold)),
+      curve.line((w, h)),
+      curve.line((0pt, h)),
+      curve.close(),
+    ))
+    #place(curve(
+      fill: fill,
+      stroke: stroke,
+      curve.move((w - fold, 0pt)),
+      curve.line((w - fold, fold)),
+      curve.line((w, fold)),
+      curve.close(),
+    ))
+    #b
+  ]
+}
