@@ -52,6 +52,7 @@
 - When citing a publication along with a name (e.g. mjlab, MuJoCo, CoACD), it shall only be cited once, the first time the name is introduced, immediately after the name. It shall not be cited each time it appears.
 - Use mathematically infallible and consistent notation. For example, never write a vector as a matrix. Use a row vector with a transpose only where space is short.
 - When adding or rewriting text, always use the humanizer skill (https://github.com/blader/humanizer).
+- Contractions such as "isn't", "doesn't", "won't" are not allowed and must be written out fully.
 
 ## Agent Workflow
 
