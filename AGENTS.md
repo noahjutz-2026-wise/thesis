@@ -37,7 +37,9 @@
 
 ## Writing Style
 
-- Forward references to sections, figures, equations etc. are not allowed, even when they immediately follow the sentence. Exception: References to the appendix, and references in the introduction of a top level chapter, which may name the sections it contains
+- Forward references to sections, figures, equations etc. are not allowed. Exception: References to the appendix, and references in the introduction of a top level chapter, which may name the sections it contains
+- No table or figure shall be left unreferenced.
+- Equations shall be left unreferenced only if they immediately follow the sentence describing them.
 - LLM Fluff and formatting, such as bold text and em dashes are not allowed
 - Academic tone is required
 - Text must be concise, brief and to the point. Complex or convoluted sentences are not allowed
@@ -70,7 +72,7 @@
 
 ### Notes from interactive writing sessions
 
-- Reconcile the todo list and the files after each turn: mark finished items done, delete superseded files, and check that no table, figure or section is left unreferenced.
+- Reconcile the todo list and the files after each turn: mark finished items done, delete superseded files.
 - Do not silently change unrelated sections from the current task. Such destructive actions should be highlighted in the chat, not just hidden within the change summary.
 - Unless explicitly asked, do not add more TODO stubs in interactive writing sessions
 - Check the rendered page, not only the compile log. Layout faults such as clipped images, rules cutting through text and orphaned headers are invisible until the page is looked at.
