@@ -64,10 +64,9 @@ At runtime each frame is blurred, converted to a hue, saturation and value repre
 
 The position of the ball is not estimated. Recovering it requires the homography between the plane of the board and the image, illustrated in @fig:homography, which has not been implemented. The estimate published by the backend is therefore restricted to the board angles, and these do not determine the state of the game: neither the position of the ball along the path nor a reward derived from it can be evaluated without it. The backend is unfinished in this respect, and it cannot drive a policy until the ball is localised.
 
-#figure(
-  [TODO figure: Pipeline from a raw camera frame to the board angles, with the calibration artifacts shown as inputs.],
-  caption: [Overview of the state estimation pipeline.],
-)
+#figure(caption: [@CV Pipeline.])[
+  #include "figures/cv_pipeline.typ"
+]
 
 == Simulated Backend <sec:sim>
 
