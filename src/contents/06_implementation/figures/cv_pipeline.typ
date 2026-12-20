@@ -27,46 +27,46 @@
       stroke: 1pt + gray,
     ),
   )
-  fletcher.flexigrid(spacing: (8pt, 8pt), {
+  fletcher.flexigrid(spacing: (16pt, 16pt), {
     node((0, 0))[
       #stack(
         image("/src/assets/images/cv/01_source.png", width: image_w),
-        box(inset: (y: 4pt))[Input],
+        box(inset: (y: 4pt))[1. Input],
       )
     ]
     edge("->")
     node((0, 1), name: "prep")[
       #stack(
         image("/src/assets/images/cv/02_preprocessed.png", width: image_w),
-        box(inset: (y: 4pt))[Preprocessed],
+        box(inset: (y: 4pt))[2. Preprocessed],
       )
     ]
     edge("->")
     node((0, 2), name: "markers")[
       #stack(
         image("/src/assets/images/cv/02_preprocessed.png", width: image_w),
-        box(inset: (y: 4pt))[Estimate at $t$],
+        box(inset: (y: 4pt))[3. Estimate at $t$],
       )
     ]
     edge("->")
     node((0, 3), name: "patches")[
       #stack(
         patchgrid,
-        box(inset: (y: 4pt))[Sub-Patches],
+        box(inset: (y: 4pt))[4. Sub-Patches],
       )
     ]
     edge("->")
     node((1, 3), name: "blobs")[
       #stack(
         patchgrid,
-        box(inset: (y: 4pt))[Blob detection],
+        box(inset: (y: 4pt))[5. Blob detection],
       )
     ]
     edge("r,u", "->")
     node((2, 2), name: "estimate")[
       #stack(
         image("/src/assets/images/cv/02_preprocessed.png", width: image_w),
-        box(inset: (y: 4pt))[Estimate at $t+1$],
+        box(inset: (y: 4pt))[6. Estimate at $t+1$],
       )
     ]
     edge("u,l", "->")
