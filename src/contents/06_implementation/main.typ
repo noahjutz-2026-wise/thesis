@@ -6,6 +6,10 @@ This chapter describes the software developed to answer the research question of
 
 The system is organized along two axes. The first is the domain, real or simulated. The second is the layer within a domain, of which there are three. A _backend_ provides access to the labyrinth itself, by sensing and actuating the rig in the real domain and by representing its geometry and dynamics in the simulated one. An _environment_ defines the learning task on top of a backend, in terms of observations, actions, rewards, and terminations. A _runtime_ trains policies in an environment. The components are shown in @fig:components.
 
+#figure(caption: [Broad overview of every component])[
+  #include "figures/architecture.typ"
+]
+
 #figure(
   caption: [Directed Acyclic Graph of dependencies for the labyrinth simulation],
 )[
