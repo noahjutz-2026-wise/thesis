@@ -1,4 +1,4 @@
-#import "/src/deps.typ": booktyps, citesugar, equate, glossy
+#import "/src/deps.typ": booktyps, citesugar, glossy
 #import "/src/glossary.typ": glossary
 
 #let _template_eq_numbering(body) = context {
