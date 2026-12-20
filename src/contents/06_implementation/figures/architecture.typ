@@ -39,7 +39,7 @@
   lower.slice(0, -1) + upper.slice(0, -1)
 }
 
-#cetz.canvas({
+#let fig = cetz.canvas({
   import cetz.draw: *
 
   set-style(
@@ -93,3 +93,7 @@
     })
   })
 })
+
+#box(inset: (y: 8pt))[
+  #fig
+]
