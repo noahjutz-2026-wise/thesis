@@ -62,7 +62,7 @@
     node((1, 2), name: "gym_real")[gym_real]
     node((2, 2), name: "gym_mujoco")[gym_mujoco]
 
-    node((3, 2.5), name: "hello_mjlab")[hello_mjlab]
+    node((3, 2), name: "hello_mjlab", rowspan: 2)[hello_mjlab]
 
     node((0, 3), stroke: none, align: right)[*Runtime*]
     node((1.5, 3), name: "pipeline_rllib")[pipeline_rllib]
