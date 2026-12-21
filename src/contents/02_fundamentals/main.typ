@@ -226,8 +226,12 @@ Before the ball's position can be estimated, the pipeline needs to know how the 
 
 === Homography
 
-A _homography_ is a projective transformation, represented by a $3 times 3$ matrix $bold(H)$, that maps points between two planes: for every flat surface there exists a homography that relates positions on that surface to pixel positions in its image. Since the board is planar, the pose recovered by @PnP determines the homography between the board plane and the image.
+A _homography_ is a projective transformation, represented by a $3 times 3$ matrix $bold(upright(H))$, that maps points between two planes: for every flat surface there exists a homography that relates positions on that surface to pixel positions in its image @foundationsCVbook[Chapter 41]. Since the board is planar, the pose recovered by @PnP determines the homography between the board plane and the image.
 
-The ball's position would follow from it, as illustrated in @fig:homography. The ball's detected pixel $bold(u)$ fixes a single viewing ray through the optical center, and the intersection of this ray with the tilted board plane is the ball's position $bold(b)$ on the board. In other words, the ball's pixel is mapped through $bold(H)^(-1)$ onto the board plane, which yields its position in board coordinates directly.
+The ball's position would follow from it, as illustrated in @fig:homography. The ball's detected pixel $bold(u)$ fixes a single viewing ray through the optical center, and the intersection of this ray with the tilted board plane is the ball's position $bold(upright(b))$ on the board. In other words, the ball's pixel is mapped through $bold(upright(H))^(-1)$ onto the board plane, which yields its position in board coordinates directly.
 
-#include "figures/homography.typ"
+#figure(
+  caption: [Mapping a point in window space $(x, y)$ into the frame of a planar surface $(X, Y, 0)$. Reproduced from @foundationsCVbook.],
+)[
+  #image("/src/assets/images/homography_plane_geometry2.png", width: 50%)
+] <fig:homography>
