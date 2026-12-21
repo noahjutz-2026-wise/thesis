@@ -10,11 +10,11 @@ $
   S_0,A_0,R_1,S_1,A_1,R_2,S_2,A_2,R_3,...
 $ <eq:trajectory>
 
-The environment does not respond to the agent's actions deterministically: taking the same action in the same state may lead to different subsequent states and rewards. This stochastic behavior is captured by the _environment dynamics_, a probability distribution $p(s', r | s, a)$ over the _subsequent state_ $s'$ and the reward $r$ that follow from taking action $a$ in state $s$.
+The environment does not respond to the agent's actions deterministically: taking the same action in the same state may lead to different subsequent states and rewards. This stochastic behavior is captured by the _environment dynamics_, a probability distribution over the _subsequent state_ $s'$ and the reward $r$ that follow from taking action $a$ in state $s$. It can be written down in their canonical form as the _four-argument dynamics function_, as per @bartosutton[a:]:
 
 $
   p(s', r | s, a) = Pr(S_t=s', R_t=r | S_(t-1)=s, A_(t-1)=a)
-$
+$ <eq:dynamics>
 
 Together, the dynamics and the policy determine how likely a trajectory is. Since the agent chooses actions according to $pi(a|s)$ and the environment transitions according to the dynamics, the probability of a trajectory factorizes into one policy term and one transition term per step. Consider an episode that ends at the final time step $T$, starting from state $S_t$. The probability of the subsequent actions and states $A_t, S_(t+1), ..., S_T$ when the actions $A_(t:T-1)$ are selected according to $pi$ is given in @eq:trajectory_distribution. Here, $p(s'|s,a) = sum_r p(s', r|s, a)$ denotes the state-transition probability, obtained from the dynamics by marginalizing out the reward.
 
@@ -100,9 +100,9 @@ Up to this point we have treated policies as _deterministic_, meaning that they 
 
 The randomness of a policy, which is measured by its _entropy_, is highest when all actions are equally likely and zero when it is deterministic. While a high entropy can be beneficial for exploration during training, it may be preferable to always exploit once the policy has been deployed. To do this, the _behavior policy_ of an algorithm, which is the policy used to collect experience during training, should differ from its _target policy_, which is the policy that is being learned and evaluated. We call this type of learning _off-policy_, as opposed to _on-policy_ learning, where both are the same. For example, an epsilon-greedy behavior policy used during training can be swapped out for a greedy target policy during inference.
 
-Reinforcement learning algorithms differ in how they utilize environment dynamics $p(s', r | s, a)$. _Model-free_ algorithms learn value functions or policies directly from sampled transitions without explicitly modeling or relying on $p(s', r | s, a)$. In contrast, _model-based_ algorithms either assume known dynamics or explicitly construct an estimate of $p(s', r | s, a)$ to compute values or plan future decision sequences.
+Reinforcement learning algorithms differ in how they utilize environment dynamics. _Model-free_ algorithms learn value functions or policies directly from sampled transitions without explicitly modeling or relying on them. In contrast, _model-based_ algorithms either assume known dynamics or explicitly construct an estimate to compute values or plan future decision sequences.
 
-In summary, @RL is all about learning a policy that takes a state as input and provides actions as output, in order to maximize the expected return, which is the cumulative, possibly discounted, reward. An episode consists of a trajectory of alternating states, actions, and rewards, which begins as seen in @eq:trajectory. Important considerations aside from algorithm implementation details are observability, reward design, and the exploration-exploitation tradeoff.
+In summary, @RL is all about learning a policy that takes a state as input and provides actions as output, in order to maximize the expected return, which is the cumulative, possibly discounted, reward. An episode consists of a trajectory of alternating states, actions, and rewards, which begins as seen in @eq:trajectory. Important considerations when applying @RL:an algorithm to a problem are observability, reward design, and the exploration-exploitation tradeoff.
 
 == Function Approximation in Reinforcement Learning <sec:function_approximation>
 
