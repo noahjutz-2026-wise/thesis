@@ -1,14 +1,12 @@
 = Task
 
-The @CR variant of the labyrinth game, which we will be implementing, is an episodic, indefinite-horizon, single-agent and stationary @RL task. It is fully observable in the simulation, whose observations carry the full state of the model, and partially observable on the rig, whose backend publishes the tilt of the board and no position of the ball.
+The robotic labyrinth game rig which was use in this thesis is the @CR rig. It is an episodic, indefinite-horizon, single-agent and ideally stationary @RL task. It is partially observable in reality due to the sensing limitations of a single top-down camera. We initially modeled the simulation with these observability constraints in place, however they were later relaxed in order to examine the advantage that full observability provides on the performance of a policy, if any.
 
 == Structure <sec:task_structure>
 
-The task fits neatly into the definition of an episodic task due to the mandatory reset after a marble falls into a hole or reaches the goal, but these two are not the only sufficient termination conditions, as it is also possible for an episode to end if the ball skips a section of the path. Lastly, if none of these conditions apply within a fixed number of time steps, which amounts to ten seconds at a control step of ten milliseconds, the episode will be truncated early. The reset returns the board to level and the ball to the start of the path, so that every episode begins from the same state, and the goal is the last waypoint of the path.
+The task fits neatly into the definition of an episodic task due to the mandatory reset after a marble falls into a hole or reaches the goal, but these two are not the only sufficient termination conditions, as it is also possible for an episode to end if the ball skips a section of the path. Lastly, if none of these conditions apply within a fixed number of time steps, which amounts to ten seconds, the episode will be truncated early. The reset returns the board to level and the ball to the start of the path, so that every episode begins from the same state, and the goal is the last waypoint of the path.
 
-While the labyrinth game is ideally stationary, we have found that when subjected to constant wear and tear due to high-speed motors performing movements that the rig was not laid out for during training, the wires start to fray, which may cause a shift in dynamics.
-
-While @RL has been deployed in previous works to solve the generalized task of navigating a marble through a maze with holes @marble_maze, @CR and subsequently our work will focus on the single layout that is used on the BRIO Labyrinth Game. The policy will memorize the path and won't be applicable to other layouts. We therefore can't refer to the problem as a navigation task, as there is a predefined path to follow, and finding it is not part of the task.
+While the labyrinth game is ideally stationary, we have found that when subjected to constant wear and tear due to high-speed motors performing movements that the rig was not laid out for during training, the wires start to fray, which may cause a shift in dynamics. This was not modeled in the simulation.
 
 == Reward Function <sec:reward>
 
