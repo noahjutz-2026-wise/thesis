@@ -112,6 +112,9 @@
   RSLRL: (
     short: "rsl-rl",
   ),
+  Mjlab: (
+    short: "mjlab",
+  ),
 )
 
 #let _general = (

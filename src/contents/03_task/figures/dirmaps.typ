@@ -23,56 +23,47 @@
 #let n1_colmesh = colmesh(vec_colors(n1))
 #let n2_colmesh = colmesh(vec_colors(n2))
 
-#let tmpx = range(11).map(i => i / 10)
+#let tmpx = range(21).map(i => (i - 10) / 10)
 
-#figure(
-  caption: [
-    Direction of the path ahead for every position on the board. The left panel
-    shows the unit vector toward the closest waypoint, the other two the vectors
-    toward the waypoints one and two indices further along the path. The
-    components along the board axes are drawn as colour, x in red and y in green.
-  ],
-)[
-  #grid(
-    columns: 4,
-    column-gutter: 12pt,
-    lq.diagram(
-      title: [$n = 0$],
-      n0_colmesh,
-    ),
-    lq.diagram(
-      title: [$n = 1$],
-      n1_colmesh,
-    ),
-    lq.diagram(
-      title: [$n = 2$],
-      n2_colmesh,
-    ),
-    stack(
-      dir: ltr,
-      lq.colorbar(
-        lq.colormesh(
-          tmpx,
-          tmpx,
-          tmpx.map(_ => tmpx),
-          map: (white, red),
-        ),
-        title: [x],
-        yaxis: (
-          locate-ticks: none,
-          label: none,
-        ),
+#grid(
+  columns: 4,
+  column-gutter: 12pt,
+  lq.diagram(
+    title: [$n = 0$],
+    n0_colmesh,
+  ),
+  lq.diagram(
+    title: [$n = 1$],
+    n1_colmesh,
+  ),
+  lq.diagram(
+    title: [$n = 2$],
+    n2_colmesh,
+  ),
+  stack(
+    dir: ltr,
+    lq.colorbar(
+      lq.colormesh(
+        tmpx,
+        tmpx,
+        tmpx.map(_ => tmpx),
+        map: (white, red),
       ),
-      lq.colorbar(
-        lq.colormesh(
-          tmpx,
-          tmpx,
-          tmpx.map(_ => tmpx),
-          map: (white, green),
-        ),
-        title: [y],
-        yaxis: (position: right, mirror: (:), ticks: (0, 0.5, 1), subticks: none),
+      title: [x],
+      yaxis: (
+        locate-ticks: none,
+        label: none,
       ),
     ),
-  )
-] <fig:dirmaps>
+    lq.colorbar(
+      lq.colormesh(
+        tmpx,
+        tmpx,
+        tmpx.map(_ => tmpx),
+        map: (white, green),
+      ),
+      title: [y],
+      yaxis: (position: right, mirror: (:), ticks: (-1, 0, 1), subticks: none),
+    ),
+  ),
+)

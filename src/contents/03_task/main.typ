@@ -86,12 +86,25 @@ Complementing the reward, a jump of more than $30$ waypoint indices within one c
 
 #include "figures/value_maps.typ"
 
-== Observation and Action Space
+== Observation Space
 
-The actor observes thirteen quantities, thirty-two values in total: the linear and the angular velocity of the board, the gravity vector projected into the board frame, the position and the velocity of each of the two hinges, the linear and the angular velocity of the ball and its position in the board frame, the action of the previous step, and the direction toward the path ahead at four look-aheads, of zero, one, three and twenty waypoints. The critic observes the same terms as the actor, so no quantity enters the value estimate that the policy does not have.
+The actor and critic of our @Mjlab simulation observe the same quantities: the linear and the angular velocity of the board, the gravity vector projected into the board frame, the position and the velocity of each of the two hinges, the linear and the angular velocity of the ball and its position in the board frame, the action of the previous step, and the direction toward the path ahead at four look-aheads. The critic observes the same terms as the actor.
 
-#include "figures/dirmaps.typ"
+The progress map assigns each position on the board a single index along the path. The direction maps are a second family of fields over the same grid: for every position, a unit vector toward the waypoint that lies a fixed number of indices further along the path. The four maps that enter the observation look ahead by zero, one, three and twenty waypoints. @fig:dirmaps shows such fields with different look-ahead values $n$.
 
-The action is the torque of each of the two hinges, in newton metres. It is applied once per control step, which collects five simulation steps of two milliseconds and therefore spans ten milliseconds.
+#figure(
+  caption: [
+    Direction of the path ahead for every position on the board. The left panel
+    shows the unit vector toward the closest waypoint, the other two the vectors
+    toward the waypoints one and two indices further along the path. The
+    components along the board axes are drawn as colour, x in red and y in green.
+  ],
+)[
+  #include "figures/dirmaps.typ"
+] <fig:dirmaps>
 
-The progress map assigns each position on the board a single index along the path. The direction maps are a second family of fields over the same grid: for every position, a unit vector toward the waypoint that lies a fixed number of indices further along the path. The four maps that enter the observation look ahead by zero, one, three and twenty waypoints. @fig:dirmaps shows such fields side by side, on a grid of 290 by 245 cells at a spacing of one millimetre.
+== Action Space
+
+The action is the torque of each of the two hinges, in newton meters. This is not the same as the real rig, in which the stepper motors are controlled using a current value in milliamps. They are roughly proportional, so a ratio exists for which the outputs of a simulation trained policy can be applied on the real system.
+
+An action is applied once per control step, which collects five simulation steps of two milliseconds each and therefore spans ten milliseconds.
