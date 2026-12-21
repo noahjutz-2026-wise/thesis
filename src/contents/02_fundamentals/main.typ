@@ -32,17 +32,19 @@ A state fulfills the _Markov property_ if it contains all information from the p
 
 The decision a policy has to make lies in choosing an appropriate _action_ $a$ at every time step. The _action space_ $cal(A)$ is the set of all actions the agent can choose from, and $cal(A)(s)$ denotes the actions that are available in a particular state $s$. Like the state space, the action space can be discrete (e.g. choosing a direction on a grid) or continuous (e.g. a motor target velocity).
 
-In order to optimize the actions we take, we have to quantify their efficacy somehow. The primary mechanism for this is the _reward_, which is a scalar value the environment emits after each step. Since the goal in @RL is to manipulate the environment in some desirable way, we design a _reward function_ $r(s, a, s')$ that maps a transition, i.e. taking action $a$ in state $s$ and ending up in state $s'$, to a reward that correlates with the desirability of this outcome. The agent always tries to maximize the reward, so good outcomes can be rewarded with a positive signal, and bad outcomes can be punished with a negative one.
+In order to optimize the actions we take, we have to quantify their efficacy somehow. The mechanism for this is the _reward_, which is a scalar value the environment emits after each step. Since the goal in @RL is to manipulate the environment in some desirable way, we design a _reward function_ $r(s, a, s')$ that maps a transition, i.e. taking action $a$ in state $s$ and ending up in state $s'$, to a reward that correlates with the desirability of this outcome. The agent always tries to maximize the reward, so good outcomes can be rewarded with a positive signal, and bad outcomes can be punished with a negative one.
 
-The design of the reward function strongly influences how easily a policy can be trained. A reward function is _sparse_ when only few transitions lead to a significant positive or negative reward, for example when the agent is only rewarded upon reaching the goal. This makes it difficult for an agent to reliably tell which of its many preceding actions led to the reward. It is easier for a policy to converge if it is constantly fed rewards by a _dense_ reward function, which provides frequent feedback on progress. A good reward function bases its output on outcomes rather than methods, so that agents can develop potentially novel methods to solve a task optimally instead of being forced to imitate a prescribed one. Designing the reward function in this way is also called _reward shaping_.
+The design of the reward function strongly influences how easily a policy can be trained @ibrahimComprehensiveOverviewReward2024. A reward function is _sparse_ when only few transitions lead to a significant positive or negative reward, for example when the agent is only rewarded upon reaching the goal. This makes it difficult for an agent to reliably tell which of its many preceding actions led to the reward. It is easier for a policy to converge if it is constantly fed rewards by a _dense_ reward function, which provides frequent feedback on progress. A good reward function bases its output on outcomes rather than methods, so that agents can develop potentially novel methods to solve a task optimally instead of being forced to imitate a prescribed one.
 
-It would be short-sighted to decide actions solely based on the immediate reward, since an action with a small immediate reward may enable large rewards later. That's why the goal in @RL is to maximize the _return_ $G_t$, defined explicitly as the discounted sum of future rewards in @eq:return_sum. For finite-horizon tasks with terminal step $T$, the sum truncates at $T$, whereas for continuing tasks, an infinite horizon is used.
+This overall process encompasses two distinct practices: _reward engineering_ and _reward shaping_. Reward engineering refers to the initial creation of the reward function itself -- often from scratch or via other algorithms -- so that it maps states, actions, and successor states to numerical values representing desired outcomes. Once that function is established, reward shaping modifies it with supplemental incentives, penalties, or potential functions to provide intermediate feedback and accelerate learning without altering the optimal policy.
+
+It would be short-sighted to decide actions solely based on the immediate reward, since an action with a small immediate reward may enable large rewards later. That's why the goal in @RL is to maximize the _return_ $G_t$, defined explicitly as the discounted sum of future rewards in @eq:return_sum. For finite-horizon tasks with terminal step $T$, the sum truncates at $T$, whereas for continuing tasks, _discount rate_ $0<=gamma<1$ is applied, which weighs immediate rewards more than distant ones to account for uncertainty and ensure finite values in continuing tasks.
 
 $
   G_t = sum_(k=0)^oo gamma^k R_(t+k+1)
 $ <eq:return_sum>
 
-Here, $0<=gamma<=1$ is the _discount rate_, which weighs immediate rewards more than distant ones to account for uncertainty and ensure finite values in continuing tasks. The return can also be expressed recursively:
+The return can also be expressed recursively:
 
 $
   G_t = R_(t+1) + gamma G_(t+1)
@@ -54,13 +56,13 @@ $
   J(pi) = EE_(tau ~ pi) [G_0]
 $
 
-To decide which action is best, a policy needs a way to judge how promising a state or an action is in terms of expected return. The _state-value function_ $V_pi (s)$ defined in @eq:v_def represents the expected return when starting in state $s$ and following policy $pi$ thereafter.
+To decide which action is best, a policy needs a way to judge how promising a state or an action is in terms of expected return. The _state-value function_ represents the expected return when starting in state $s$ and following policy $pi$ thereafter:
 
 $
   V_pi (s) = EE_pi [G_t | S_t = s]
 $ <eq:v_def>
 
-Likewise, the _action-value function_ $Q_pi (s, a)$ defined in @eq:q_def represents the expected return when taking action $a$ in state $s$ and following policy $pi$ thereafter.
+Likewise, the _action-value function_ represents the expected return when taking action $a$ in state $s$ and following policy $pi$ thereafter:
 
 $
   Q_pi (s, a) = EE_pi [G_t | S_t = s, A_t = a]
@@ -86,7 +88,7 @@ $ <eq:advantage>
 
 A positive advantage indicates that action $a$ yields a higher return than the average action chosen by $pi$.
 
-As an example of how value estimates can be learned, consider tabular Monte Carlo control. _Tabular_ means that the state and action spaces are finite and small enough that one estimate can be stored for every state-action pair in a table. _Monte Carlo_ means that the estimates are computed from returns actually observed by sampling complete episodes, rather than from other estimates. _Control_ means that the goal is to find a good policy, as opposed to merely evaluating a given one. After each episode, the return $G_t$ that followed each visited state-action pair is used to nudge the corresponding table entry towards it, using the update rule in @eq:update_rule. Here, $alpha$ is the _learning rate_, which determines how much an estimate changes in a single update. If $alpha = 1/n$, where $n$ is the number of times the pair has been visited, the estimate is the _sample average_ of all returns observed for it.
+As an example of how value estimates can be learned, consider tabular Monte Carlo control. _Tabular_ means that the state and action spaces are finite and small enough that one estimate can be stored for every state-action pair in a table. _Monte Carlo_ means that the estimates are computed from returns actually observed by sampling complete episodes. _Control_ means that the goal is to find a good policy, as opposed to merely evaluating a given one. After each episode, the return $G_t$ that followed each visited state-action pair is used to nudge the corresponding table entry towards it, using the update rule in @eq:update_rule. Here, $alpha$ is the _learning rate_, which determines how much an estimate changes in a single update. If $alpha = 1/n$, where $n$ is the number of times the pair has been visited, the estimate is the _sample average_ of all returns observed for it.
 
 $
   Q(s_t,a_t) <- Q(s_t, a_t) + alpha [G_t - Q(s_t, a_t)]
