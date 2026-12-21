@@ -4,19 +4,19 @@
 
 Originating from dynamic programming @bellmanDynamicProgramming1957, @RL is an optimization technique for learning how to make good sequences of decisions through trial and error @bartosutton. Two entities take part in this process. The _agent_ is the decision maker that is being trained. The _environment_ is everything outside the agent that it can influence through its decisions and observe the consequences of, for example a simulated game or a physical robot with its surroundings. The agent's behavior is determined by its _policy_ $pi$, which is a function that, given the current situation, decides what the agent does next. Training means improving this policy based on the outcomes the agent experiences while interacting with the environment, without being told in advance which decisions are correct.
 
-This interaction is formalized as a @MDP, which proceeds in discrete _time steps_ $t = 0, 1, 2, ...$. In each step, the agent perceives the current _state_ $s$ of the environment, selects an _action_ $a$, and receives a numeric _reward_ $r$ that indicates how desirable the outcome was. The environment then transitions to a _subsequent state_ $s'$, and the cycle repeats. The following sections define these quantities in detail. The resulting sequence of alternating states, actions, and rewards is called a _trajectory_ and begins as shown in @eq:trajectory.
+This interaction is formalized as a @MDP, which proceeds in discrete _time steps_ $t = 0, 1, 2, ...$. In each step, the agent perceives the current _state_ $s$ of the environment, selects an _action_ $a$, and receives a numeric _reward_ $r$ that indicates how desirable the outcome was. The environment then transitions to a _subsequent state_ $s'$, and the cycle repeats. The following sections define these quantities in detail. The resulting sequence of alternating states, actions, and rewards is called a _trajectory_ and begins as follows.
 
 $
   S_0,A_0,R_1,S_1,A_1,R_2,S_2,A_2,R_3,...
 $ <eq:trajectory>
 
-The environment does not respond to the agent's actions deterministically: taking the same action in the same state may lead to different subsequent states and rewards. This stochastic behavior is captured by the _environment dynamics_, a probability distribution $p(s', r | s, a)$ over the _subsequent state_ $s'$ and the reward $r$ that follow from taking action $a$ in state $s$, as shown in @eq:dynamics.
+The environment does not respond to the agent's actions deterministically: taking the same action in the same state may lead to different subsequent states and rewards. This stochastic behavior is captured by the _environment dynamics_, a probability distribution $p(s', r | s, a)$ over the _subsequent state_ $s'$ and the reward $r$ that follow from taking action $a$ in state $s$.
 
 $
   p(s', r | s, a) = Pr(S_t=s', R_t=r | S_(t-1)=s, A_(t-1)=a)
-$ <eq:dynamics>
+$
 
-Together, the dynamics and the policy determine how likely a trajectory is. Since the agent chooses actions according to $pi(a|s)$ and the environment transitions according to the dynamics, the probability of a trajectory factorizes into one policy term and one transition term per step. Consider an episode that ends at the final time step $T$, starting from state $S_t$. The probability of the subsequent actions and states $A_t, S_(t+1), ..., S_T$ when the actions $A_(t:T-1)$ are selected according to $pi$ is given in @eq:trajectory_distribution @bartosutton. Here, $p(s'|s,a) = sum_r p(s', r|s, a)$ denotes the state-transition probability, obtained from the dynamics by marginalizing out the reward.
+Together, the dynamics and the policy determine how likely a trajectory is. Since the agent chooses actions according to $pi(a|s)$ and the environment transitions according to the dynamics, the probability of a trajectory factorizes into one policy term and one transition term per step. Consider an episode that ends at the final time step $T$, starting from state $S_t$. The probability of the subsequent actions and states $A_t, S_(t+1), ..., S_T$ when the actions $A_(t:T-1)$ are selected according to $pi$ is given in @eq:trajectory_distribution. Here, $p(s'|s,a) = sum_r p(s', r|s, a)$ denotes the state-transition probability, obtained from the dynamics by marginalizing out the reward.
 
 $
   & Pr(A_t, S_(t+1), A_(t+1), ..., S_T | S_t, A_(t:T-1) ~ pi) \
@@ -42,17 +42,17 @@ $
   G_t = sum_(k=0)^oo gamma^k R_(t+k+1)
 $ <eq:return_sum>
 
-Here, $0<=gamma<=1$ is the _discount rate_, which weighs immediate rewards more than distant ones to account for uncertainty and ensure finite values in continuing tasks. The return can also be expressed recursively as shown in @eq:discounted_return.
+Here, $0<=gamma<=1$ is the _discount rate_, which weighs immediate rewards more than distant ones to account for uncertainty and ensure finite values in continuing tasks. The return can also be expressed recursively:
 
 $
   G_t = R_(t+1) + gamma G_(t+1)
-$ <eq:discounted_return>
+$
 
-The overall objective of reinforcement learning is to find a policy $pi$ that maximizes the expected return over full trajectories, formalized by the performance objective $J(pi)$ in @eq:rl_objective.
+The overall objective of reinforcement learning is to find a policy $pi$ that maximizes the expected return over full trajectories, formalized by the performance objective $J(pi)$.
 
 $
   J(pi) = EE_(tau ~ pi) [G_0]
-$ <eq:rl_objective>
+$
 
 To decide which action is best, a policy needs a way to judge how promising a state or an action is in terms of expected return. The _state-value function_ $V_pi (s)$ defined in @eq:v_def represents the expected return when starting in state $s$ and following policy $pi$ thereafter.
 
@@ -66,19 +66,19 @@ $
   Q_pi (s, a) = EE_pi [G_t | S_t = s, A_t = a]
 $ <eq:q_def>
 
-By expanding $G_t$ recursively, the state-value function satisfies the _Bellman expectation equation_ shown in @eq:bellman_expectation.
+By expanding $G_t$ recursively, the state-value function satisfies the _Bellman expectation equation_:
 
 $
   V_pi (s) = sum_(a in cal(A)) pi(a|s) sum_(s', r) p(s', r | s, a) [r + gamma V_pi (s')]
-$ <eq:bellman_expectation>
+$
 
-The optimal policy $pi^*$ achieves the maximum expected return, corresponding to the optimal value functions $V^*(s) = max_pi V_pi (s)$ and $Q^*(s, a) = max_pi Q_pi (s, a)$. The optimal action-value function satisfies the _Bellman optimality equation_ shown in @eq:bellman_optimality.
+The optimal policy $pi^*$ achieves the maximum expected return, corresponding to the optimal value functions $V^*(s) = max_pi V_pi (s)$ and $Q^*(s, a) = max_pi Q_pi (s, a)$. The optimal action-value function satisfies the _Bellman optimality equation_:
 
 $
   Q^*(s, a) = sum_(s', r) p(s', r | s, a) [r + gamma max_(a') Q^*(s', a')]
 $ <eq:bellman_optimality>
 
-From $Q^*$, the optimal deterministic policy is obtained greedily via $pi^*(s) = arg max_a Q^*(s, a)$. To isolate the relative quality of an action compared to the expected baseline in state $s$, we define the _advantage function_ $A_pi (s, a)$ in @eq:advantage.
+From $Q^*$, the optimal deterministic policy is obtained greedily via $pi^*(s) = arg max_a Q^*(s, a)$. To isolate the relative quality of an action compared to the expected baseline in state $s$, we define the _advantage function_:
 
 $
   A_pi (s, a) = Q_pi (s, a) - V_pi (s)
