@@ -138,25 +138,25 @@ Two function approximators are central to the algorithms considered in this thes
 
 === @PPO:long
 
-@PPO is a model-free actor-critic algorithm. It collects a batch of trajectories with the current policy in the environment and uses it to update the actor and critic networks. A central difficulty of policy-based methods is that an overly large update can degrade the policy and, because new data are collected with this policy, hinder recovery. @PPO addresses this by comparing the probability of an action under the updated policy parameterized by $bold(theta)$ to its probability under the old policy parameterized by $bold(theta)_"old"$ that collected the data. This probability ratio $r_t (bold(theta))$ starts at 1 when $bold(theta) = bold(theta)_"old"$ and moves away from 1 as the update changes the action's probability.
+@PPO:both is a model-free actor-critic algorithm. It collects a batch of trajectories with the current policy in the environment and uses it to update the actor and critic networks. A central difficulty of policy-based methods is that an overly large update can degrade the policy and, because new data are collected with this policy, hinder recovery. @PPO addresses this by comparing the probability of an action under the updated policy parameterized by $bold(theta)$ to its probability under the old policy parameterized by $bold(theta)_"old"$ that collected the data. This probability ratio $r_t (bold(theta))$ starts at 1 when $bold(theta) = bold(theta)_"old"$ and moves away from 1 as the update changes the action's probability.
 
 $
   r_t (bold(theta)) = (pi_bold(theta) (a_t | s_t)) / (pi_(bold(theta)_"old") (a_t | s_t))
 $ <eq:ppo_ratio>
 
-Before any clipping, @PPO maximizes the conservative policy iteration objective $L^"CPI" (bold(theta))$ in @eq:ppo_cpi, which weights the ratio by the advantage estimate so that actions that fare better than the critic's expectation become more likely.
+@PPO maximizes the conservative policy iteration objective $L^"CPI" (bold(theta))$ in @eq:ppo_cpi, which weights the ratio by the advantage estimate so that actions that fare better than the critic's expectation become more likely.
 
 $
   L^"CPI" (bold(theta)) = EE_t [r_t (bold(theta)) hat(A)_t]
 $ <eq:ppo_cpi>
 
-To prevent destructively large policy updates, @PPO instead clips the ratio to a small interval $[1-epsilon, 1+epsilon]$ around one. The clipped surrogate objective $L^"CLIP" (bold(theta))$ is defined in @eq:ppo_clip, which scales the ratio by the advantage estimate $hat(A)_t$, obtained with @GAE as in @eq:gae. Because the minimum selects the clipped term only when a further change of the ratio would raise the objective, that is when the ratio exceeds $1+epsilon$ for a positive advantage or falls below $1-epsilon$ for a negative one, updates that move the policy away from the data-collecting policy contribute no gradient.
+To prevent destructively large policy updates, @PPO instead clips the ratio to a small interval $[1-epsilon, 1+epsilon]$ around one. The clipped surrogate objective $L^"CLIP" (bold(theta))$ is defined in @eq:ppo_clip, which scales the ratio by the advantage estimate $hat(A)_t$, obtained with @GAE as in @eq:gae. Because the minimum selects the clipped term only when a further change of the ratio would raise the objective, that is when the ratio exceeds $1+epsilon$ for a positive advantage or falls below $1-epsilon$ for a negative one, updates that move the policy away from the data-collecting policy $pi_theta_"old"$ contribute no change.
 
 $
   L^"CLIP" (bold(theta)) = EE_t ["min"(r_t (bold(theta)) hat(A)_t, "clip"(r_t (bold(theta)), 1-epsilon, 1+epsilon) hat(A)_t)]
 $ <eq:ppo_clip>
 
-This promotes stable learning and allows multiple gradient updates on the same batch, which improves data usage compared to a single update per batch.
+This promotes stable learning and allows multiple gradient updates on the same batch, which improves sample efficiency compared to a single update per batch.
 
 // In addition to the policy objective, @PPO simultaneously optimizes the state-value function $hat(v)(s, bold(w))$ using a squared-error loss $L^"VF" (bold(w))$ similar to @eq:value_error. To encourage exploration, an entropy bonus $S(pi_bold(theta) (s_t))$ is added. The total objective maximized during training combines these three components, as shown in @eq:ppo_total, where $c_1$ and $c_2$ are coefficients.
 //
