@@ -106,23 +106,23 @@ In summary, @RL is all about learning a policy that takes a state as input and p
 
 == Function Approximation in Reinforcement Learning <sec:function_approximation>
 
-In environments with large or continuous state spaces, tabular representations, which store one value estimate per state or state-action pair, are impractical: such a table cannot enumerate an infinite set of states, and it cannot generalize from visited to unvisited states. Algorithms therefore rely on _function approximation_, in which policies and value functions are represented by parameterized functions. For example, the state-value function @eq:v_def can be approximated with a weight vector $bold(w)$, denoted as $hat(v)(s, bold(w))$. Neural networks are a particularly expressive class of such approximators, since they can represent mappings from states to actions as well as to value estimates.
+In environments with large or continuous state spaces, tabular representations, which store one value estimate per state or state-action pair, are impractical: such a table cannot enumerate an infinite set of states, and it cannot generalize from visited to unvisited states. Algorithms therefore rely on _function approximation_, in which policies and value functions are represented by parameterized functions. For example, the state-value function @eq:v_def can be approximated with a weight vector $bold(upright(w))$, denoted as $hat(v)(s, bold(upright(w)))$. Neural networks are a class of such approximators, and they can represent mappings from states to actions as well as to value estimates.
 
 To train this approximate value function, we must define an objective to minimize, known as a loss function. Because we are trying to predict a continuous numeric value -- the expected return -- we use a regression loss. A common choice is the mean squared value error shown in @eq:value_error, which minimizes the expected squared difference between the network's approximation and a chosen target return $G_t$. In place of the single table entry that @eq:update_rule moves toward its target, the same correction is applied to the parameters of the function.
 
 $
-  L(bold(w)) = EE[(hat(v)(S_t, bold(w)) - G_t)^2]
+  L(bold(w)) = EE[(hat(v)(S_t, bold(upright(w))) - G_t)^2]
 $ <eq:value_error>
 
-The simplest choice for the target $G_t$ is the actual return sampled from a complete episode, an approach known as Monte Carlo. However, Monte Carlo targets suffer from high variance because they accumulate the randomness of many transitions over a full episode. We can improve upon this by using a one-step @TD target. Instead of waiting until the end of the episode to compute the exact return, a one-step @TD method truncates the sum after the first immediate reward and substitutes the remainder of the trajectory with its own current estimate of the next state's value, $hat(v)(S_(t+1), bold(w))$. The practice of updating a learned estimate based on another learned estimate, rather than waiting for a final outcome, is called bootstrapping.
+The simplest choice for the target $G_t$ is the actual return sampled from a complete episode, an approach known as Monte Carlo. However, Monte Carlo targets suffer from high variance because they accumulate the randomness of many transitions over a full episode. We can improve upon this by using a one-step @TD target. Instead of waiting until the end of the episode to compute the exact return, a one-step @TD method truncates the cumulative return after the first immediate reward and substitutes the remainder of the trajectory with its own current estimate of the next state's value, $hat(v)(S_(t+1), bold(upright(w)))$. The practice of updating a learned estimate based on another learned estimate, rather than waiting for a final outcome, is called _bootstrapping_.
 
-The discrepancy between this bootstrapped one-step @TD target and the current value estimate $hat(v)(S_t, bold(w))$ is called the @TD error $delta_t$, defined in @eq:td_error. It quantifies the surprise of a single transition.
+The discrepancy between this bootstrapped one-step @TD target and the current value estimate $hat(v)(S_t, bold(upright(w)))$ is called the @TD error. It quantifies the surprise of a single transition:
 
 $
-  delta_t = R_(t+1) + gamma hat(v)(S_(t+1), bold(w)) - hat(v)(S_t, bold(w))
-$ <eq:td_error>
+  delta_t = R_(t+1) + gamma hat(v)(S_(t+1), bold(upright(w))) - hat(v)(S_t, bold(upright(w)))
+$
 
-By generalizing between full Monte Carlo returns and one-step @TD targets, we can define the $n$-step return, which accumulates $n$ actual rewards before bootstrapping from the approximate value of the $n$-th subsequent state. To balance the high variance of Monte Carlo and the high bias of one-step @TD across different horizon lengths, @GAE @gae computes an exponentially weighted average of these $n$-step returns using a decay parameter $lambda$. The resulting @GAE advantage estimate $hat(A)_t^"GAE"$, an estimate of the advantage of @eq:advantage, is defined in @eq:gae.
+By generalizing between full Monte Carlo returns and one-step @TD targets, we can define the $n$-step return, which accumulates $n$ actual rewards before bootstrapping from the approximate value of the $n$-th subsequent state. To balance the high variance of Monte Carlo and the high bias of one-step @TD across different horizon lengths, @GAE @gae computes an exponentially weighted average of these $n$-step returns using a decay parameter $lambda$. The resulting @GAE advantage estimate, an estimate of the advantage of @eq:advantage, is defined as follows:
 
 $
   hat(A)_t^"GAE" = sum_(l=0)^oo (gamma lambda)^l delta_(t+l)
