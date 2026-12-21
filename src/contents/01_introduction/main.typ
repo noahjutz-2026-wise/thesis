@@ -12,13 +12,13 @@ While @S2R offers a promising path toward lowering the cost of @RL research on c
 
 A central activity in @RL research is the design of benchmark environments, in order to evaluate algorithms and methods. Of particular interest in the field of @S2R are tasks that present a considerable discrepancy in the performance of a model in simulation and in the real world; this is known as a @RG. Studying control tasks which exhibit this difficulty helps us to figure out why some methods work well under ideal conditions, but fail to transfer to the real world. One such task is the BRIO Labyrinth Game: despite being conceptually simple and inexpensive to replicate, it exhibits continuous, nonlinear, and only partially observable dynamics, which is why @metzenBRIOLabyrinthGameA2009[a:] proposed it as a testbed for @RL @metzenBRIOLabyrinthGameA2009.
 
-By building the simulated counterpart of this task and training policies in it, we can evaluate how far such a training pipeline carries before a policy is produced, and identify the obstacles that remain. Our main contributions are:
+We build upon their work and create a simulated counterpart of the BRIO Labyrinth Game with the aim of training a policy that can transfer to the real world. Our main contributions are:
 
 - *A hardware backend for the physical labyrinth.* An independent backend that estimates the tilt of the board from camera images, reads an inertial sensor and drives the two motors, packaged as a container image and organized as asynchronous nodes that clients can drive and record. It is implemented in part: the position of the ball is not estimated from the images, so the backend cannot produce the observation that the task definition requires.
 
-- *A simulated labyrinth and a task definition shared by both domains.* A @CAD\-derived @MuJoCo @mujoco model of the rig, and an environment definition whose observations, actions, rewards and terminations are constrained by what the physical rig can sense and actuate rather than by what is convenient to simulate.
+- *A simulated labyrinth and a task definition shared by both domains.* A @CAD\-derived @MuJoCo @mujoco model of the rig, and an environment definition whose observations, actions, rewards and terminations are described in detail here.
 
-- *An evaluation of simulation training against that definition.* Policies trained with @PPO in the simulated environment, and the behaviour of those policies, measured by the share of the path they cover and by the conditions under which their episodes end.
+- *An evaluation of policies trained in our simulation.* Policies trained with @PPO in the simulated environment, and the behaviour of those policies, measured by the share of the path they cover and by the conditions under which their episodes end.
 
 == Problem formulation
 
