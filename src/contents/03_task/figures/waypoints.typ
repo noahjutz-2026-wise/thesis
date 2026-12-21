@@ -8,17 +8,11 @@
 // layout coordinates are in meters, the board is X by Y millimeters
 #let points = waypoints.map(w => (w.at(0) * 1000, w.at(1) * 1000))
 
-#figure(
-  caption: [
-    Hand-authored waypoint polyline of the @CR hard layout.
-    The path winds through the board between walls and holes.
-  ],
-)[
-  #lq.diagram(
-    width: X * 0.12mm,
-    height: Y * 0.12mm,
-    xaxis: (ticks: none, label: none),
-    yaxis: (ticks: none, label: none),
-    lq.path(..points, stroke: 0.5pt),
-  )
-] <fig:waypoints>
+
+#lq.diagram(
+  width: X * 0.12mm,
+  height: Y * 0.12mm,
+  xaxis: (ticks: none, label: none),
+  yaxis: (ticks: none, label: none),
+  lq.path(..points, stroke: 0.5pt),
+)

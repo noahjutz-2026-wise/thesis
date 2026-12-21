@@ -12,10 +12,10 @@ While the labyrinth game is ideally stationary, we have found that when subjecte
 
 The path is fixed and known, so the reward has to express one thing above all: whether the ball advanced along it. Three properties follow for the value assigned to a ball position. It must be defined everywhere on the board, it must order positions according to their location along the path, and it must vary gradually, so that a policy is credited for incremental motion rather than only for reaching the goal. We therefore derive the dense reward from a scalar progress value that is precomputed for every board position and changes by the amount the ball has moved along the path.
 
-The path is defined in the layout file as a hand-authored polyline; @fig:waypoints shows it for the @CR hard layout. The straightforward construction interpolates this polyline at $N = 500$ equidistant arc-length positions $bold(upright(w))_i in RR^2$. Each ball position $bold(upright(b))_t in RR^2$ is assigned the index of its closest waypoint,
+@fig:waypoints shows the hand-authored polyline that dictates the direction of our policy, which we have reused from @cyberrunner. It does not show an optimal path with respect to some parameter, much rather one possible path from start to finish. A naive reward construction interpolates this polyline at $N = 500$ equidistant arc-length positions $bold(upright(w))_i in RR^2$. Each ball position $bold(upright(b))_t in RR^2$ is assigned the index of its closest waypoint,
 
 $
-  l_t = limits(arg min)_i norm(bold(upright(w))_i - bold(upright(b))_t)_2,
+  l_t = limits(arg min)_i norm(bold(upright(w))_i - bold(upright(b))_t)_2
 $
 
 and the reward is the change of this index between consecutive steps,
@@ -24,15 +24,19 @@ $
   r_t = l_t - l_(t-1).
 $ <eq:progress_diff>
 
-#include "figures/waypoints.typ"
+#figure(
+  caption: [
+    Hand-authored waypoint polyline of a legal ball path from start to finish. The path winds through the board between walls and holes.
+  ],
+)[
+  #include "figures/waypoints.typ"
+] <fig:waypoints>
 
-The left panel of @fig:value_map shows the value that results for every position on the board.
+The left panel of @fig:value_map shows the value that results from this naive approach for every position on the board.
 
-This construction fails because Euclidean proximity carries no notion of reachability. Where two sections of the path run parallel on opposite sides of a wall, positions near the wall can be closer to waypoints of the adjacent section than to those of their own, and the map assigns them the progress of a part of the path that the ball cannot reach without traversing the maze. Crossing the medial axis between the two sections then changes the value by many indices in a single step, and the map in @fig:value_map contains regions whose value follows a different corridor than the one the ball occupies. Two consequences make the naive map unsuitable for learning. First, the reward contains discontinuities that are not attributable to motion, so the same physical displacement receives different credit depending on where it occurs relative to a medial axis. Second, approaching a wall can increase the value, which rewards the policy for moving toward an occluded section instead of following the corridor. At a finer scale, the piecewise-constant assignment adds quantization: motion below the waypoint spacing produces no change in $l_t$ and therefore no reward.
+This construction potentially fails because it carries no notion of visibility. Where two sections of the path run parallel on opposite sides of a wall, positions near the wall can be closer to waypoints of the adjacent section than to those of their own, and the map assigns them the progress of a part of the path that the ball cannot reach without traversing the maze. This can cause unwarranted reward spikes when the ball crosses the median axis at which the euclidian distance between both waypoints is equal. To avoid this, we only take into account waypoints within the _visibility polygon_ of the ball position $bold(upright(b))$ with respect to walls and holes: That is the shape for which every point that is within it has an unoccluded straight line toward $bold(upright(b))$. This way, a waypoint is admissible the ball has a direct path to it that neither crosses a wall nor the boundary of a hole.
 
-To remove assignments across occluders, we restrict the candidate waypoints to those visible from the ball. A waypoint is admissible if the straight segment from the ball to the waypoint intersects neither a wall segment nor the boundary of a hole. The admissible waypoints are exactly those on the part of the path inside the visibility polygon of the ball with respect to walls and holes.
-
-Whether a candidate is occluded reduces to a segment-segment intersection test. Let $bold(upright(v))$ be the vector from the ball to the candidate and $bold(upright(w))$ the direction of a boundary edge, with $circle(bold(upright(v)))$ and $circle(bold(upright(w)))$ their respective base points. The two segments intersect if there are $s, t in [0, 1]$ such that
+Whether a candidate is occluded reduces to a segment-segment intersection test. Let $bold(upright(v))$ be the vector from the ball to the waypoint candidate and $bold(upright(w))$ the direction of a boundary edge, with $circle(bold(upright(v)))$ and $circle(bold(upright(w)))$ their respective base points. The two segments intersect if there are $s, t in [0, 1]$ such that
 
 $
   s bold(upright(v)) - t bold(upright(w)) = circle(bold(upright(w))) - circle(bold(upright(v))).
@@ -74,9 +78,11 @@ with $bold(upright(q)) = circle(bold(upright(w))) - circle(bold(upright(v)))$. S
 
 where $times$ denotes the scalar cross product. A waypoint is occluded if any wall segment or hole edge yields $s, t in [0, 1]$ for @eq:occlusion; otherwise it is visible and eligible as the nearest waypoint. Each hole is represented by a polygonal approximation, so its edges enter the same test as the walls.
 
-Evaluating the test for all $500$ waypoints and all boundary edges at every cell of a $1 "mm"$ grid over the board yields the right panel of @fig:value_map. The value follows the corridor, adjacent cells along the reachable path carry adjacent indices, and the large jumps across walls are removed. What remains are the quantization of the waypoint spacing and small discontinuities where the visible part of the path changes, such as at a corner. Cells without a visible waypoint are marked invalid. In the environment, lookup is a single table access, and invalid cells contribute no reward while the previous progress estimate is retained, so a missing value cannot produce a jump.
+Evaluating the test for all $500$ waypoints and all boundary edges at every cell of a $1 "mm"$ grid over the board yields the right panel of @fig:value_map. The value follows the corridor, adjacent cells along the reachable path carry adjacent indices, and the large jumps across walls are removed. Cells without a visible waypoint are marked invalid. In the environment, lookup is a single table access, and invalid cells contribute no reward while the previous progress estimate is retained.
 
-The reward of the environment is the change of this visibility-constrained value, @eq:progress_diff, with unit weight. The implementation of the environment, built on @mjlab, adds three auxiliary terms to this reward: a terminal bonus of $+20$ when the goal waypoint is reached, a terminal penalty of $-0.5$ when the ball falls into a hole, and a per-step penalty of $-0.001$ for being alive. The negative alive weight breaks ties between policies that reach the goal at different speeds and removes any incentive to idle, while the hole penalty discourages solutions that expose the ball to holes. No control-effort or velocity penalties are applied, so the shaping remains in the progress term. Complementing the reward, a jump of more than $30$ waypoint indices within one control step terminates the episode, which catches a ball that skips a section of the path as well as inconsistent state estimates.
+The reward of our simulated environment contains the change of this visibility-constrained value with unit weight. It adds adds three more auxiliary terms to this reward: a terminal bonus of $+20$ when the goal waypoint is reached, a terminal penalty of $-0.5$ when the ball falls into a hole, and a per-step penalty of $-0.001$ for being alive. The negative alive weight breaks ties between policies that reach the goal at different speeds and removes any incentive to idle, while the hole penalty discourages solutions that expose the ball to holes. No control-effort or velocity penalties are applied, so the reward is solely based on maximizing progress and speed without falling.
+
+Complementing the reward, a jump of more than $30$ waypoint indices within one control step terminates the episode, which catches a ball that skips a section of the path as well as inconsistent state estimates.
 
 #include "figures/value_maps.typ"
 
