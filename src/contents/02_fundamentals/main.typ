@@ -185,13 +185,13 @@ A pipeline for estimating the ball position on the labyrinth board using @CV is 
 
 === Camera Intrinsics
 
-Both utilize the @OpenCV library, which contains reference implementations of various @CV algorithms. The See3Cam 24CUG, a wide-angle fisheye camera, has the advantage of a wider field of view, and therefore does not need to be mounted as far from the board to get a full view. However, this leads to parallel lines no longer appearing parallel, as can be seen in @fig:lensdistort.camera.
+Both papers utilize the @OpenCV library, which contains reference implementations of various @CV algorithms. A wide-angle fisheye camera has the advantage of a wider field of view, and therefore does not need to be mounted as far from our labyrinth to get a full view. However, this leads to parallel lines no longer appearing parallel, as can be seen in @fig:lensdistort.camera.
 
 #include "figures/dist_coeff.typ"
 
 To remove this radial warping, the camera's intrinsic parameters are calibrated using a checkerboard pattern. In the @OpenCV fisheye model, these parameters consist of the camera matrix $K$ (which maps 3D camera rays to 2D pixel coordinates using focal length and optical center) and four distortion coefficients $D = (k_1, k_2, k_3, k_4)$.
 
-Consider a 3D point $(X, Y, Z)$ in front of the camera. Projecting it onto a flat plane at unit depth ($Z = 1$) gives ideal, undistorted coordinates $bold(v) = (x, y)^T = (X\/Z, Y\/Z)^T$ at radial distance $r = sqrt(x^2 + y^2)$ from the center. Because this plane sits at depth $1$, the incoming light ray forms a right triangle with angle $theta = arctan(r)$ relative to the optical axis, as illustrated in @fig:raygeometry.
+Consider a 3D point $(X, Y, Z)$ in front of the camera. Projecting it onto a flat plane at unit depth ($f = 1$) gives undistorted coordinates $bold(upright(v)) = (x, y)^T = (X\/Z, Y\/Z)^T$ at radial distance $r = sqrt(x^2 + y^2)$ from the center. The incoming light ray forms a right triangle with angle $theta = arctan(r)$ relative to the optical axis, as illustrated in @fig:raygeometry.
 #figure(
   caption: [
     Geometry of the fisheye projection model. A point on the unit-depth
@@ -202,16 +202,18 @@ Consider a 3D point $(X, Y, Z)$ in front of the camera. Projecting it onto a fla
   #include "figures/ray_geometry.typ"
 ] <fig:raygeometry>
 
-A physical fisheye lens bends this ray to a distorted angle $theta_d$, modeled by a 9th-degree odd polynomial:
+A fisheye lens bends the ray at $theta$ to a distorted angle $theta_d$, modeled by a 9th-degree odd polynomial:
 
 $
   theta_d = theta (1 + k_1 theta^2 + k_2 theta^4 + k_3 theta^6 + k_4 theta^8)
 $
 
-Since radial distortion pushes or pulls points straight along lines radiating from the optical center without rotating them, the distorted plane coordinates $bold(v)'$ are obtained by scaling $bold(v)$ from radius $r$ to radius $theta_d$:
+Assuming an _equidistant projection model_, in which the distorted radius $r_d$ corresponds to the product of the focal length $f$ and the incident angle $theta$, the distortion our camera applies ($bold(upright(v)) |-> bold(upright(v))_d$) is achieved by scaling $bold(upright(v))$ radially from the optical center so that its distance from the center equals $theta_d$ ($theta |-> theta_d$).
+
+When unrolling a unit arc with angle $theta_d$, the resulting arc length corresponds to the radius of $bold(upright(v))_d$ from the center. Because it is a unit arc ($f=1$), the arc length simplifies to its angle in radians $r_d=theta_d$. Scaling $bold(upright(v))$ by the ratio of both radii from the center finally gives us the distorted point $bold(upright(v))_d$
 
 $
-  bold(v)' = (theta_d / r) bold(v)
+  bold(upright(v))_d = (theta_d / r) bold(upright(v))
 $
 
 Finally, multiplying $bold(v)'$ by the camera matrix $K$ yields the exact pixel location in the raw fisheye image. To generate an undistorted output frame, @OpenCV loops over every target pixel in the clean output grid, maps it backward through $K^(-1)$ onto the unit-depth plane, applies the forward distortion equations above, and samples the corresponding pixel color from the raw fisheye image via bilinear interpolation.

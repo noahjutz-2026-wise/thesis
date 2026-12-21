@@ -62,8 +62,7 @@
 #figure(
   caption: [
     Radial distortion of a regular grid. (a) Undistorted rectilinear grid,
-    (b) barrel distortion, (c) pincushion distortion and (d) the distortion
-    model of our See3Cam 24CUG, calibrated with the fisheye module of @OpenCV.
+    (b) barrel distortion, (c) pincushion distortion and (d) the distortion model of the See3Cam 24CUG wide-angle camera
   ],
 )[
   #show: template_subfigure

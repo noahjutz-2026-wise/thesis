@@ -8,10 +8,10 @@
   set-style(stroke: 1pt, content: (padding: 4pt))
 
   circle((4, 3), radius: 2pt, fill: black, stroke: none, name: "v")
-  content((), anchor: "south-west")[$bold(v)$]
+  content((), anchor: "south-west")[$bold(upright(v))$]
 
   line((0, 0), (4, 0), stroke: (dash: "dashed", paint: gray))
-  content((2, 0), [$Z=1$], anchor: "north")
+  content((2, 0), [$f=1$], anchor: "north")
 
   line((4, -3.5), (4, 3.5))
 
