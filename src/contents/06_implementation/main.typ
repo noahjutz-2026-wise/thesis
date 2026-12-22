@@ -14,7 +14,9 @@ The system is organized along two axes: the domain (real or simulated) and the a
 
 Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. If transferability is required, then the observations and actions spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
 
-#figure(caption: [Directed Acyclic Graphs of dependencies for the real and simulated labyrinth])[
+#figure(
+  caption: [Directed Acyclic Graphs of dependencies for the real and simulated labyrinth. Dependencies are shown as dashed arrows, artifacts as a note shape and external dependencies as grey boxes.],
+)[
   #show: template_subfigure
   #show: align.with(bottom)
   #grid(
