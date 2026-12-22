@@ -12,7 +12,7 @@ The system is organized along two axes: the domain (real or simulated) and the a
   #include "figures/architecture.typ"
 ] <fig:components>
 
-Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. If transferability is required, then the observations and actions spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
+Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model. The second runs through the environments. If transferability is required, then the observations and actions spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
 
 Going further into detail, the dependency graphs for each domain are shown in @fig:dags. Each component will be explained in detail in the following sections.
 
@@ -130,21 +130,16 @@ While generating meshes directly is computationally faster and can accelerate pr
   #include "figures/maze_cad_geometry.typ"
 ]
 
-=== Simulated Model
+The exported convex meshes are assembled into the @MuJoCo XML model and assigned to bodies, which define the physical behavior.
 
-The exported meshes are assembled into the MuJoCo XML model, which is the core artifact of the backend. Besides the collision geometry of the maze and the ball, the model defines the hinges that tilt the board, the actuators that drive them, and the sensors whose outputs correspond to the quantities provided by the real backend. The physical parameters of the model are the subject of the following section.
+=== Modeling and System Identification
 
-=== System Identification <sec:sim_sysid>
+The dynamical behavior is defined by adding hinges that tilt the board, actuators that drive them, and sensors whose outputs correspond to the quantities provided by the real backend. These elements are then configured with the parameters listed in @sec:method_sysid.
 
-Accurately replicating the dynamics of the system requires selecting a set of parameters such as friction coefficients and gear ratios. We use a gray-box system identification method, in which certain values such as body weights and dimensions are measured, and the remaining parameters are estimated by regression (@fig:sysid). The masses of the ball and of the board and the dimensions of the board and of the maze are measured or taken from the @CAD model. The parameters that remain are the gain of the two actuators and the armature and friction loss of the two hinges, which gives six free parameters with bounds that keep them physically plausible.
+We use a gray-box system identification method to ascertain the values for each parameter. This means that certain values such as body weights and dimensions are measured and known, and the remaining parameters are estimated by regression. The masses and dimensions of the ball and of the maze were measured. The free parameters that we chose to optimize are the gain of the two actuators and the armature and friction loss of the two hinges. We chose initial values by hand at which the board and ball react visually plausibly to commands, and apply bounds that keep them physically plausible.
 
-#figure(caption: [Gray-box residual optimization])[
-  #include "figures/sysid.typ"
-] <fig:sysid>
-
-The identification uses the system identification module of @MuJoCo. The real backend drives the actuators with prescribed excitation signals and records the readings of the inertial sensor together with the commands, using the dedicated clients mentioned in @sec:real_arch; the recordings are sampled at 50 Hz. The same command sequence is replayed in the model, and the module minimizes the residual between the recorded and the simulated sensor trajectories with respect to the six parameters, within their bounds.
-
-The parameter values the model carries were chosen by hand, at values at which the simulated board responds plausibly to commands.
+// TODO: describe clients/sysid_recorder, _actuator?
+The results were not used because the optimizer was unable to fit these parameters to the measured trajectories. We instead proceeded with the hand-picked initial values.
 
 == Environments <sec:task>
 

@@ -8,7 +8,7 @@ The masses of the ball and of the board and the dimensions of the maze were meas
   #include "figures/cam_latency.typ"
 ]
 
-The identification of @sec:sim_sysid fitted the gain of the two actuators and the armature and friction loss of the two hinges against recordings of the inertial sensor. The fit did not reproduce the recorded responses, and the parameter values it produced do not describe the behaviour of the rig. The model therefore runs with the values chosen by hand, and the figure below shows the shape of the comparison that a repeated identification has to produce.
+The identification /*of @sec:sim_sysid*/ fitted the gain of the two actuators and the armature and friction loss of the two hinges against recordings of the inertial sensor. The fit did not reproduce the recorded responses, and the parameter values it produced do not describe the behaviour of the rig. The model therefore runs with the values chosen by hand, and the figure below shows the shape of the comparison that a repeated identification has to produce.
 
 // TODO: replace with the fitted parameters, their bounds and the residual of the recording.
 #include "figures/sysid_response.typ"
