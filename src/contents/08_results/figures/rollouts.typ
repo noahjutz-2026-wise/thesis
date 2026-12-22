@@ -100,27 +100,20 @@
   yaxis: (label: [y in mm], lim: (y0, y1), exponent: none),
 )
 
-#figure(
-  caption: [
-    Walls of the layout and the ball trajectory of one episode of each of the ten runs, in the board frame.
-    Every episode starts at the release point at $x = 10$ mm and $y = 100$ mm.
-    The colour runs from dark to light along an episode, and the longest episode carries the whole range.
-  ],
-)[
-  #lq.diagram(
-    grid: none,
-    ..layout.walls_h.map(w => lq.plot(
-      (w.at(0) * 1000, w.at(1) * 1000),
-      (w.at(2) * 1000, w.at(2) * 1000),
-      mark: none,
-      stroke: .5pt + black.transparentize(wall_alpha),
-    )),
-    ..layout.walls_v.map(w => lq.plot(
-      (w.at(2) * 1000, w.at(2) * 1000),
-      (w.at(0) * 1000, w.at(1) * 1000),
-      mark: none,
-      stroke: .5pt + black.transparentize(wall_alpha),
-    )),
-    ..runs.enumerate().map(((k, _)) => draw(k, k in focus)).flatten(),
-  )
-] <fig:rollouts>
+
+#lq.diagram(
+  grid: none,
+  ..layout.walls_h.map(w => lq.plot(
+    (w.at(0) * 1000, w.at(1) * 1000),
+    (w.at(2) * 1000, w.at(2) * 1000),
+    mark: none,
+    stroke: .5pt + black.transparentize(wall_alpha),
+  )),
+  ..layout.walls_v.map(w => lq.plot(
+    (w.at(2) * 1000, w.at(2) * 1000),
+    (w.at(0) * 1000, w.at(1) * 1000),
+    mark: none,
+    stroke: .5pt + black.transparentize(wall_alpha),
+  )),
+  ..runs.enumerate().map(((k, _)) => draw(k, k in focus)).flatten(),
+)
