@@ -143,24 +143,17 @@ The results were not used because the optimizer was unable to fit these paramete
 
 == Environments <sec:task>
 
-An environment defines what a learning algorithm observes, which actions it can take, which rewards it receives, and when an episode terminates. The definition of these quantities has to be identical in the real and the simulated domain for the outcomes of the two to be comparable. It is derived from what is possible on the physical rig, since only quantities that can be sensed and actuated there can be part of it. The simulated environment is then built to match this definition, not the other way round.
-
-#figure(
-  [TODO figure: A single task definition (observation, action, reward, termination) at the center, implemented by the real environment on top of the real backend and by the mjlab environment on top of the simulated backend, with the real domain marked as the source of the constraints.],
-  caption: [A common task definition implemented in both domains.],
-)
+An environment defines what a learning algorithm observes, which actions it can take, which rewards it receives, and when an episode terminates. It sits between the @RL algorithm and the task definition or backend. We implemented three environments: One that connects to the real backend via @ZMQ, a simulated one that matches its observation and action spaces, and a simulated @Mjlab environment that observes the full state.
 
 === Real Environment <sec:task_real>
 
-The real environment is a Gymnasium environment that wraps the real backend. It subscribes to the state estimates, assembles them into observations of the same shape as those of the simulated environment, translates actions into motor commands, and computes rewards and terminations from the estimated state, among them the progress along the path and the fall of the ball into a hole. The environment is implemented, but it cannot run, since the observations require the position of the ball and the backend publishes the board angles only (@sec:real_cv).
+The real environment is a Gymnasium environment that wraps the real backend. It subscribes to the state estimates, assembles them into observations of the same shape as those of the simulated environment, translates actions into motor commands, and computes rewards and terminations from the estimated state, among them the progress along the path and the fall of the ball into a hole. The environment is implemented, but it cannot run, since the observations require the position of the ball and the backend publishes the board angles only.
 
-=== Simulated Environment <sec:task_sim>
+=== Simulated Environment (@Mjlab:short) <sec:task_sim>
 
-The simulated environment is an mjlab task built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated. The observations are the quantities of the task definition: the linear and angular velocity of the board and the gravity vector projected into its frame, the positions and velocities of the two hinges, the linear and angular velocity of the ball and its position in the board frame, the action of the previous step, and the direction toward the path ahead at the four look-aheads. The action sets a torque for each of the two hinges, and it is applied every fifth simulation step of two milliseconds, so that a control step spans ten milliseconds of simulated time.
+The simulated environment is an mjlab task built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated. The observations are the quantities of the task definition: the linear and angular velocity of the board and the gravity vector projected into its frame, the positions and velocities of the two hinges, the linear and angular velocity of the ball and its position in the board frame, the action of the previous step, and the direction toward the path ahead at the four look-aheads. We opted to provide the agent with a full state in this implementation in order to rule out a limited observability as a reason for limited performance.
 
-Rewards and terminations follow the definitions of @sec:reward and @sec:task_structure in both domains. The framework supplies the event terms through which the physical parameters of the model can be randomized for @DR.
-
-mjlab simulates many instances of the environment in parallel on a GPU, using @MuJoCo Warp as the physics engine, which is handled by the framework and does not enter the task definition. The environment is accordingly not a Gymnasium environment, which distinguishes it from the real environment although both implement the same task definition.
+The action sets a torque for each of the two hinges, and it is applied every fifth simulation step of two milliseconds, so that a control step spans ten milliseconds of simulated time. Rewards and terminations follow the definitions of @sec:task_structure and @sec:reward.
 
 == Runtimes <sec:runtime>
 
