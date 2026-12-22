@@ -2,16 +2,16 @@
 
 == System Identification
 
-The masses of the ball and of the board and the dimensions of the maze were measured directly. The delay of the camera pipeline was measured as well. Over one hundred consecutive frames, the interval between the capture timestamp of a frame and the moment the frame was available to the process lay between $7.5 "ms"$ and $9.8 "ms"$, with a median of $7.5 "ms"$. A control step of the simulated environment lasts $10 "ms"$, so the delay amounts to three quarters of a step. It enters the loop only where the state estimate is formed from images, and not in the simulated environment, which observes the state directly.
+The delay of the camera pipeline was measured over one hundred consecutive frames. The interval between the capture timestamp of a frame and the moment the frame was available to the process lay between $7.5 "ms"$ and $9.8 "ms"$, with a median of $7.5 "ms"$. A control step of the simulated environment lasts $10 "ms"$.
 
 #figure(caption: [Histogram of the camera latency over one hundred consecutive frames.])[
   #include "figures/cam_latency.typ"
 ]
 
-The identification /*of @sec:sim_sysid*/ fitted the gain of the two actuators and the armature and friction loss of the two hinges against recordings of the inertial sensor. The fit did not reproduce the recorded responses, and the parameter values it produced do not describe the behaviour of the rig. The model therefore runs with the values chosen by hand, and the figure below shows the shape of the comparison that a repeated identification has to produce.
+// The identification /*of @sec:sim_sysid*/ fitted the gain of the two actuators and the armature and friction loss of the two hinges against recordings of the inertial sensor. The fit did not reproduce the recorded responses, and the parameter values it produced do not describe the behaviour of the rig. The model therefore runs with the values chosen by hand, and the figure below shows the shape of the comparison that a repeated identification has to produce.
 
 // TODO: replace with the fitted parameters, their bounds and the residual of the recording.
-#include "figures/sysid_response.typ"
+// #include "figures/sysid_response.typ"
 
 == Simulation Training
 

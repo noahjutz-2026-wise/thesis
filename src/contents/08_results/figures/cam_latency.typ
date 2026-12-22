@@ -9,9 +9,12 @@
 #lq.diagram(
   width: 100%,
   xaxis: (
-    label: [latency in ms],
+    label: [Latency in $"ms"$],
     ticks: auto,
     exponent: none,
+  ),
+  yaxis: (
+      label: [Amount]
   ),
   lq.bar(
     offset: interval / 2,
