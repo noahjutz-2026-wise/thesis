@@ -157,17 +157,33 @@ The action sets a torque for each of the two hinges, and it is applied every fif
 
 == Runtimes <sec:runtime>
 
-A runtime trains policies in an environment. We build on existing frameworks for this and develop only what they do not provide. The requirements for training and evaluation are given in @tbl:req_run.
+A runtime trains policies in an environment. We build on existing frameworks for this and develop only what they do not provide.
 
-#figure(
-  caption: [Requirements for training and evaluation.],
-)[
-  #include "tables/requirements_pipeline.typ"
-] <tbl:req_run>
+We implement two runtimes: One based on @RLlib, which can step our real and simulated Gymnasium environments, and another based on @Mjlab.
+
+// #figure(
+//   caption: [Requirements for training and evaluation.],
+// )[
+//   #include "tables/requirements_pipeline.typ"
+// ] <tbl:req_run>
 
 === Real Runtime
 
-Training on hardware differs from training in simulation in that the environment cannot be stepped faster than real time, cannot be reset instantaneously and cannot be copied. The real runtime therefore wraps the real environment in a control loop of fixed step duration, whose clock rate the runtime sets, and performs the policy updates in batches so that learning does not interrupt the loop. It builds on @RLlib for the learning algorithms, saves checkpoints of the policy it trains, and aggregates episode statistics for @WandB (@req:run_data). It carries the training and fine-tuning of policies on the rig (@req:run_baselines) and is implemented, but it has not been used for training, because it depends on the real environment, which cannot produce observations without the ball position (@sec:task_real).
+The runtime is built on Ray RLlib. It contains a training loop for developing a policy and an evaluation loop for performing inference on a pre-trained model. Together, these loops manage algorithm configuration, environment setup, sample collection, checkpointing, and metrics logging across both domains.
+
+Training runs under Ray Tune. The Ray API expects a Gymnasium environment. One exists for each domain, and the two can be used interchangeably. In simulation, parallel environment runners host multiple vectorized instances that collect rollout fragments on the CPU while a GPU learner updates the policy. On the physical rig, the runtime uses inversion of control, so the external environment runs its own stepping loop instead of being polled by the learner. Policy updates occur asynchronously in batches to avoid stalling the control loop, which maximizes hardware uptime. Each experiment sets its own sample budget and random seed. Because the algorithm configuration is separate from the training loop, alternatives such as DreamerV3 can replace @PPO.
+
+Model import and export rely on Ray's RLModule and ConnectorV2 pipeline. RLModule holds the neural network, its weights, and its forward passes. ConnectorV2 separates data transformation from the network. An environment-to-module connector turns episode data into input batches, and a module-to-environment connector maps network outputs back to environment actions. This separation lets the runtime save the RLModule after each training result and restore it at initialization. Training progress is preserved, and policies can transfer between runs. Ray Tune also stores periodic checkpoints. After each episode, a callback sums termination reasons across steps and records lifetime totals. Experiment metrics are logged to @WandB.
+
+Evaluation runs a standalone client-side inference loop using the same RLModule and ConnectorV2 components. It loads the most recent RLModule checkpoint from disk and constructs both connectors from the algorithm configuration. For each episode, the loop stores observations and transitions in a single-agent episode record. At each control step, the environment-to-module connector builds an input batch from the episode history, and the RLModule performs a deterministic forward pass without exploration. The module-to-environment connector maps the resulting action back to the environment space. The loop then steps the environment and adds the reward to the episode return.
+
+#figure(caption: [Batched policy update for a self-stepping environment. Redrawn from TODO-citation])[
+  #include "figures/external_env_setup_client_inference.typ"
+] <fig:rllib_ext_env>
+
+#figure(caption: [@RLlib\'s ConnectorV2 Pipeline. Taken from TODO-citation.])[
+    #image("/src/assets/images/rllib_generic_connector_pipeline.svg", width: 90%)
+] <fig:rllib_connectorv2>
 
 === Simulated Runtime
 
