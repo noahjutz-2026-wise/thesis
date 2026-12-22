@@ -1,10 +1,12 @@
 #import "/src/deps.typ": cetz
 #import "@preview/fletcher:0.6.0"
 #import fletcher: edge, node
-#import "/src/common/util.typ": shape_library, shape_module
+#import "/src/common/util.typ": shape_artifact, shape_library, shape_module
 
 #set text(size: 8pt)
 #set rect(inset: 3pt)
+
+#let artifact = shape_artifact.with(inset: 3pt, fold: 6pt)
 
 #let stagger_w = 16pt
 
@@ -38,12 +40,18 @@
 
     group(name: "diagram", {
       fletcher.flexigrid(spacing: (24pt, 16pt), {
+        node((0.5, -2), name: "hello_opencv")[#shape_module[Calibration & Setup \ (`hello_opencv`)]]
+        node((0.5, -1), name: "calib")[
+          #stack(spacing: 4pt, artifact[Calibration], artifact[Markers])
+        ]
         node((0, 0), name: "actuation")[#shape_module[Actuation & Sensing \ (`backend_real`)]]
         node((1, 0), name: "rl_interface")[#shape_module[RL Interface \ (`real_gymnasium`)]]
         node((1.5, 1), name: "training")[#shape_module[Training Pipeline \ (`hello_rllib`)]]
 
         edge(<actuation>, <rl_interface>, "<->", [IPC])
         edge(<rl_interface.south>, <training>, "<--", stroke: gray)
+        edge(<calib>, <actuation>, "<--", stroke: gray)
+        edge(<hello_opencv>, <calib>, "<--", stroke: gray)
       })
     })
 
@@ -63,8 +71,8 @@
 
     for lib in ("opencv", "pyserial", "dynamixel", "containers", "scipy", "pyzmq") {
       edge(
-        <diagram.actuation.north>,
-        ("diagram.actuation.north", "|-", "deps." + lib),
+        (rel: (-16pt, 0), to: "diagram.actuation.north"),
+        ((rel: (-16pt, 0), to: "diagram.actuation.north"), "|-", "deps." + lib),
         label("deps." + lib + ".west"),
         "-->",
       )
@@ -87,5 +95,12 @@
         "-->",
       )
     }
+
+    edge(
+      (rel: (-32pt, 0), to: "diagram.hello_opencv.north"),
+      ((rel: (-32pt, 0), to: "diagram.hello_opencv.north"), "|-", "deps.opencv"),
+      label("deps.opencv.west"),
+      "-->",
+    )
   })
 }
