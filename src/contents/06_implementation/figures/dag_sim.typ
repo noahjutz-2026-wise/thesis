@@ -55,4 +55,9 @@
       edge(<npz.south>, <sim_env>, "<--", stroke: gray)
     })
   })
+  group(name: "deps", anchor: "south", {
+    set-origin("diagram.north")
+    circle((1, 1), name: "c", radius: 2pt)
+  })
+  edge(<deps.c.south>, <diagram.mjcf_xml.north>, "->")
 })
