@@ -4,25 +4,25 @@ This chapter describes the software developed to answer the research question of
 
 == Architectural Overview <sec:architecture>
 
-The system is organized along two axes. The first is the domain, real or simulated. The second is the layer within a domain, of which there are three. A _backend_ provides access to the labyrinth itself, by sensing and actuating the rig in the real domain and by representing its geometry and dynamics in the simulated one. An _environment_ defines the learning task on top of a backend, in terms of observations, actions, rewards, and terminations. A _runtime_ trains policies in an environment. The components are shown in @fig:components.
+The system is organized along two axes: the domain (real or simulated) and the architectural layer within each domain, of which there are three. A _backend_ provides access to the labyrinth itself, by sensing and actuating the rig in the real domain and by representing its geometry and dynamics in the simulated one. An _environment_ defines the learning task on top of a backend in terms of observations, actions, rewards, and terminations. We use the term _runtime_ for the code that invokes the learning algorithms through their underlying frameworks to train or evaluate a policy. It defines hyperparameters, seeds, training durations, metrics collection and aggregation, and @DR, as well as policy export and import for transfer or checkpointing. The modules we implement are shown in @fig:components, along with the framework they are built upon. rows correspond to architectural layers, and highlighted areas indicate whether a component provides functionality for the real or simulated game. In total, we contribute three environments for learning to play the labyrinth game: Two Gymnasium environments -- one for the real game and one for the simulated game -- which are interoperable, and one @Mjlab environment, which is much faster due to its GPU acceleration.
 
 #figure(caption: [Broad overview of every component])[
   #include "figures/architecture.typ"
-]
+] <fig:components>
+
+Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. If transferability is required, then the observations and actions spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
 
 #figure(
   caption: [Directed Acyclic Graph of dependencies for the labyrinth simulation],
 )[
   #include "figures/dag_sim.typ"
-] <fig:components>
+]
 
 #figure(
   caption: [Directed Acyclic Graph of dependencies for the real labyrinth (left-to-right)],
 )[
   #include "figures/dag_real.typ"
 ]
-
-Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. Observations, actions, rewards and terminations must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain rather than by what is convenient to simulate (@sec:task).
 
 == Real Backend <sec:real>
 
