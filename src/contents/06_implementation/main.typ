@@ -67,19 +67,19 @@ Our requirements are not entirely satisfied by the @CR repository. Because it de
 
 The backend consists of nodes that each run in their own process and exchange messages through a @PubSub. The nodes are:
 
-- `camera`: acquires frames from the camera and publishes them with a capture timestamp.
-- `vision`: estimates the state of the ball and the board from frames (@sec:real_cv).
+- `camera`: acquires frames from the camera and publishes them with a capture timestamp. We use a See3Cam 24CUG.
+- `vision`: estimates the state of the ball and the board from camera images.
 - `mpu`: reads an MPU-6050 inertial measurement unit attached to the board through an Arduino Nano microcontroller, and publishes timestamped measurements.
-- `actuator`: forwards commands to the motors.
+- `actuator`: forwards commands from its message queue to the two DYNAMIXEL XL330-M077-T motors.
 - `broker`: relays messages between all other nodes.
 
-The nodes of the backend are shown in @fig:nodes_s2r. Further clients can attach to the same message bus without being part of this set. The backend ships a debugger that visualizes the state estimates, a manual controller, and clients that drive the actuators and record the response for system identification (@sec:sim_sysid). The clock rate of any control loop is determined by the client that uses the backend, not by the backend.
+The nodes of our backend are shown in @fig:nodes_s2r. Further clients can attach to the same message bus without being part of this set. The backend ships a debugger that visualizes the state estimates, a manual controller, and clients that drive the actuators and record the response for system identification. The clock rate of any control loop is determined by the client that uses the backend.
 
-Messages are passed using @ZMQ, chosen for its simplicity and its light weight. In a real-time setting its default queueing behavior is a pitfall: with the conflation option set, queues become unbounded unless drained, messages sent to a full buffer are silently discarded, and many publishers can overload a subscriber. Buffer sizes are therefore limited, subscribers drain their sockets, and sensor messages carry timestamps so that stale data can be identified and discarded.
+Messages are passed using @ZMQ, chosen for its simplicity and its light weight. In a real-time setting its default queueing behavior is a pitfall: with the `CONFLATE` option set, queues become unbounded unless drained, messages sent to a full buffer are silently discarded, causing a memory leak. To remedy this, we limit buffer sizes, drain buffers regularly, and attach timestamps to sensor messages so that stale data can be identified and discarded.
 
 // TODO: docker image
 
-The backend is a Python project with locked dependency versions, packaged as a container image (@req:real_reproducible). With the camera, motor controller and microcontroller mapped to their devices in a compose file, the backend is built and started by a single compose command.
+The backend is a Python project with locked dependency versions, packaged as a container image (@req:real_reproducible). The camera, motor controller and inertial measurement unit are all connected to the computer running the container by USB. The devices are mapped to each container in a compose file so that swapping them is a matter of updating the mappings.
 
 === Computer Vision <sec:real_cv>
 
