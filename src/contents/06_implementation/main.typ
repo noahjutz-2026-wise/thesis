@@ -167,7 +167,7 @@ We implement two runtimes: One based on @RLlib, which can step our real and simu
 //   #include "tables/requirements_pipeline.typ"
 // ] <tbl:req_run>
 
-=== Real Runtime
+=== @RLlib:long Runtime (real and simulated)
 
 The runtime is built on Ray RLlib. It contains a training loop for developing a policy and an evaluation loop for performing inference on a pre-trained model. Together, these loops manage algorithm configuration, environment setup, sample collection, checkpointing, and metrics logging across both domains.
 
@@ -185,6 +185,8 @@ Evaluation runs a standalone client-side inference loop using the same RLModule 
     #image("/src/assets/images/rllib_generic_connector_pipeline.svg", width: 90%)
 ] <fig:rllib_connectorv2>
 
-=== Simulated Runtime
+=== @Mjlab Runtime (simulated)
 
-The mjlab runtime is provided by the framework. Training is started from the entry points of mjlab, with the algorithms supplied by @RSLRL @rsl_rl2025, and metrics are written to @WandB. The runs share a single seed.
+The @Mjlab runtime relies on the entry points of the framework and the rsl-rl library to execute training and write metrics to @WandB. We use default hyperparameter values for @PPO. Because it is provided by @Mjlab, we do not implement custom checkpointing or evaluation logic.
+
+Metrics are declared through the manager-based interface of @Mjlab. We define metric terms in order to record the progress according to the value map and the x and y components of the ball position in the board frame. Individual reward components are reported without additional configuration. @RSLRL integrates with @WandB to report these values.
