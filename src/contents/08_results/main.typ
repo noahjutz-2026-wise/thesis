@@ -22,19 +22,19 @@ The delay of the camera pipeline was measured over one hundred consecutive frame
 
 == Simulation Training
 
-The first campaign trained on the simulated backend through a Gymnasium environment, which steps the MuJoCo model on the CPU and was driven by Ray RLlib. Each configuration ran for 500,000 steps with five seeds and changes one part of the setup relative to the baseline. @fig:sim_optim_methods shows the distribution of the maximum episode return that each configuration reached, grouped by whether it changes the observation space, the reward, or both.
+Initial experiments trained on the simulated backend through the Gymnasium environment in combination with the @RLlib runtime, in which the MuJoCo model is stepped on the CPU. Each configuration ran for $500 space 000$ steps with five distinct seeds and changes one part of the setup relative to an arbitrary baseline. @fig:sim_optim_methods shows the distribution of the maximum episode return that each configuration reached, grouped by whether it changes the observation space, the reward, or both.
 
 #figure(
-  caption: [Distribution of the maximum episode return per configuration of the first campaign. The data comes from training with Ray RLlib on a Gymnasium environment that steps the MuJoCo model on the CPU.],
+  caption: [Distribution of the maximum episode return per configuration of the first campaign.],
 )[
   #include "figures/sim_optim_methods.typ"
 ] <fig:sim_optim_methods>
 
-The distributions of all configurations overlap and lie at the level of a random policy, so no change to the observation space or to the reward shape separated from the baseline. The runs reported below were produced with mjlab instead, which steps thousands of environments in parallel on the GPU.
+The performance of a policy cannot directly be read from the reward plotted in @fig:sim_optim_methods, since the reward contains terms that do not correlate with the path progress. That being said, the distributions of all configurations overlap and lie approximately at the level of a random policy, and no change to the observation space or to the reward shape yielded a substantial increase in the reward.
 
-The simulation was trained with the @PPO implementation that @RSLRL supplies and mjlab ships, on the task of @sec:task_sim. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. The ten runs differ only in their seed, which runs from $60$ to $69$.
+The runs reported below were produced with @Mjlab instead, which steps thousands of environments in parallel on the GPU. The simulation was trained with the @PPO implementation that @RSLRL supplies. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. The ten runs differ only in their seed, which runs from $60$ to $69$.
 
-Ten runs with distinct seeds completed the full budget of $25\,000$ iterations, and @fig:mjlab_training aggregates their series. The metrics that the chapter reports are listed in @tbl:results_metrics.
+Ten runs with distinct seeds completed the full budget of $25\,000$ iterations, and @fig:mjlab_training aggregates resulting metrics. The metrics that the chapter reports are listed in @tbl:results_metrics.
 
 #figure(
   caption: [Metrics reported in this chapter.],
