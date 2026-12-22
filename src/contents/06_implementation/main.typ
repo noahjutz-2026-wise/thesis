@@ -83,15 +83,17 @@ The backend is a Python project with locked dependency versions, packaged as a c
 
 === Computer Vision <sec:real_cv>
 
-The backend estimates the pose of the board from camera images. It is built from two artifacts produced once per setup of the rig: the intrinsic parameters and distortion coefficients of the fisheye camera, obtained by calibration, and the image positions of eight reference dots on the board, four at the corners of the outer frame and four at the corners of the inner playing area, both in the plane of the board.
+The backend estimates the pose of the board from camera images. It is built from two artifacts produced once per setup of the rig: the intrinsic parameters and distortion coefficients of the fisheye camera, obtained by calibration, and the image positions of eight manually selected reference markers on the board, one at each corner of the outer frame and one at each corner of the inner playing area.
 
-At runtime each frame is blurred, converted to a hue, saturation and value representation and segmented into a mask. The dots are localised as blobs within a patch around their position in the previous frame, and a perspective-n-point problem is solved for each of the two rectangles separately, from the image points and their known coordinates on the board, using classical methods of @CV implemented with @OpenCV. Since both rectangles are seen by the same camera, the rotation of the inner with respect to the outer rectangle is the tilt of the board relative to its frame, from which roll, pitch and yaw follow. Each estimate is published with the timestamp of the frame it was computed from.
+At runtime each frame is blurred, converted to a hue, saturation and value representation and segmented into a mask. The dots are localised as blobs within a patch around their position in the previous frame and the new position is assigned. The initial estimate is the manually selected markers, which implies that the board must be flat when the program is launched. This loop is visualized in @fig:cv_pipeline.
+
+To project the pixel coordinates into the frame of the board, a perspective-n-point problem is solved for each of the two rectangles separately, using classical methods of @CV implemented with @OpenCV. Since both rectangles are seen by the same camera, the rotation of the inner with respect to the outer rectangle is the tilt of the board relative to its frame, from which roll, pitch and yaw follow.
 
 The position of the ball is not estimated. Recovering it requires the homography between the plane of the board and the image, which has not been implemented. The estimate published by the backend is therefore restricted to the board angles, and these do not determine the state of the game: neither the position of the ball along the path nor a reward derived from it can be evaluated without it. The backend is unfinished in this respect, and it cannot drive a policy until the ball is localised.
 
-#figure(caption: [@CV Pipeline.])[
+#figure(caption: [@CV Pipeline. /* TODO Description */])[
   #include "figures/cv_pipeline.typ"
-]
+] <fig:cv_pipeline>
 
 == Simulated Backend <sec:sim>
 
