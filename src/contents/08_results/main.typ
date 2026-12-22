@@ -13,6 +13,14 @@ The delay of the camera pipeline was measured over one hundred consecutive frame
 // TODO: replace with the fitted parameters, their bounds and the residual of the recording.
 // #include "figures/sysid_response.typ"
 
+#figure(
+  caption: [
+    Recorded system identification signals ($a_x, a_y, r_x, r_y, r_z$) over time.
+  ],
+)[
+    #include "figures/sysid_signals.typ"
+]
+
 == Simulation Training
 
 The first campaign trained on the simulated backend through a Gymnasium environment, which steps the MuJoCo model on the CPU and was driven by Ray RLlib. Each configuration ran for 500,000 steps with five seeds and changes one part of the setup relative to the baseline. @fig:sim_optim_methods shows the distribution of the maximum episode return that each configuration reached, grouped by whether it changes the observation space, the reward, or both.
