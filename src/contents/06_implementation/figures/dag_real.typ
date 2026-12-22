@@ -6,44 +6,86 @@
 #set text(size: 8pt)
 #set rect(inset: 3pt)
 
-#cetz.canvas({
-  import cetz.draw: *
+#let stagger_w = 16pt
 
-  set-style(
-    node: (
-      inset: 0pt,
-      stroke: none,
-      fill: none,
-    ),
-  )
+#let libraries = (
+  opencv: [OpenCV (Computer Vision)],
+  pyserial: [pyserial (MPU Comms)],
+  dynamixel: [dynamixel-sdk (Motors)],
+  containers: [Podman/Docker (Containers)],
+  scipy: [SciPy (Utils)],
+  pyzmq: [pyzmq (Communication)],
+  gymnasium: [Gymnasium (RL Envs)],
+  rllib: [RLlib (PPO Impl.)],
+  wandb: [@WandB (Metrics)],
+).map(shape_library)
 
-  fletcher.flexigrid(spacing: (0pt, 16pt), {
-    node((0, 0), name: "opencv")[#shape_library[OpenCV \ (Computer Vision)]]
-    node((1, 0), name: "pyserial")[#shape_library[pyserial \ (MPU Comms)]]
-    node((2, 0), name: "dynamixel")[#shape_library[dynamixel-sdk \ (Motors)]]
-    node((3, 0), name: "containers")[#shape_library[Podman/Docker \ (Containers)]]
-    node((4, 0), name: "scipy")[#shape_library[SciPy \ (Utils)]]
-    node((5, 0), name: "pyzmq")[#shape_library[pyzmq \ (Communication)]]
-    node((6, 0), name: "gymnasium")[#shape_library[Gymnasium \ (RL Envs)]]
+#context {
+  let libraries_sizes = libraries.map(measure).map(it => it.height)
+  cetz.canvas({
+    import cetz.draw: *
 
-    node((2, 1), name: "actuation")[#shape_module[Actuation & Sensing \ (`backend_real`)]]
-    node((5, 1), name: "rl_interface")[#shape_module[RL Interface \ (`real_gymnasium`)]]
-    node((6, 1), name: "rllib")[#shape_library[RLlib \ (PPO Impl.)]]
-    node((7, 1), name: "wandb")[#shape_library[@WandB \ (Metrics)]]
+    set-style(
+      node: (
+        inset: 0pt,
+        stroke: none,
+        fill: none,
+      ),
+      edge: (
+        stroke: gray,
+      ),
+    )
 
-    node((6, 2), name: "training")[#shape_module[Training Pipeline \ (`hello_rllib`)]]
+    group(name: "diagram", {
+      fletcher.flexigrid(spacing: (24pt, 16pt), {
+        node((0, 0), name: "actuation")[#shape_module[Actuation & Sensing \ (`backend_real`)]]
+        node((1, 0), name: "rl_interface")[#shape_module[RL Interface \ (`real_gymnasium`)]]
+        node((1.5, 1), name: "training")[#shape_module[Training Pipeline \ (`hello_rllib`)]]
 
-    edge(<opencv.south>, <actuation>, "<--", stroke: gray)
-    edge(<pyserial.south>, <actuation>, "<--", stroke: gray)
-    edge(<dynamixel.south>, <actuation>, "<--", stroke: gray)
-    edge(<containers.south>, <actuation>, "<--", stroke: gray)
-    edge(<scipy.south>, <actuation>, "<--", stroke: gray)
-    edge(<pyzmq.south>, <actuation>, "<--", stroke: gray)
-    edge(<pyzmq.south>, <rl_interface>, "<--", stroke: gray)
-    edge(<gymnasium.south>, <rl_interface>, "<--", stroke: gray)
-    edge(<actuation>, <rl_interface>, "<->", [IPC])
-    edge(<rl_interface.south>, <training>, "<--", stroke: gray)
-    edge(<rllib.south>, <training>, "<--", stroke: gray)
-    edge(<wandb.south>, <training>, "<--", stroke: gray)
+        edge(<actuation>, <rl_interface>, "<->", [IPC])
+        edge(<rl_interface.south>, <training>, "<--", stroke: gray)
+      })
+    })
+
+    group(name: "deps", {
+      set-origin("diagram.north")
+      translate(x: -1cm) // approx
+      for (i, pair) in libraries.pairs().enumerate() {
+        let (key, c) = pair
+        content(
+          (i * stagger_w, libraries_sizes.values().sum() - libraries_sizes.values().slice(0, i).sum(default: 0pt)),
+          name: key,
+          anchor: "north-west",
+          c,
+        )
+      }
+    })
+
+    for lib in ("opencv", "pyserial", "dynamixel", "containers", "scipy", "pyzmq") {
+      edge(
+        <diagram.actuation.north>,
+        ("diagram.actuation.north", "|-", "deps." + lib),
+        label("deps." + lib + ".west"),
+        "-->",
+      )
+    }
+
+    for lib in ("pyzmq", "gymnasium") {
+      edge(
+        <diagram.rl_interface.north>,
+        ("diagram.rl_interface.north", "|-", "deps." + lib),
+        label("deps." + lib + ".west"),
+        "-->",
+      )
+    }
+
+    for lib in ("rllib", "wandb") {
+      edge(
+        (rel: (8pt, 0), to: "diagram.training.north"),
+        ((rel: (8pt, 0), to: "diagram.training.north"), "|-", "deps." + lib),
+        label("deps." + lib + ".west"),
+        "-->",
+      )
+    }
   })
-})
+}
