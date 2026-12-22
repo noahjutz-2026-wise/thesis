@@ -9,7 +9,8 @@
 #grid(
     columns: 2,
     align: horizon,
-    row-gutter: 16pt,
+    row-gutter: 4pt,
+    column-gutter: 8pt,
     ..channels
         .enumerate()
         .map(((i, name)) => {
@@ -29,7 +30,8 @@
             ),
             lq.colorbar(
             mesh,
-            height: 2cm,
+            height: 1cm,
+            yaxis: (position: right, lim: (calc.min(..vals), calc.max(..vals)), ticks: (calc.min(..vals), calc.max(..vals))),
             ),
         )
         })
