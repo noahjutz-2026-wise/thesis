@@ -1,3 +1,5 @@
+#import "/src/template.typ": template_subfigure
+
 = System Design
 
 This chapter describes the software developed to answer the research question of the introduction. Testing it requires a physical labyrinth and a simulated counterpart that are comparable with respect to their dynamics, observations and learning algorithm. The chapter first gives an overview of the components of the system and the dependencies between them (@sec:architecture). It then describes each component in the order in which its artifacts are produced: the real backend, which senses and actuates the physical labyrinth (@sec:real); the simulated backend, which represents the labyrinth in simulation (@sec:sim); the environments that define the learning task on top of both (@sec:task); and the runtimes that train policies in them (@sec:runtime).
@@ -12,16 +14,23 @@ The system is organized along two axes: the domain (real or simulated) and the a
 
 Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. If transferability is required, then the observations and actions spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
 
-#figure(
-  caption: [Directed Acyclic Graph of dependencies for the labyrinth simulation],
-)[
-  #include "figures/dag_sim.typ"
-]
+#figure(caption: [Directed Acyclic Graphs of dependencies for the real and simulated labyrinth])[
+  #show: template_subfigure
+  #show: align.with(bottom)
+  #grid(
+    columns: 2,
+    figure(
+      caption: [Simulated],
+    )[
+      #include "figures/dag_sim.typ"
+    ],
 
-#figure(
-  caption: [Directed Acyclic Graph of dependencies for the real labyrinth (left-to-right)],
-)[
-  #include "figures/dag_real.typ"
+    figure(
+      caption: [Real],
+    )[
+      #include "figures/dag_real.typ"
+    ],
+  )
 ]
 
 == Real Backend <sec:real>
