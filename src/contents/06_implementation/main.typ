@@ -14,6 +14,8 @@ The system is organized along two axes: the domain (real or simulated) and the a
 
 Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model (@sec:sim_sysid). The second runs through the environments. If transferability is required, then the observations and actions spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
 
+Going further into detail, the dependency graphs for each domain are shown in @fig:dags. Each component will be explained in detail in the following sections.
+
 #figure(
   caption: [Directed Acyclic Graphs of dependencies for the real and simulated labyrinth. Dependencies are shown as dashed arrows, artifacts as a note shape and external dependencies as grey boxes.],
 )[
@@ -21,19 +23,23 @@ Two links connect the domains. The first runs from the real to the simulated dom
   #show: align.with(bottom)
   #grid(
     columns: 2,
-    figure(
-      caption: [Simulated],
-    )[
-      #include "figures/dag_sim.typ"
+    [
+      #figure(
+        caption: [Simulated],
+      )[
+        #include "figures/dag_sim.typ"
+      ] <fig:dags.sim>
     ],
 
-    figure(
-      caption: [Real],
-    )[
-      #include "figures/dag_real.typ"
+    [
+      #figure(
+        caption: [Real],
+      )[
+        #include "figures/dag_real.typ"
+      ] <fig:dags.real>
     ],
   )
-]
+] <fig:dags>
 
 == Real Backend <sec:real>
 
