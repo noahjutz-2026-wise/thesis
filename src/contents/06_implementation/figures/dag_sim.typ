@@ -80,13 +80,13 @@
       <deps.wandb.east>,
       ("deps.wandb.east", "-|", (rel: (-8pt, 0), to: "deps.mjlab.east")),
       (rel: (-8pt, 0), to: "deps.mjlab.north-east"),
-      "-->",
+      "<--",
     )
     edge(
       <deps.rslrl.east>,
       ("deps.rslrl.east", "-|", (rel: (-4pt, 0), to: "deps.mjlab.east")),
       (rel: (-4pt, 0), to: "deps.mjlab.north-east"),
-      "-->",
+      "<--",
     )
     edge(
       <diagram.labyrinth_mesh.north>,
