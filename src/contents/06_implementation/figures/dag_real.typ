@@ -9,6 +9,7 @@
 #let artifact = shape_artifact.with(inset: 3pt, fold: 6pt)
 
 #let stagger_w = 16pt
+#let stagger_h = 2pt
 
 #let libraries = (
   opencv: [OpenCV (Computer Vision)],
@@ -61,7 +62,10 @@
       for (i, pair) in libraries.pairs().enumerate() {
         let (key, c) = pair
         content(
-          (i * stagger_w, libraries_sizes.values().sum() - libraries_sizes.values().slice(0, i).sum(default: 0pt)),
+          (
+            i * stagger_w,
+            libraries_sizes.values().sum() - libraries_sizes.values().slice(0, i).sum(default: 0pt) - i * stagger_h,
+          ),
           name: key,
           anchor: "north-west",
           c,
