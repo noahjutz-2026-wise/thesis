@@ -43,15 +43,25 @@ Going further into detail, the dependency graphs for each domain are shown in @f
 
 == Real Backend <sec:real>
 
-The real backend is the software that senses and actuates the physical labyrinth. Its main functional component is a computer vision pipeline that estimates the state of the ball and the board from camera images, supplemented by an inertial sensor and a motor interface. It exposes these sensors and actuators to client programs, and it does not itself define a learning task.
+The real backend is the software that senses and actuates the physical labyrinth. Its main functional component is a computer vision pipeline that estimates the state of the ball and the board from camera images, supplemented by an inertial sensor and a motor interface. It exposes these sensors and actuators to client programs, and it does not itself define a learning task. The requirements for the backend are given in @tbl:req_real.
 
-The backend follows the same goals as the nodes of the @CR project, and adopts its hardware setup and its architecture of asynchronous nodes that exchange messages. It is, however, an independent project with a more limited scope, and it is not derived from the @CR codebase. The requirements the backend meets are given in @tbl:req_real.
+// The backend adapts the hardware setup and asynchronous, message-passing node architecture of the @CR project. Our implementation deviates from theirs in that it is simpler, decoupled from the learning process, and containerized.
 
 #figure(
   caption: [Requirements for the real backend.],
 )[
   #include "tables/requirements_real.typ"
 ] <tbl:req_real>
+
+=== Previous Work and Learnings <sec:real_prior>
+
+@CR @cyberrunner is the closest published implementation of a state estimation and actuation loop for this rig, and its design is similar to ours: a camera node that estimates the state of the board and the ball, a set of small nodes that exchange messages, and an actuator interface that accepts velocity commands. @fig:cr_nodes shows the architecture of @CR and ours side-by-side, highlighting the similarities. After training a policy using their published code for a few hours, we observed regular progress of about 30% of the path, but no run was able to reach the goal.
+
+Our requirements are not entirely satisfied by the @CR repository. Because it depends on outdated dependencies, combining it with more modern tools is difficult #footnote[The fork depends on NumPy 1, whereas the algorithm implementations and the simulation toolchain we use require NumPy 2.]. Furthermore, it tightly couples the learning algorithm, a modified version of @DreamerV3, with its code, making it difficult to use other @RL architectures including @PPO. Additionally, performing system identification using camera-derived sensor values requires gathering data from within their @CV pipeline, which is vast and cannot be trivially extended. Resolving these issues would have amounted to a reimplementation in effort, and would have left a larger codebase whose internals are not ours.
+
+#figure(caption: [@CR nodes (left) and reimplementation (right).])[
+  #include "figures/nodes.typ"
+] <fig:cr_nodes>
 
 === Architecture <sec:real_arch>
 
@@ -67,15 +77,9 @@ The nodes of the backend are shown in @fig:nodes_s2r. Further clients can attach
 
 Messages are passed using @ZMQ, chosen for its simplicity and its light weight. In a real-time setting its default queueing behavior is a pitfall: with the conflation option set, queues become unbounded unless drained, messages sent to a full buffer are silently discarded, and many publishers can overload a subscriber. Buffer sizes are therefore limited, subscribers drain their sockets, and sensor messages carry timestamps so that stale data can be identified and discarded.
 
+// TODO: docker image
+
 The backend is a Python project with locked dependency versions, packaged as a container image (@req:real_reproducible). With the camera, motor controller and microcontroller mapped to their devices in a compose file, the backend is built and started by a single compose command.
-
-#include "figures/nodes.typ"
-
-=== Previous Work and Learnings <sec:real_prior>
-
-@CR @cyberrunner is the closest published implementation of a state estimation and actuation loop for this rig, and its design informs ours: a camera node that estimates the state of the board and the ball, a set of small nodes that exchange messages, and an actuator interface that accepts velocity commands. An attempt to reproduce the approach on the rig did not produce a policy that played the maze.
-
-Its code was not adopted. The environment and the learning algorithm are separate there, the first in the environment node and the second in the algorithm module, but they reference each other in both directions, so that neither side can be changed independently of the other. The algorithm is moreover a fork of @DreamerV3 whose dependencies conflict with those of the software we combine it with #footnote[The fork depends on NumPy 1, whereas the algorithm implementations and the simulation toolchain we use require NumPy 2.]. Maintaining it in parallel to the rest of the stack would have amounted to a reimplementation in effort, and would have left a larger codebase whose internals are not ours.
 
 === Computer Vision <sec:real_cv>
 

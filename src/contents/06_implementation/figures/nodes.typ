@@ -64,28 +64,26 @@
   edge(<pipeline_rllib>, <gym_real>, "-->", stroke: col_gray),
 )
 
-#figure(caption: [@CR nodes (left) and reimplementation (right).])[
-  #show: template_subfigure
-  #set align(bottom)
-  #block(width: 100%)[
-    #grid(
-      columns: 2,
-      column-gutter: 16pt,
-      row-gutter: 8pt,
-      grid.cell(colspan: 2)[
-        #leg
+#show: template_subfigure
+#set align(bottom)
+#block(width: 100%)[
+  #grid(
+    columns: 2,
+    column-gutter: 16pt,
+    row-gutter: 8pt,
+    grid.cell(colspan: 2)[
+      #leg
 
-      ],
-      [
-        #figure(caption: [@CR @ROS Nodes])[
-          #cr_nodes
-        ] <fig:nodes_cr>
-      ],
-      [
-        #figure(caption: [Reimplementation nodes])[
-          #crs2r_modules
-        ] <fig:nodes_s2r>
-      ],
-    )
-  ]
+    ],
+    [
+      #figure(caption: [@CR @ROS Nodes])[
+        #cr_nodes
+      ] <fig:nodes_cr>
+    ],
+    [
+      #figure(caption: [Reimplementation @ZMQ nodes])[
+        #crs2r_modules
+      ] <fig:nodes_s2r>
+    ],
+  )
 ]
