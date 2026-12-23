@@ -17,8 +17,7 @@
   ("term_goal", [goal]),
 )
 
-#let share600 = data600.progress_pct.map(x => x / 100)
-#let ticks600 = (0, 200000, 400000, 600000)
+#show: lq.layout
 
 #show: lq.set-diagram(
   width: 100%,
@@ -26,15 +25,34 @@
   xaxis: (label: [Training iteration], exponent: none, ticks: (0, 10000, 20000)),
 )
 
+#show grid.cell.where(y: 0): it => {
+  show: lq.set-diagram(
+    xaxis: (label: none, format-ticks: none),
+    legend: (position: bottom + center, dx: 0pt, dy: -100% - 2em, fill: none, stroke: none),
+  )
+  it
+}
+
+#show grid.cell.where(y: 1): it => {
+  show: lq.set-diagram(
+    title: none,
+    legend: none,
+  )
+  it
+}
+
 #show figure: set block(breakable: false)
+
+#let share600 = data600.progress_pct.map(x => x / 100)
+#let ticks600 = (0, 200000, 400000, 600000)
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 12pt,
+  row-gutter: 8pt,
   lq.diagram(
     title: [Path covered and return],
-    yaxis: (label: [share of path], lim: (0, 1)),
-    legend: (position: bottom + right, fill: none, stroke: none),
+    yaxis: (label: [share of path], lim: (0, 0.5)),
     lq.fill-between(data.iteration, share_lo, y2: share_hi, fill: black.transparentize(85%), stroke: none),
     lq.plot(data.iteration, share, mark: none, label: [path covered]),
     lq.axis(
@@ -49,7 +67,6 @@
   lq.diagram(
     title: [Termination cause],
     yaxis: (label: [share], lim: (0, 1), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
-    legend: (position: top + right, fill: none, stroke: none),
     ..causes.map(c => lq.plot(
       data.iteration,
       data.at(c.at(0)).median,
@@ -59,10 +76,8 @@
   ),
 
   lq.diagram(
-    title: [Path covered and return (600k)],
     xaxis: (ticks: ticks600),
     yaxis: (label: [share of path], lim: (0, 0.5)),
-    legend: (position: bottom + right, fill: none, stroke: none),
     lq.plot(data600.iteration, share600, mark: none, label: [path covered]),
     lq.axis(
       kind: "y",
@@ -73,10 +88,8 @@
     ),
   ),
   lq.diagram(
-    title: [Termination cause (600k)],
     xaxis: (ticks: ticks600),
     yaxis: (label: [share], lim: (0, 1), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
-    legend: (position: top + right, fill: none, stroke: none),
     ..causes.map(c => lq.plot(
       data600.iteration,
       data600.at(c.at(0)),
