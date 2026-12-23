@@ -1,4 +1,4 @@
-= Results
+= Results <sec:results>
 
 == System Identification
 
@@ -17,7 +17,7 @@ The delay of the camera pipeline was measured over one hundred consecutive frame
     Recorded system identification signals ($a_x, a_y, r_x, r_y, r_z$) over time.
   ],
 )[
-    #include "figures/sysid_signals.typ"
+  #include "figures/sysid_signals.typ"
 ]
 
 == Simulation Training (@RLlib)
@@ -34,7 +34,7 @@ The performance of a policy cannot directly be read from the reward plotted in @
 
 The runs reported below were produced with @Mjlab instead, which steps thousands of environments in parallel on the GPU. The simulation was trained with the @PPO implementation that @RSLRL supplies. Each iteration steps 4096 environments in parallel for 24 control steps each. A control step spans ten milliseconds of simulated time, so an episode of ten seconds lasts $T = 1000$ steps. The ten runs differ only in their seed, which runs from $60$ to $69$.
 
-== Simulation Training (@Mjlab)
+== Simulation Training (@Mjlab) <sec:results.mjlab>
 
 Ten runs with distinct seeds completed the full budget of $25\,000$ iterations, and @fig:mjlab_training aggregates resulting metrics. The metrics that the chapter reports are:
 
@@ -67,5 +67,5 @@ No episode reaches the goal at any point. Of the episodes that end, $52 %$ end w
     The longest episode is highlighted with a gradient that goes from dark to light with the timestep, showing that the ball is kept in the same location for a long time.
   ],
 )[
-    #include "figures/rollouts.typ"
+  #include "figures/rollouts.typ"
 ] <fig:rollouts> // TODO: explain figure
