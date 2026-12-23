@@ -85,13 +85,13 @@ The backend is a Python project with locked dependency versions, packaged as a c
 
 The backend estimates the pose of the board from camera images. It is built from two artifacts produced once per setup of the rig: the intrinsic parameters and distortion coefficients of the fisheye camera, obtained by calibration, and the image positions of eight manually selected reference markers on the board, one at each corner of the outer frame and one at each corner of the inner playing area.
 
-At runtime each frame is blurred, converted to a hue, saturation and value representation and segmented into a mask. The dots are localised as blobs within a patch around their position in the previous frame and the new position is assigned. The initial estimate is the manually selected markers, which implies that the board must be flat when the program is launched. This loop is visualized in @fig:cv_pipeline.
+At runtime, the tracking loop proceeds through six stages, as shown in @fig:cv_pipeline. First, the raw camera frame is acquired (1. Input) and blurred, converted to a hue, saturation, and value representation, and segmented into a binary mask (2. Preprocessed). At initialization, the eight manually selected marker coordinates seed the marker estimate, which requires the board to be flat when the program is launched. In each subsequent step, the estimate from timestep $t$ (3. Estimate at $t$) defines eight local sub-patches around the previous marker positions (4. Sub-Patches). Blob detection is then run within each sub-patch (5. Blob detection) to localize the dots and produce the updated marker coordinates for the next timestep (6. Estimate at $t+1$), which feed back into the following iteration.
 
 To project the pixel coordinates into the frame of the board, a perspective-n-point problem is solved for each of the two rectangles separately, using classical methods of @CV implemented with @OpenCV. Since both rectangles are seen by the same camera, the rotation of the inner with respect to the outer rectangle is the tilt of the board relative to its frame, from which roll, pitch and yaw follow.
 
 The position of the ball is not estimated. Recovering it requires the homography between the plane of the board and the image, which has not been implemented. The estimate published by the backend is therefore restricted to the board angles, and these do not determine the state of the game: neither the position of the ball along the path nor a reward derived from it can be evaluated without it. The backend is unfinished in this respect, and it cannot drive a policy until the ball is localised.
 
-#figure(caption: [@CV Pipeline. /* TODO Description */])[
+#figure(caption: [@CV Pipeline.])[
   #include "figures/cv_pipeline.typ"
 ] <fig:cv_pipeline>
 
