@@ -224,7 +224,7 @@ Before the ball's position can be estimated, the pipeline needs to know how the 
 
 #figure(
   caption: [
-    @PnP. Known 3D points $bold(upright(c))$ in the object frame detected as pixels $bold(upright(u))$ in the image. Solving PnP finds the pose $bold(upright(R)), bold(upright(t))$ which projects the object frame into the camera frame. Taken from the OpenCV documentation TODO-citation.
+    @PnP. Known 3D points $bold(upright(c))$ in the object frame detected as pixels $bold(upright(u))$ in the image. Solving PnP finds the pose $bold(upright(R)), bold(upright(t))$ which projects the object frame into the camera frame. Taken from the OpenCV documentation @opencv_solvepnp_docs.
   ],
 )[
   #image("/src/assets/images/opencv_pnp.jpg", width: 50%)

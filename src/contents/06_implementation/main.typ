@@ -174,11 +174,11 @@ Model import and export rely on Ray's RLModule and ConnectorV2 pipeline (@fig:rl
 
 Evaluation runs a standalone client-side inference loop using the same RLModule and ConnectorV2 components. It loads the most recent RLModule checkpoint from disk and constructs both connectors from the algorithm configuration. For each episode, the loop stores observations and transitions in a single-agent episode record. At each control step, the environment-to-module connector builds an input batch from the episode history, and the RLModule performs a deterministic forward pass without exploration. The module-to-environment connector maps the resulting action back to the environment space. The loop then steps the environment and adds the reward to the episode return.
 
-#figure(caption: [Batched policy update for a self-stepping environment. Redrawn from TODO-citation])[
+#figure(caption: [Batched policy update for a self-stepping environment. Redrawn from @rllib-docs])[
   #include "figures/external_env_setup_client_inference.typ"
 ] <fig:rllib_ext_env>
 
-#figure(caption: [@RLlib\'s ConnectorV2 Pipeline. Taken from TODO-citation.])[
+#figure(caption: [@RLlib\'s ConnectorV2 Pipeline. Taken from @rllib-docs])[
   #image("/src/assets/images/rllib_generic_connector_pipeline.svg", width: 90%)
 ] <fig:rllib_connectorv2>
 
