@@ -47,7 +47,7 @@ A breakthrough was achieved by @CR, which applied a sample-efficient @RL algorit
 See @tbl:publications_brio for a systematic comparison of publications that use the labyrinth game or a similar environment.
 
 #figure(
-  caption: [Classification of publications tackling the labyrinth game. Abbreviations: A3C, Asynchronous Advantage Actor-Critic; iLQG, iterative linear quadratic Gaussian; iLQR, iterative linear quadratic regulator; SARSA, State-Action-Reward-State-Action; CMAC, Cerebellar Model Articulation Controller; NMPC, Nonlinear Model Predictive Control.],
+  caption: [Classification of publications tackling the labyrinth game. Abbreviations: SARSA, State-Action-Reward-State-Action; NMPC, Nonlinear Model Predictive Control.],
 )[
   #include "tables/brio_papers.typ"
 ] <tbl:publications_brio>

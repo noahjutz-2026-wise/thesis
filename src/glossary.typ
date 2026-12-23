@@ -27,6 +27,10 @@
     short: "RL",
     long: "Reinforcement Learning",
   ),
+  A3C: (
+    short: "A3C",
+    long: "Asynchronous Advantage Actor-Critic",
+  ),
   DRL: (
     short: "DRL",
     long: "Deep Reinforcement Learning",
