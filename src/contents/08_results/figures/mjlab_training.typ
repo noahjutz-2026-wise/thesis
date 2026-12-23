@@ -23,51 +23,43 @@
 #show: lq.layout
 
 #show: lq.set-diagram(
-  width: 100%,
+  width: 5.0cm,
   height: 4.4cm,
   xaxis: (label: [Training iteration], exponent: none, ticks: (0, 10000, 20000)),
-  yaxis: (label: none, lim: (0, 1)),
 )
 
 #show grid.cell.where(y: 0): it => {
-  show: lq.set-diagram(
-    xaxis: (label: none),
-    legend: (position: bottom + center, dx: 0pt, dy: -100% - 2em, fill: none, stroke: none),
-  )
+  show: lq.set-diagram(xaxis: (label: none, format-ticks: none))
   it
 }
 
 #show grid.cell.where(y: 1): it => {
-  show: lq.set-diagram(
-    title: none,
-    legend: none,
-  )
+  show: lq.set-diagram(title: none)
   it
 }
 
 #show grid.cell.where(x: 0): it => {
-  show: lq.set-diagram(yaxis: (label: [share]))
+  show: lq.set-diagram(legend: none)
   it
 }
 
 #show grid.cell.where(x: 1): it => {
-  show: lq.set-diagram(yaxis: (format-ticks: none))
-  it
-}
-
-#show grid.cell.where(x: 2): it => {
-  show: lq.set-diagram(yaxis: (label: [return], lim: (0, 1.5), position: right))
+  show: lq.set-diagram(
+    yaxis: (label: none, format-ticks: none),
+    legend: (position: left + horizon, dx: 100% + 3em, fill: none, stroke: none),
+  )
   it
 }
 
 #show figure: set block(breakable: false)
 
 #grid(
-  columns: (1fr, 1fr, 1fr),
+  columns: (auto, auto),
   column-gutter: 12pt,
-  row-gutter: 8pt,
+  row-gutter: 4pt,
   lq.diagram(
-    title: [Termination cause],
+    title: [25k iterations],
+    yaxis: (label: [share], lim: (0, 1), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
     ..causes.map(c => lq.plot(
       data.iteration,
       data.at(c.at(0)).median,
@@ -76,29 +68,41 @@
     )),
   ),
   lq.diagram(
-    title: [Path covered],
-    lq.fill-between(data.iteration, share_lo, y2: share_hi, fill: black.transparentize(85%), stroke: none),
-    lq.plot(data.iteration, share, mark: none),
-  ),
-  lq.diagram(
-    title: [Return],
-    lq.fill-between(data.iteration, ret_lo, y2: ret_hi, fill: black.transparentize(85%), stroke: none),
-    lq.plot(data.iteration, ret, mark: none),
-  ),
-  lq.diagram(
+    title: [600k iterations],
     xaxis: (ticks: ticks600),
+    yaxis: (lim: (0, 1), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
     ..causes.map(c => lq.plot(
       data600.iteration,
       data600.at(c.at(0)),
       mark: none,
+      label: c.at(1),
     )),
   ),
+
   lq.diagram(
-    xaxis: (ticks: ticks600),
-    lq.plot(data600.iteration, share600, mark: none),
+    yaxis: (label: [share of path], lim: (0, 0.5)),
+    lq.plot(data.iteration, share, mark: none, label: [path covered]),
+    lq.fill-between(data.iteration, share_lo, y2: share_hi, fill: black.transparentize(85%), stroke: none),
+    lq.axis(
+      kind: "y",
+      position: right,
+      label: none,
+      format-ticks: none,
+      lim: (0, 1.5),
+      lq.plot(data.iteration, ret, mark: none, label: [return], stroke: .6pt + black.transparentize(40%)),
+      lq.fill-between(data.iteration, ret_lo, y2: ret_hi, fill: black.transparentize(85%), stroke: none),
+    ),
   ),
   lq.diagram(
     xaxis: (ticks: ticks600),
-    lq.plot(data600.iteration, data600.return, mark: none),
+    yaxis: (lim: (0, 0.5)),
+    lq.plot(data600.iteration, share600, mark: none, label: [path covered]),
+    lq.axis(
+      kind: "y",
+      position: right,
+      label: [episode return],
+      lim: (0, 1.5),
+      lq.plot(data600.iteration, data600.return, mark: none, label: [return], stroke: .6pt + black.transparentize(40%)),
+    ),
   ),
 )
