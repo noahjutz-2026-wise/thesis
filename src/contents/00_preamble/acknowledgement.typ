@@ -5,7 +5,7 @@
 + If I submitted an electronic version, I confirm that it matches the bound copy.
 + AI tools were used to support the structuring of this thesis; the revision of wording, sentence structure, and spelling; literature research and management; the preparation of notes and summaries; and the drafting, implementation, and evaluation of the accompanying experimental code. I critically reviewed and revised all AI-assisted content. I retain full responsibility for the content and scholarly integrity of this thesis.
 
-Regensburg, 2026-12-XX
+Regensburg, 2026-12-23
 
 #image("/src/assets/images/signature_jutz.svg", height: 50pt)
 
