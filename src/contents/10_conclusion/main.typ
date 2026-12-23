@@ -8,7 +8,7 @@ We first evaluated an existing Unity project that learns a BRIO-like game with @
 
 == Research Question <sec:conclusion_rq>
 
-Our policies do not solve the labyrinth in simulation. In the Gymnasium simulation, no change to the observation space or the reward function substantially improved the return, and all variants stayed near the level of a random policy. In @Mjlab, we did not vary either of them, so their effect there is unknown. The @Mjlab policies learned to advance along part of the path but never reached the goal. The two setups differ in framework, progress computation, observations and number of samples, so their results can't be directly compared. The possible causes of the failure lie in the backend, the environment or the runtime.
+Our policies do not solve the labyrinth in simulation. In the Gymnasium simulation, no change to the observation space or the reward function substantially improved the return, and all variants stayed near the level of a random policy. In @Mjlab, we did not vary either of them, so their effect there is unknown. The @Mjlab policies learned to advance along part of the path but never reached the goal. The two setups differ in framework, progress computation, observations and number of samples, so their results cannot be directly compared. The possible causes of the failure lie in the backend, the environment or the runtime.
 
 In the @MuJoCo backend, we chose the dynamic parameters by hand. The maze also consists of many convex parts, and the ball may catch on their edges. Either could make the task harder than it is on the rig or cause unrealistic ball motion.
 

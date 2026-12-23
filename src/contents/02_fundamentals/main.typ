@@ -38,7 +38,7 @@ The design of the reward function strongly influences how easily a policy can be
 
 This overall process encompasses two distinct practices: _reward engineering_ and _reward shaping_. Reward engineering refers to the initial creation of the reward function itself -- often from scratch or via other algorithms -- so that it maps states, actions, and successor states to numerical values representing desired outcomes. Once that function is established, reward shaping modifies it with supplemental incentives, penalties, or potential functions to provide intermediate feedback and accelerate learning without altering the optimal policy.
 
-It would be short-sighted to decide actions solely based on the immediate reward, since an action with a small immediate reward may enable large rewards later. That's why the goal in @RL is to maximize the _return_ $G_t$, defined explicitly as the discounted sum of future rewards in @eq:return_sum. For finite-horizon tasks with terminal step $T$, the sum truncates at $T$, whereas for continuing tasks, _discount rate_ $0<=gamma<1$ is applied, which weighs immediate rewards more than distant ones to account for uncertainty and ensure finite values in continuing tasks.
+It would be short-sighted to decide actions solely based on the immediate reward, since an action with a small immediate reward may enable large rewards later. That is why the goal in @RL is to maximize the _return_ $G_t$, defined explicitly as the discounted sum of future rewards in @eq:return_sum. For finite-horizon tasks with terminal step $T$, the sum truncates at $T$, whereas for continuing tasks, _discount rate_ $0<=gamma<1$ is applied, which weighs immediate rewards more than distant ones to account for uncertainty and ensure finite values in continuing tasks.
 
 $
   G_t = sum_(k=0)^oo gamma^k R_(t+k+1)
@@ -181,7 +181,7 @@ Some of the most common techniques in @S2R are surveyed in @zhaoSimtoRealTransfe
 
 == @CV:long
 
-A pipeline for estimating the ball position on the labyrinth board using @CV is described in @bergattMinimierungUndUntersuchung[pp. 57 - 75], however there is no indication of the source code having been made publicly available. On the other hand, @cyberrunner doesn't describe their implementation but provides their source code, including their @CV pipeline, under a free and open-source license.
+A pipeline for estimating the ball position on the labyrinth board using @CV is described in @bergattMinimierungUndUntersuchung[pp. 57 - 75], however there is no indication of the source code having been made publicly available. On the other hand, @cyberrunner does not describe their implementation but provides their source code, including their @CV pipeline, under a free and open-source license.
 
 === Camera Intrinsics
 

@@ -47,7 +47,7 @@ The parameters that are not measured directly are fitted by gray-box system iden
 //   #include "figures/sysid.typ"
 // ] <fig:sysid>
 
-To replicate the sensors, their delays and noise distribution must be identified. We measured the camera latency using internal hardware timestamps, which only carry a portion of the end-to-end latency. We do this by stamping each frame at capture and again when it is available to the process. Modeling sensor noise falls outside the scope of this work, and we did not use the ascertained latency values in modeling the simulation. There was no attempt to improve the visual fidelity of camera images, because we don't use them to train our policy.
+To replicate the sensors, their delays and noise distribution must be identified. We measured the camera latency using internal hardware timestamps, which only carry a portion of the end-to-end latency. We do this by stamping each frame at capture and again when it is available to the process. Modeling sensor noise falls outside the scope of this work, and we did not use the ascertained latency values in modeling the simulation. There was no attempt to improve the visual fidelity of camera images, because we do not use them to train our policy.
 
 // #figure(
 //   caption: [Latencies occured during sensing and actuation on real-world systems. Redrawn from @nathRevisitingStateAugmentation2021.],
