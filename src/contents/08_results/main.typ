@@ -10,7 +10,7 @@ The delay of the camera pipeline was measured over one hundred consecutive frame
 
 // The identification /*of @sec:sim_sysid*/ fitted the gain of the two actuators and the armature and friction loss of the two hinges against recordings of the inertial sensor. The fit did not reproduce the recorded responses, and the parameter values it produced do not describe the behaviour of the rig. The model therefore runs with the values chosen by hand, and the figure below shows the shape of the comparison that a repeated identification has to produce.
 
-// TODO: explain figure
+@fig:sysid_signals shows the recorded system identification signals over $2637$ samples. Only the recorded trajectory is shown because the optimization did not yield a fitted result; the strong per-step action deviations may have introduced excessive noise into the inertial sensor and degenerated the fit. Another possible explanation is that the time of each series does not line up; We did not record timestamps, so we cannot confirm this. The two actuator commands $a_x$ and $a_y$ span $[-200, 200]$, while the recorded inertial rotation signals $r_x$, $r_y$, and $r_z$ remain within $[-0.70, 0.30]$, $[0.05, 0.80]$, and $[-0.40, 0.02]$, respectively.
 
 #figure(
   caption: [
@@ -18,7 +18,7 @@ The delay of the camera pipeline was measured over one hundred consecutive frame
   ],
 )[
   #include "figures/sysid_signals.typ"
-]
+] <fig:sysid_signals>
 
 == Simulation Training (@RLlib)
 
