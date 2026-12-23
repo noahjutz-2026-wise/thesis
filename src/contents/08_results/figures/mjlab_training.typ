@@ -1,6 +1,7 @@
 #import "/src/deps.typ": lilaq as lq
 
 #let data = json("/vendor/data/mjlab_training.json")
+#let data600 = json("/vendor/data/mjlab_training_600k.json")
 
 #let share = data.progress_pct.median.map(x => x / 100)
 #let share_lo = data.progress_pct.median.zip(data.progress_pct.se).map(((m, e)) => (m - e) / 100)
@@ -16,6 +17,9 @@
   ("term_goal", [goal]),
 )
 
+#let share600 = data600.progress_pct.map(x => x / 100)
+#let ticks600 = (0, 200000, 400000, 600000)
+
 #show: lq.set-diagram(
   width: 100%,
   height: 4.4cm,
@@ -23,7 +27,6 @@
 )
 
 #show figure: set block(breakable: false)
-
 
 #grid(
   columns: (1fr, 1fr),
@@ -50,6 +53,33 @@
     ..causes.map(c => lq.plot(
       data.iteration,
       data.at(c.at(0)).median,
+      mark: none,
+      label: c.at(1),
+    )),
+  ),
+
+  lq.diagram(
+    title: [Path covered and return (600k)],
+    xaxis: (ticks: ticks600),
+    yaxis: (label: [share of path], lim: (0, 0.5)),
+    legend: (position: bottom + right, fill: none, stroke: none),
+    lq.plot(data600.iteration, share600, mark: none, label: [path covered]),
+    lq.axis(
+      kind: "y",
+      position: right,
+      label: [episode return],
+      lim: (0, 1.5),
+      lq.plot(data600.iteration, data600.return, mark: none, label: [return], stroke: .6pt + black.transparentize(40%)),
+    ),
+  ),
+  lq.diagram(
+    title: [Termination cause (600k)],
+    xaxis: (ticks: ticks600),
+    yaxis: (label: [share], lim: (0, 1), ticks: (0, 0.2, 0.4, 0.6, 0.8, 1), subticks: none),
+    legend: (position: top + right, fill: none, stroke: none),
+    ..causes.map(c => lq.plot(
+      data600.iteration,
+      data600.at(c.at(0)),
       mark: none,
       label: c.at(1),
     )),
