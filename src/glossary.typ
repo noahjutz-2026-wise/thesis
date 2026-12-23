@@ -10,6 +10,9 @@
     short: "VAE",
     long: "Variational Auto-Encoder",
   ),
+  JAX: (
+    short: "JAX",
+  ),
 )
 
 #let _rl = (
@@ -153,6 +156,10 @@
   GRPC: (
     short: "gRPC",
     long: "gRPC Remote Procedure Call",
+  ),
+  PID: (
+    short: "PID",
+    long: "proportional-integral-derivative",
   ),
 )
 
