@@ -68,7 +68,7 @@ Our requirements are not entirely satisfied by the @CR repository. Because it de
 The backend consists of nodes that each run in their own process and exchange messages through a @PubSub. The nodes are:
 
 - `camera`: acquires frames from the camera and publishes them with a capture timestamp. We use a See3Cam 24CUG.
-- `vision`: estimates the state of the ball and the board from camera images.
+- `vision`: estimates the state of the board from camera images.
 - `mpu`: reads an MPU-6050 inertial measurement unit attached to the board through an Arduino Nano microcontroller, and publishes timestamped measurements.
 - `actuator`: forwards commands from its message queue to the two DYNAMIXEL XL330-M077-T motors.
 - `broker`: relays messages between all other nodes.
