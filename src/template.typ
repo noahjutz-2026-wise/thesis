@@ -60,7 +60,7 @@
   show cite.where(form: "prose"): set cite(style: "apa")
   set document(
     title: [
-      Training a Deep Reinforcement Learning Policy for a Labyrinth Game in Simulation Constrained by Rig Observability
+      Training a Deep Reinforcement Learning Policy for a Labyrinth Game in Simulation
     ],
     author: "Noah Jutz",
     date: datetime(year: 2026, month: 12, day: 23),
