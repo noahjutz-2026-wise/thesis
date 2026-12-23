@@ -77,8 +77,6 @@ The nodes of our backend are shown in @fig:nodes_s2r. Further clients can attach
 
 Messages are passed using @ZMQ, chosen for its simplicity and its light weight. In a real-time setting its default queueing behavior is a pitfall: with the `CONFLATE` option set, queues become unbounded unless drained, messages sent to a full buffer are silently discarded, causing a memory leak. To remedy this, we limit buffer sizes, drain buffers regularly, and attach timestamps to sensor messages so that stale data can be identified and discarded.
 
-// TODO: docker image
-
 The backend is a Python project with locked dependency versions, packaged as a container image (@req:real_reproducible). The camera, motor controller and inertial measurement unit are all connected to the computer running the container by USB. The devices are mapped to each container in a compose file so that swapping them is a matter of updating the mappings.
 
 === Computer Vision <sec:real_cv>
@@ -138,7 +136,6 @@ The dynamical behavior is defined by adding hinges that tilt the board, actuator
 
 We use a gray-box system identification method to ascertain the values for each parameter. This means that certain values such as body weights and dimensions are measured and known, and the remaining parameters are estimated by regression. The masses and dimensions of the ball and of the maze were measured. The free parameters that we chose to optimize are the gain of the two actuators and the armature and friction loss of the two hinges. We chose initial values by hand at which the board and ball react visually plausibly to commands, and apply bounds that keep them physically plausible.
 
-// TODO: describe clients/sysid_recorder, _actuator?
 The results were not used because the optimizer was unable to fit these parameters to the measured trajectories. We instead proceeded with the hand-picked initial values.
 
 == Environments <sec:task>

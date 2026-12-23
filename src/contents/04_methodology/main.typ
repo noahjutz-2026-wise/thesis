@@ -42,12 +42,12 @@ We can alter the dynamics of the board rotation and ball movement by tweaking th
 
 The parameters that are not measured directly are fitted by gray-box system identification. We fit actuator gain as well as joint armature and friction loss against measured values that relate to board angles as follows. First, we record a trajectory of predefined actuation signals (e.g. random values) and the resulting inertial measurements on the real rig. The system identification tool provided by @MuJoCo reproduces the series of actions in simulation, starting in the same initial state. The error of the measured values from a simulated inertial measurement unit against the real values is used to perform an optimization with respect to the free parameters. When the error is minimized, the resulting parameters yield a simulation whose dynamics are fitted to the recorded real trajectory.
 
-// TODO: show this?
+// Removed
 // #figure(caption: [Gray-box residual optimization])[
 //   #include "figures/sysid.typ"
 // ] <fig:sysid>
 
-To replicate the sensors, their delays and noise distribution must be identified. We measured the camera latency using internal hardware timestamps, which only carry a portion of the end-to-end latency. We do this by stamping each frame at capture and again when it is available to the process. Modeling sensor noise falls outside the scope of this work, and we did not use the ascertained latency values in modeling the simulation. There was no attempt to improve the visual fidelity of camera images, because we don't use them to train our policy. // TODO: move limitations to introduction?
+To replicate the sensors, their delays and noise distribution must be identified. We measured the camera latency using internal hardware timestamps, which only carry a portion of the end-to-end latency. We do this by stamping each frame at capture and again when it is available to the process. Modeling sensor noise falls outside the scope of this work, and we did not use the ascertained latency values in modeling the simulation. There was no attempt to improve the visual fidelity of camera images, because we don't use them to train our policy.
 
 // #figure(
 //   caption: [Latencies occured during sensing and actuation on real-world systems. Redrawn from @nathRevisitingStateAugmentation2021.],
