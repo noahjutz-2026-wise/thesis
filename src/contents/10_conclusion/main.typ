@@ -28,20 +28,20 @@ The results from this thesis may be built upon to increase coverage and obtain s
 
 Aside from improving the performance in simulation, the @RG may be closed further through more thorough system identification. By recording a more diverse set of trajectories using our real backend, future researchers can generate the data required to perform a successful optimization. Additionally, our measured camera latencies could be applied in the @MuJoCo model.
 
-Another potential direction is generalization: the maze is generated from @CAD, the path is stored as data, and the task definition is independent of both, so variants of the layout can be produced programmatically, perhaps procedurally, and ordered by difficulty for curriculum learning. The unity project @marble-maze demonstrates its feasability. It observes ray casts against the walls and a shortest path on a navigation mesh, which lets one agent act on layouts it was not trained on, and its @SVG importer makes heterogenous levels cheap to create. However, reproducing its observation space in a real setting may prove difficulty, since positions are derived directly from the mesh, not a camera image.
+Another potential direction is generalization: the maze is generated from @CAD, the path is stored as data, and the task definition is independent of both, so variants of the layout can be produced programmatically, perhaps procedurally, and ordered by difficulty for curriculum learning. The unity project @marble_maze demonstrates its feasability. It observes ray casts against the walls and a shortest path on a navigation mesh, which lets one agent act on layouts it was not trained on, and its @SVG importer makes heterogenous levels cheap to create. However, reproducing its observation space in a real setting may prove difficulty, since positions are derived directly from the mesh, not a camera image.
 
 Lastly, in order to improve the computation speed, parallelizing across multiple GPUs may be tried and evaluated. Our runs logged the time spent on sample collection and on learning, and the steps per second, but we consistently ran training on a single NVIDIA A4000 GPU, so the advantages of distributing the task across a cluster are unknown.
 
 === Transfer to the rig
 
-Transferring a policy from simulation to the rig requires more than the training that this work completes. The procedure adds the fine-tuning of the policy with data collected on the rig and its evaluation there, as @fig:pipeline shows: a set of parameters is defined for each experiment, data is collected at every step, and the result of each step feeds the next.
+Transferring a policy from our @Mjlab simulation to the rig requires building upon our environments. The observation and action spaces between both domains must be reconciled. In particular, the simulated actions in newton meters must be translated into a equivalent currents that our motors understand. The simulated observations must be limited to what can be sensed from our @CV pipeline.
+
+In addition to zero-shot transfer, fine-tuning may be performed on the real rig before evaluating the performance of the transferred policy. The full procedure is drawn out in @fig:pipeline: a set of parameters is defined for each experiment, data is collected at every step, and the result of each step feeds the next.
 
 The reference pipeline can be decomposed and reconfigured to serve different experimental objectives. To establish non-transfer baselines, the fine-tuning step may be omitted. To assess the performance of the simulated model in a more tractable setting, the model may be transferred to a different simulation rather than to the real world (sim-to-sim). Similarly, to iteratively improve the fidelity of the simulation, the order of the environments may be reversed (real-to-sim).
 
 #figure(caption: [
-  The @S2R pipeline, exemplifying the research procedure. A set of parameters is defined for each experiment. A model is trained in simulation, fine-tuned in reality and finally evaluated in reality. Data is collected at each step of the way. HPO, hyperparameter optimization.
+  The @S2R pipeline, exemplifying the research procedure. A set of parameters is defined for each experiment. A model is trained in simulation, fine-tuned in reality and finally evaluated in reality. Data is collected at each step of the way.
 ])[
   #include "figures/experiment.typ"
 ] <fig:pipeline>
-
-Before more advanced optimization techniques are applied, a naive zero-shot @S2R transfer has to work. Both environments implement the same task definition, so their observations and actions have the same shape and the same policy architecture applies in either.

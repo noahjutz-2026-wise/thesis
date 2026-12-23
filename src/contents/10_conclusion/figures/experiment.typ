@@ -173,7 +173,7 @@
     )
 
     // Tuner next to the config
-    node((1, -3), name: "tuner")[HPO]
+    node(enclose: ((1, -3), (3, -3)), name: "tuner")[#hide[h] #place(center + horizon)[Hyperparameter Optimization]]
     edge(<tuner>, <sim_learner_config>, "->")
     edge(
       <eval_runner_metrics>,
