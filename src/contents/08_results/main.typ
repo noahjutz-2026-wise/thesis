@@ -47,6 +47,8 @@ The share of the path covered rises from $0.22 %$ at the first iteration to $5.0
 
 No episode reaches the goal at any point. Of the episodes that end, $52 %$ end with the ball falling into a hole, $46 %$ reach the ten-second limit and $2 %$ end at a jump in progress. An episode lasts 743 control steps on average. The standard deviation of the action distribution starts at $1$, falls to $0.16$ after a thousand iterations and rises again to $0.42$ at the end, so the behaviour settles and then loosens.
 
+A single run was extended to $600 thin 000$ iterations, shown in the right column of @fig:mjlab_training. Its path covered peaks at $27.3 %$ (episode return $1.35$) around iteration $370\,800$ and declines to $16.4 %$ (episode return $0.85$) at the end of the budget. No episode reaches the goal, and the final termination shares are $55 %$ fallen, $44 %$ time-out and $1 %$ jump.
+
 @fig:rollouts shows the trajectory of the ball over one episode of each run, taken from the final checkpoint. All ten leave the release point toward the upper left of the board and stay in a band along its upper edge, from $x = 10 "mm"$ to about $x = -115 "mm"$. Six episodes end at the ten-second limit and four with the ball in a hole, which reproduces the termination mix of the last iterations. The policy therefore holds the ball in one region instead of moving it along the path.
 
 #figure(
