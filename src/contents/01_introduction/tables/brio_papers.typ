@@ -1,22 +1,39 @@
 #table(
   columns: 5,
+  align: horizon,
   table.header([*Reference*], [*Real platform*], [*@RL Algorithm*], [*Simulator*], [*@S2R*]),
   [@waldemarkUsingReinforcementLearning1995],
   [BRIO #footnote[simplified maze]],
-  [SRV-Net (@RL:short)],
-  [Custom],
-  [Direct policy transfer],
+  [Associative @RL:short, stochastic unit, hand critic],
+  [Analytic rolling-sphere model, 0.08 s step],
+  [Direct transfer],
 
-  [@abdenebaouiConnectionistArchitectureLearning2007], [BRIO], [QCON], [@ODE:short], [],
+  [@abdenebaouiConnectionistArchitectureLearning2007], [BRIO], [Q-learning], [@ODE:short], [$crossmark$],
 
-  [@metzenBRIOLabyrinthGameA2009], [BRIO], [SARSA($lambda$) + CMAC], [@ODE:short], [✗],
+  [@metzenBRIOLabyrinthGameA2009], [BRIO], [SARSA($lambda$) with CMAC approximation], [@ODE:short], [$crossmark$],
 
-  [@Bergatt2009Quantification], [BRIO], [$crossmark$], [@ODE:short], [$crossmark$],
+  [@Bergatt2009Quantification], [BRIO], [$crossmark$ (evolution)], [@ODE:short], [$crossmark$],
 
-  [@ofjallCombiningVisionMachine2016], [BRIO], [LWPR], [No], [#sym.crossmark],
-  [@jhaLearningTasksComplex], [@CME:short], [MF + MB @RL:short], [Custom], [✗],
-  [@baarSimtoRealTransferLearning2019], [@CME:short], [@RL:short], [Custom], [@DR:short],
-  [@otaDataEfficientLearningComplex2021], [@CME:short], [NMPC], [Physics + GP], [Sys-ID, GP Res.],
+  [@ofjallCombiningVisionMachine2016], [BRIO], [Supervised locally weighted regression], [$crossmark$], [$crossmark$],
+
+  [@jhaLearningTasksComplex],
+  [@CME:short],
+  [Model-free A3C; per-ring Gaussian process with iLQG],
+  [@MuJoCo],
+  [@DR:short, fine-tuning],
+
+  [@baarSimtoRealTransferLearning2019],
+  [@CME:short],
+  [A3C with recurrent network and auxiliary tasks],
+  [@MuJoCo],
+  [@DR:short, fine-tuning],
+
+  [@otaDataEfficientLearningComplex2021],
+  [@CME:short],
+  [iLQR/NMPC with @MuJoCo model and Gaussian-process residual],
+  [@MuJoCo],
+  [System identification and residual learning],
+
   [@cyberrunner], [BRIO], [DreamerV3], [$crossmark$], [$crossmark$],
   [@cyberrunner2], [BRIO], [DreamerV3 #footnote[with prioritized experience replay]], [$crossmark$], [$crossmark$],
   [@fischertechnik_kugellabyrinth], [Fischertechnik], [$crossmark$], [$crossmark$], [$crossmark$],
