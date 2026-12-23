@@ -175,7 +175,7 @@ This promotes stable learning and allows multiple gradient updates on the same b
 Some of the most common techniques in @S2R are surveyed in @zhaoSimtoRealTransferDeep2020a and are as follows.
 
 - _System Identification_ is the process of creating an idealized mathematical model for sensors and actuators that approximately replicates the behavior of the real system.
-- _#[@DR]_ can be applied to visuals and dynamics. Altering textures and lighting during training can robustify the policy agains these perturbations during inference. As it pertains to dynamics randomization, dimensions, masses and friction coefficients are examples for targets of randomization.
+- _#[@DR]_ can be applied to visuals and dynamics. Altering textures and lighting during training can robustify the policy against these perturbations during inference. As it pertains to dynamics randomization, dimensions, masses and friction coefficients are examples for targets of randomization.
 - _Imitation Learning_ leverages expert demonstrations instead of manually engineered reward functions to train agents. It generally comprises behavior cloning (mapping observations directly to actions) and inverse reinforcement learning (estimating a reward function from demonstrations).
 - _Learning with Disturbances_ explicitly introduces perturbations, modeling errors, or noisy rewards during training to ensure policies remain resilient against worst-case or adversarial conditions in reality.
 

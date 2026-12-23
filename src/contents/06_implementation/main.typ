@@ -12,7 +12,7 @@ The system is organized along two axes: the domain (real or simulated) and the a
   #include "figures/architecture.typ"
 ] <fig:components>
 
-Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model. The second runs through the environments. If transferability is required, then the observations and actions spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
+Two links connect the domains. The first runs from the real to the simulated domain: recordings taken on the rig by the real backend are used to identify the parameters of the MuJoCo model. The second runs through the environments. If transferability is required, then the observation and action spaces must be defined identically in both, and since only what can be sensed and actuated on the physical rig can be defined at all, this common definition is constrained by the real domain.
 
 Going further into detail, the dependency graphs for each domain are shown in @fig:dags. Each component will be explained in detail in the following sections.
 
@@ -109,7 +109,7 @@ We assessed an existing implementation of the task in Unity, the marble maze of 
 
 Notably, this project generalizes by training on multiple layouts. For this, observations are relative to the ball and include radial casts against obstacles and hole positions. The target path is computed by passing the mesh to a shortest-paths algorithm through Unity's `NavMesh`, and passed to the observation. Our task, on the other hand, is defined for a single maze.
 
-However, the unity construction does not model the mechanics of the rig accurately: the maze is tilted by setting the pose of the board directly rather than by driving any joints, and the geometry of the maze and gravity constant deviate from the physical rig by orders of magnitude. Its toolchain is difficult to interoperate with the rest of our software #footnote[The communication layer of @MLAgents requires Python 3.10 and matching releases of protobuf and @GRPC, whereas Ray RLlib and the simulation toolchain require versions that are incompatible with them.]. Because simulation in Unity runs on the CPU, training is limited to as many parallel arenas as there are processors.
+However, the Unity construction does not model the mechanics of the rig accurately: the maze is tilted by setting the pose of the board directly rather than by driving any joints, and the geometry of the maze and gravity constant deviate from the physical rig by orders of magnitude. Its toolchain is difficult to interoperate with the rest of our software #footnote[The communication layer of @MLAgents requires Python 3.10 and matching releases of protobuf and @GRPC, whereas Ray RLlib and the simulation toolchain require versions that are incompatible with them.]. Because simulation in Unity runs on the CPU, training is limited to as many parallel arenas as there are processors.
 
 
 === Engine
@@ -148,7 +148,7 @@ The real environment is a Gymnasium environment that wraps the real backend. It 
 
 === Simulated Environment (@Mjlab:short) <sec:task_sim>
 
-The simulated environment is an mjlab task built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated. The observations are the quantities of the task definition: the linear and angular velocity of the board and the gravity vector projected into its frame, the positions and velocities of the two hinges, the linear and angular velocity of the ball and its position in the board frame, the action of the previous step, and the direction toward the path ahead at the four look-aheads. We opted to provide the agent with a full state in this implementation in order to rule out a limited observability as a reason for limited performance.
+The simulated environment is an mjlab task built on the simulated backend. It declares observations, actions, rewards and terminations through the manager-based interface of the framework, and in addition the metrics by which policies are evaluated. The observations are the quantities of the task definition: the linear and angular velocity of the board and the gravity vector projected into its frame, the positions and velocities of the two hinges, the linear and angular velocity of the ball and its position in the board frame, the action of the previous step, and the direction toward the path ahead at the four look-aheads. We opted to provide the agent with a full state in this implementation in order to rule out limited observability as a reason for limited performance.
 
 The action sets a torque for each of the two hinges, and it is applied every fifth simulation step of two milliseconds, so that a control step spans ten milliseconds of simulated time. Rewards and terminations follow the definitions of @sec:task_structure and @sec:reward.
 
