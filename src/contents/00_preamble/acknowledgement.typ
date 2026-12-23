@@ -10,3 +10,13 @@ Regensburg, 2026-12-XX
 #image("/src/assets/images/signature_jutz.svg", height: 50pt)
 
 Noah Jutz
+
+= Acknowledgments
+
+This bachelor’s thesis would not have been possible without the support of several people, to whom I would like to express my sincere gratitude.
+
+I am especially grateful to my first examiner, Prof. Dr. Martin Weiß, for his dedicated guidance throughout this work. His valuable advice helped me overcome challenges and keep the thesis on course.
+
+My sincere thanks also go to Prof. Dr. Matthias Ehrnsperger of the Sensorik-ApplikationsZentrum (SappZ) for his valuable assistance with engineering-related tasks. I would also like to thank Prof. Dr. Rudolf Bierl, head of the SappZ, for his material support, including the hardware and computers essential to the practical work.
+
+I would further like to thank the SappZ team. I am grateful to Dr. Simon Jobst, Thomas Vitzhumecker and Lukas Bauer for sharing their expertise in sensor technology and helping me solve hardware issues, to Luis Brixner for his help with organizational matters and electrical engineering tasks, and to Philip Jahn for his support with CAD. The team's readiness to help contributed greatly to the success of this thesis.
