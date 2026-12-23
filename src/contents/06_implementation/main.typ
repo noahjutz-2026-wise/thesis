@@ -125,12 +125,12 @@ We chose @MuJoCo for its computational performance, in particular its GPU-parall
 While generating meshes directly is computationally faster and can accelerate procedural level generation, the present scope is restricted to a single maze level. The primary objectives are therefore dimensional accuracy and implementation simplicity. To achieve this, we eschewed direct mesh generation and the Unity-based @SVG importer provided by @marble_maze in favor of a @CAD\-based approach. We selected build123d @build123d, an open-source @CAD modeling library, due to its Pythonic interface. This programmatic approach yields parameterized models, and establishes a foundation that can later be extended to randomized mazes and curriculum learning. The maze layout is taken from the @CR project, stored as data, and converted to the coordinate conventions of the model. Because @MuJoCo requires convex shapes for collision meshes, the exported geometry is decomposed automatically using @CoACD @coacd.
 
 #figure(
-  caption: [Maze geometry in CAD and in the MuJoCo scene.],
+  caption: [Maze geometry in CAD, after splitting into convex parts, and in the MuJoCo scene.],
 )[
   #include "figures/maze_cad_geometry.typ"
-]
+] <fig:maze_cad_geometry>
 
-The exported convex meshes are assembled into the @MuJoCo XML model and assigned to bodies, which define the physical behavior.
+The exported convex meshes are assembled into the @MuJoCo XML model and assigned to bodies, which define the physical behavior. @fig:maze_cad_geometry shows the three stages of this pipeline: the parameterized @CAD model in build123d, its convex decomposition via @CoACD, and the resulting scene in @Mjlab.
 
 === Modeling and System Identification
 
@@ -182,7 +182,7 @@ Evaluation runs a standalone client-side inference loop using the same RLModule 
 ] <fig:rllib_ext_env>
 
 #figure(caption: [@RLlib\'s ConnectorV2 Pipeline. Taken from TODO-citation.])[
-    #image("/src/assets/images/rllib_generic_connector_pipeline.svg", width: 90%)
+  #image("/src/assets/images/rllib_generic_connector_pipeline.svg", width: 90%)
 ] <fig:rllib_connectorv2>
 
 === @Mjlab Runtime (simulated)
