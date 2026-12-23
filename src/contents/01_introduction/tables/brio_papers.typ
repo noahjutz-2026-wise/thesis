@@ -16,25 +16,13 @@
 
   [@ofjallCombiningVisionMachine2016], [BRIO], [Locally weighted regression], [$crossmark$], [$crossmark$],
 
-  [@jhaLearningTasksComplex],
-  [@CME:short],
-  [@A3C:short],
-  [@MuJoCo],
-  [@DR:short, fine-tuning],
+  [@jhaLearningTasksComplex], [@CME:short], [@A3C:short], [@MuJoCo], [@DR:short, fine-tuning],
 
-  [@baarSimtoRealTransferLearning2019],
-  [@CME:short],
-  [@A3C:short],
-  [@MuJoCo],
-  [@DR:short, fine-tuning],
+  [@baarSimtoRealTransferLearning2019], [@CME:short], [@A3C:short], [@MuJoCo], [@DR:short, fine-tuning],
 
-  [@otaDataEfficientLearningComplex2021],
-  [@CME:short],
-  [NMPC],
-  [@MuJoCo],
-  [System identification],
+  [@otaDataEfficientLearningComplex2021], [@CME:short], [NMPC], [@MuJoCo], [System identification],
 
-  [@cyberrunner], [BRIO], [DreamerV3], [$crossmark$], [$crossmark$],
+  [@cyberrunner], [BRIO], [DreamerV3], [@MuJoCo], [$crossmark$],
   [@cyberrunner2], [BRIO], [DreamerV3 #footnote[with prioritized experience replay]], [$crossmark$], [$crossmark$],
   [@fischertechnik_kugellabyrinth], [Fischertechnik], [$crossmark$], [$crossmark$], [$crossmark$],
 )
