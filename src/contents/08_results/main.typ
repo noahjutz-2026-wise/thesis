@@ -70,4 +70,4 @@ A single run was extended to $600 thin 000$ iterations, shown in the right colum
   ],
 )[
   #include "figures/rollouts.typ"
-] <fig:rollouts> // TODO: explain figure
+] <fig:rollouts>
